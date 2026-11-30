@@ -63,7 +63,7 @@
 </header>
 <main class="wrap" style="padding-top:30px">
 <h1><code>crates/veilvoice-gui/src/soundbar.rs</code></h1>
-<p style="color:var(--muted)"><a href="soundbar.html">what this file is for</a> &middot; <a href="../veilvoice-gui.html">veilvoice-gui</a> &middot; 796 lines &middot; <a href="https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-gui/src/soundbar.rs" rel="noopener noreferrer">the same file on GitHub</a></p>
+<p style="color:var(--muted)"><a href="soundbar.html">what this file is for</a> &middot; <a href="../veilvoice-gui.html">veilvoice-gui</a> &middot; 761 lines &middot; <a href="https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-gui/src/soundbar.rs" rel="noopener noreferrer">the same file on GitHub</a></p>
 <p style="color:var(--muted)">The file as it is in the tree, in the colours you chose. A line number is a link, and so is every box in this file&#8217;s diagram: it opens here with the function it names marked.</p>
 <pre class="src"><code>
 <span class="ln" id="L1"><span class="tok-com">// SPDX-License-Identifier: GPL-3.0-or-later</span></span>
@@ -831,59 +831,24 @@
 <span class="ln" id="L741">        <span class="tok-kw">crate</span>::pace::Pace::<span class="tok-fn">new</span>(<span class="tok-kw">crate</span>::pace::Target::Display);</span>
 <span class="ln" id="L742">    }</span>
 <span class="ln" id="L743"></span>
-<span class="ln" id="L744">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L745">    <span class="tok-kw">fn</span> <span class="tok-fn">the_delays_match_the_website_markup</span>() {</span>
-<span class="ln" id="L746">        <span class="tok-kw">let</span> _statics = <span class="tok-kw">crate</span>::pace::<span class="tok-fn">statics_held</span>();</span>
-<span class="ln" id="L747">        <span class="tok-kw">let</span> html = std::fs::<span class="tok-fn">read_to_string</span>(</span>
-<span class="ln" id="L748">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>)).<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../website/index.html&quot;</span>),</span>
-<span class="ln" id="L749">        )</span>
-<span class="ln" id="L750">        .<span class="tok-fn">expect</span>(<span class="tok-str">&quot;index.html should be readable&quot;</span>);</span>
-<span class="ln" id="L751">        <span class="tok-kw">let</span> start = html</span>
-<span class="ln" id="L752">            .<span class="tok-fn">find</span>(<span class="tok-str">&quot;class=\&quot;veil\&quot;&quot;</span>)</span>
-<span class="ln" id="L753">            .<span class="tok-fn">expect</span>(<span class="tok-str">&quot;no veil mark on the page&quot;</span>);</span>
-<span class="ln" id="L754">        <span class="tok-kw">let</span> end = html[start..].<span class="tok-fn">find</span>(<span class="tok-str">&quot;&lt;/div&gt;&quot;</span>).<span class="tok-fn">expect</span>(<span class="tok-str">&quot;unterminated veil&quot;</span>) + start;</span>
-<span class="ln" id="L755">        <span class="tok-kw">let</span> block = &amp;html[start..end];</span>
-<span class="ln" id="L756"></span>
-<span class="ln" id="L757">        <span class="tok-kw">let</span> <span class="tok-kw">mut</span> found: Vec&lt;f32&gt; = Vec::<span class="tok-fn">new</span>();</span>
-<span class="ln" id="L758">        <span class="tok-kw">for</span> piece <span class="tok-kw">in</span> block.<span class="tok-fn">split</span>(<span class="tok-str">&quot;animation-delay:&quot;</span>).<span class="tok-fn">skip</span>(<span class="tok-num">1</span>) {</span>
-<span class="ln" id="L759">            <span class="tok-kw">let</span> ms: String = piece.<span class="tok-fn">chars</span>().<span class="tok-fn">take_while</span>(|c| c.<span class="tok-fn">is_ascii_digit</span>()).<span class="tok-fn">collect</span>();</span>
-<span class="ln" id="L760">            <span class="tok-kw">if</span> <span class="tok-kw">let</span> <span class="tok-fn">Ok</span>(v) = ms.parse::&lt;f32&gt;() {</span>
-<span class="ln" id="L761">                found.<span class="tok-fn">push</span>(v / <span class="tok-num">1000.0</span>);</span>
-<span class="ln" id="L762">            }</span>
-<span class="ln" id="L763">        }</span>
-<span class="ln" id="L764">        assert_eq!(</span>
-<span class="ln" id="L765">            found.<span class="tok-fn">len</span>(),</span>
-<span class="ln" id="L766">            DELAYS.<span class="tok-fn">len</span>(),</span>
-<span class="ln" id="L767">            <span class="tok-str">&quot;the website has {} bars, the app has {}&quot;</span>,</span>
-<span class="ln" id="L768">            found.<span class="tok-fn">len</span>(),</span>
-<span class="ln" id="L769">            DELAYS.<span class="tok-fn">len</span>()</span>
-<span class="ln" id="L770">        );</span>
-<span class="ln" id="L771">        <span class="tok-kw">for</span> (i, (site, app)) <span class="tok-kw">in</span> found.<span class="tok-fn">iter</span>().<span class="tok-fn">zip</span>(DELAYS.<span class="tok-fn">iter</span>()).<span class="tok-fn">enumerate</span>() {</span>
-<span class="ln" id="L772">            assert!(</span>
-<span class="ln" id="L773">                (site - app).<span class="tok-fn">abs</span>() &lt; 1e-<span class="tok-num">4</span>,</span>
-<span class="ln" id="L774">                <span class="tok-str">&quot;bar {i}: website {site}s, app {app}s&quot;</span></span>
-<span class="ln" id="L775">            );</span>
-<span class="ln" id="L776">        }</span>
-<span class="ln" id="L777">    }</span>
-<span class="ln" id="L778"></span>
-<span class="ln" id="L779">    <span class="tok-com">/// Render once and read the bar heights back out of the paint list.</span></span>
-<span class="ln" id="L780">    <span class="tok-kw">fn</span> <span class="tok-fn">render_heights</span>(ctx: &amp;egui::Context, motion: Motion, time: f32) -&gt; Vec&lt;u32&gt; {</span>
-<span class="ln" id="L781">        <span class="tok-kw">let</span> output = <span class="tok-kw">crate</span>::<span class="tok-fn">headless_frame</span>(ctx, Default::<span class="tok-fn">default</span>(), |ui| {</span>
-<span class="ln" id="L782">            egui::CentralPanel::<span class="tok-fn">default</span>().<span class="tok-fn">show</span>(ui, |ui| {</span>
-<span class="ln" id="L783">                <span class="tok-fn">draw</span>(ui, egui::<span class="tok-fn">vec2</span>(<span class="tok-num">120.0</span>, <span class="tok-num">40.0</span>), motion, time);</span>
-<span class="ln" id="L784">            });</span>
-<span class="ln" id="L785">        });</span>
-<span class="ln" id="L786">        <span class="tok-kw">let</span> <span class="tok-kw">mut</span> heights = Vec::<span class="tok-fn">new</span>();</span>
-<span class="ln" id="L787">        <span class="tok-kw">for</span> clipped <span class="tok-kw">in</span> output.shapes {</span>
-<span class="ln" id="L788">            <span class="tok-kw">if</span> <span class="tok-kw">let</span> egui::Shape::<span class="tok-fn">Rect</span>(r) = &amp;clipped.shape {</span>
-<span class="ln" id="L789">                <span class="tok-com">// Quantised, so floating-point noise does not make two</span></span>
-<span class="ln" id="L790">                <span class="tok-com">// identical frames look different.</span></span>
-<span class="ln" id="L791">                heights.<span class="tok-fn">push</span>((r.rect.<span class="tok-fn">height</span>() * <span class="tok-num">100.0</span>) <span class="tok-kw">as</span> u32);</span>
-<span class="ln" id="L792">            }</span>
-<span class="ln" id="L793">        }</span>
-<span class="ln" id="L794">        heights</span>
-<span class="ln" id="L795">    }</span>
-<span class="ln" id="L796">}</span>
+<span class="ln" id="L744">    <span class="tok-com">/// Render once and read the bar heights back out of the paint list.</span></span>
+<span class="ln" id="L745">    <span class="tok-kw">fn</span> <span class="tok-fn">render_heights</span>(ctx: &amp;egui::Context, motion: Motion, time: f32) -&gt; Vec&lt;u32&gt; {</span>
+<span class="ln" id="L746">        <span class="tok-kw">let</span> output = <span class="tok-kw">crate</span>::<span class="tok-fn">headless_frame</span>(ctx, Default::<span class="tok-fn">default</span>(), |ui| {</span>
+<span class="ln" id="L747">            egui::CentralPanel::<span class="tok-fn">default</span>().<span class="tok-fn">show</span>(ui, |ui| {</span>
+<span class="ln" id="L748">                <span class="tok-fn">draw</span>(ui, egui::<span class="tok-fn">vec2</span>(<span class="tok-num">120.0</span>, <span class="tok-num">40.0</span>), motion, time);</span>
+<span class="ln" id="L749">            });</span>
+<span class="ln" id="L750">        });</span>
+<span class="ln" id="L751">        <span class="tok-kw">let</span> <span class="tok-kw">mut</span> heights = Vec::<span class="tok-fn">new</span>();</span>
+<span class="ln" id="L752">        <span class="tok-kw">for</span> clipped <span class="tok-kw">in</span> output.shapes {</span>
+<span class="ln" id="L753">            <span class="tok-kw">if</span> <span class="tok-kw">let</span> egui::Shape::<span class="tok-fn">Rect</span>(r) = &amp;clipped.shape {</span>
+<span class="ln" id="L754">                <span class="tok-com">// Quantised, so floating-point noise does not make two</span></span>
+<span class="ln" id="L755">                <span class="tok-com">// identical frames look different.</span></span>
+<span class="ln" id="L756">                heights.<span class="tok-fn">push</span>((r.rect.<span class="tok-fn">height</span>() * <span class="tok-num">100.0</span>) <span class="tok-kw">as</span> u32);</span>
+<span class="ln" id="L757">            }</span>
+<span class="ln" id="L758">        }</span>
+<span class="ln" id="L759">        heights</span>
+<span class="ln" id="L760">    }</span>
+<span class="ln" id="L761">}</span>
 </code></pre>
 </main>
 <footer class="wrap" style="padding:40px 20px;color:var(--muted)">

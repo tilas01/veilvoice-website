@@ -329,7 +329,7 @@
 <span class="ln" id="L244"><span class="tok-com">/// The signing key, in the repository as well as in each release, so it can be</span></span>
 <span class="ln" id="L245"><span class="tok-com">/// fetched from somewhere other than the release being checked.</span></span>
 <span class="ln" id="L246"><span class="tok-kw">const</span> SIGNING_KEY_IN_REPO: &amp;str =</span>
-<span class="ln" id="L247">    <span class="tok-str">&quot;https://github.com/tilas01/veilvoice/blob/main/website/assets/veilvoice-signing-key.asc&quot;</span>;</span>
+<span class="ln" id="L247">    <span class="tok-str">&quot;https://github.com/tilas01/veilvoice/blob/main/shared-assets/veilvoice-signing-key.asc&quot;</span>;</span>
 </span>
 <span class="ln" id="L248"></span>
 <span class="src-item" id="fn-slot_label_width">
@@ -1634,7 +1634,7 @@
 <span class="ln" id="L1496">    <span class="tok-kw">fn</span> <span class="tok-fn">the_signing_key_link_points_at_the_key_that_is_compiled_in</span>() {</span>
 <span class="ln" id="L1497">        <span class="tok-kw">let</span> path = concat!(</span>
 <span class="ln" id="L1498">            env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>),</span>
-<span class="ln" id="L1499">            <span class="tok-str">&quot;/../../website/assets/veilvoice-signing-key.asc&quot;</span></span>
+<span class="ln" id="L1499">            <span class="tok-str">&quot;/../../shared-assets/veilvoice-signing-key.asc&quot;</span></span>
 <span class="ln" id="L1500">        );</span>
 <span class="ln" id="L1501">        assert!(</span>
 <span class="ln" id="L1502">            std::path::Path::<span class="tok-fn">new</span>(path).<span class="tok-fn">is_file</span>(),</span>
@@ -1642,7 +1642,7 @@
 <span class="ln" id="L1504"><span class="tok-str">             points at nothing&quot;</span></span>
 <span class="ln" id="L1505">        );</span>
 <span class="ln" id="L1506">        assert!(</span>
-<span class="ln" id="L1507">            SIGNING_KEY_IN_REPO.<span class="tok-fn">ends_with</span>(<span class="tok-str">&quot;website/assets/veilvoice-signing-key.asc&quot;</span>),</span>
+<span class="ln" id="L1507">            SIGNING_KEY_IN_REPO.<span class="tok-fn">ends_with</span>(<span class="tok-str">&quot;shared-assets/veilvoice-signing-key.asc&quot;</span>),</span>
 <span class="ln" id="L1508">            <span class="tok-str">&quot;the link and the file have parted company: {SIGNING_KEY_IN_REPO}&quot;</span></span>
 <span class="ln" id="L1509">        );</span>
 <span class="ln" id="L1510">    }</span>

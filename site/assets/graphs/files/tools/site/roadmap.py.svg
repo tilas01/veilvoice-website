@@ -4,7 +4,7 @@
 <rect x="0" y="0" width="640" height="479" rx="10" fill="var(--bg-inset, #16161e)"/>
 <text x="24.0" y="38.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="var(--fg, #c0caf5)">tools/site/roadmap.py</text>
 <text x="24.0" y="58.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="var(--muted, #737aa2)">12 changes, 3 of them fixes, across 5 releases and since; 0 items ahead</text>
-<text x="24.0" y="77.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="var(--fg, #c0caf5)">The roadmap, as a page anybody can read and a picture of where it has got to.</text>
+<text x="24.0" y="77.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="var(--fg, #c0caf5)">The roadmap page: every item, grouped as ROADMAP.md groups them.</text>
 <line x1="24.0" y1="89.0" x2="616.0" y2="89.0" stroke="var(--border, #2f3549)"/>
 <line x1="28.0" y1="107.0" x2="28.0" y2="327.0" stroke="var(--border, #2f3549)" stroke-width="2"/>
 <g><title>v0.1.15, released 1 Sep 2026: 2 changes</title>

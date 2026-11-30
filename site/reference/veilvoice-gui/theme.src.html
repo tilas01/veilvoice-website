@@ -63,7 +63,7 @@
 </header>
 <main class="wrap" style="padding-top:30px">
 <h1><code>crates/veilvoice-gui/src/theme.rs</code></h1>
-<p style="color:var(--muted)"><a href="theme.html">what this file is for</a> &middot; <a href="../veilvoice-gui.html">veilvoice-gui</a> &middot; 813 lines &middot; <a href="https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-gui/src/theme.rs" rel="noopener noreferrer">the same file on GitHub</a></p>
+<p style="color:var(--muted)"><a href="theme.html">what this file is for</a> &middot; <a href="../veilvoice-gui.html">veilvoice-gui</a> &middot; 796 lines &middot; <a href="https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-gui/src/theme.rs" rel="noopener noreferrer">the same file on GitHub</a></p>
 <p style="color:var(--muted)">The file as it is in the tree, in the colours you chose. A line number is a link, and so is every box in this file&#8217;s diagram: it opens here with the function it names marked.</p>
 <pre class="src"><code>
 <span class="ln" id="L1"><span class="tok-com">// SPDX-License-Identifier: GPL-3.0-or-later</span></span>
@@ -72,7 +72,7 @@
 <span class="ln" id="L4"><span class="tok-com">//! # One palette, three front-ends</span></span>
 <span class="ln" id="L5"><span class="tok-com">//!</span></span>
 <span class="ln" id="L6"><span class="tok-com">//! Every theme here is the same set of twelve tokens the website defines in</span></span>
-<span class="ln" id="L7"><span class="tok-com">//! `website/css/themes.css`, with the same names and the same hex values, and</span></span>
+<span class="ln" id="L7"><span class="tok-com">//! `shared-assets/palette.css`, with the same names and the same hex values, and</span></span>
 <span class="ln" id="L8"><span class="tok-com">//! Tokyo Night additionally matches the escape codes the CLI emits. The three</span></span>
 <span class="ln" id="L9"><span class="tok-com">//! front-ends are meant to read as one program rather than as three tools that</span></span>
 <span class="ln" id="L10"><span class="tok-com">//! happen to share a name, and the way that is kept true is by copying the</span></span>
@@ -706,7 +706,7 @@
 <span class="ln" id="L606">    <span class="tok-attr">#[test</span>]</span>
 <span class="ln" id="L607">    <span class="tok-kw">fn</span> <span class="tok-fn">the_website_has_no_theme_the_app_is_missing</span>() {</span>
 <span class="ln" id="L608">        <span class="tok-kw">let</span> css = std::fs::<span class="tok-fn">read_to_string</span>(</span>
-<span class="ln" id="L609">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>)).<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../website/css/themes.css&quot;</span>),</span>
+<span class="ln" id="L609">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>)).<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../shared-assets/palette.css&quot;</span>),</span>
 <span class="ln" id="L610">        )</span>
 <span class="ln" id="L611">        .<span class="tok-fn">expect</span>(<span class="tok-str">&quot;themes.css should be readable from the crate directory&quot;</span>);</span>
 <span class="ln" id="L612"></span>
@@ -729,7 +729,7 @@
 <span class="ln" id="L629">            assert!(</span>
 <span class="ln" id="L630">                THEMES.<span class="tok-fn">iter</span>().<span class="tok-fn">any</span>(|t| t.id == id),</span>
 <span class="ln" id="L631">                <span class="tok-str">&quot;the website defines the &#x27;{id}&#x27; theme and the app does not. \</span></span>
-<span class="ln" id="L632"><span class="tok-str">                 Add it to THEMES, or remove it from website/css/themes.css.&quot;</span></span>
+<span class="ln" id="L632"><span class="tok-str">                 Add it to THEMES, or remove it from shared-assets/palette.css.&quot;</span></span>
 <span class="ln" id="L633">            );</span>
 <span class="ln" id="L634">        }</span>
 <span class="ln" id="L635">    }</span>
@@ -740,7 +740,7 @@
 <span class="ln" id="L640">    <span class="tok-attr">#[test</span>]</span>
 <span class="ln" id="L641">    <span class="tok-kw">fn</span> <span class="tok-fn">every_theme_matches_the_website_stylesheet</span>() {</span>
 <span class="ln" id="L642">        <span class="tok-kw">let</span> css = std::fs::<span class="tok-fn">read_to_string</span>(</span>
-<span class="ln" id="L643">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>)).<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../website/css/themes.css&quot;</span>),</span>
+<span class="ln" id="L643">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>)).<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../shared-assets/palette.css&quot;</span>),</span>
 <span class="ln" id="L644">        )</span>
 <span class="ln" id="L645">        .<span class="tok-fn">expect</span>(<span class="tok-str">&quot;themes.css should be readable from the crate directory&quot;</span>);</span>
 <span class="ln" id="L646"></span>
@@ -808,109 +808,92 @@
 <span class="ln" id="L708">        }</span>
 <span class="ln" id="L709">    }</span>
 <span class="ln" id="L710"></span>
-<span class="ln" id="L711">    <span class="tok-com">/// The website offers exactly these themes, in this order. A theme added to</span></span>
-<span class="ln" id="L712">    <span class="tok-com">/// one and not the other is the kind of drift nobody notices.</span></span>
-<span class="ln" id="L713">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L714">    <span class="tok-kw">fn</span> <span class="tok-fn">the_app_offers_the_same_themes_as_the_website</span>() {</span>
-<span class="ln" id="L715">        <span class="tok-kw">let</span> js = std::fs::<span class="tok-fn">read_to_string</span>(</span>
-<span class="ln" id="L716">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>)).<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../website/js/theme.js&quot;</span>),</span>
-<span class="ln" id="L717">        )</span>
-<span class="ln" id="L718">        .<span class="tok-fn">expect</span>(<span class="tok-str">&quot;theme.js should be readable&quot;</span>);</span>
-<span class="ln" id="L719">        <span class="tok-kw">for</span> theme <span class="tok-kw">in</span> THEMES {</span>
-<span class="ln" id="L720">            assert!(</span>
-<span class="ln" id="L721">                js.<span class="tok-fn">contains</span>(&amp;format!(<span class="tok-str">&quot;\&quot;{}\&quot;&quot;</span>, theme.id)),</span>
-<span class="ln" id="L722">                <span class="tok-str">&quot;the website does not offer {}&quot;</span>,</span>
-<span class="ln" id="L723">                theme.id</span>
-<span class="ln" id="L724">            );</span>
-<span class="ln" id="L725">        }</span>
-<span class="ln" id="L726">    }</span>
-<span class="ln" id="L727"></span>
-<span class="ln" id="L728">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L729">    <span class="tok-kw">fn</span> <span class="tok-fn">switching_theme_changes_the_palette_and_the_visuals</span>() {</span>
-<span class="ln" id="L730">        <span class="tok-kw">let</span> _alone = <span class="tok-fn">alone</span>();</span>
-<span class="ln" id="L731">        <span class="tok-fn">reset</span>();</span>
-<span class="ln" id="L732">        <span class="tok-kw">let</span> ctx = egui::Context::<span class="tok-fn">default</span>();</span>
-<span class="ln" id="L733">        <span class="tok-fn">install</span>(&amp;ctx);</span>
-<span class="ln" id="L734">        <span class="tok-kw">let</span> tokyo = palette::<span class="tok-fn">bg</span>();</span>
-<span class="ln" id="L735"></span>
-<span class="ln" id="L736">        assert!(<span class="tok-fn">set_by_id</span>(&amp;ctx, <span class="tok-str">&quot;paper&quot;</span>));</span>
-<span class="ln" id="L737">        assert_ne!(palette::<span class="tok-fn">bg</span>(), tokyo, <span class="tok-str">&quot;the palette did not change&quot;</span>);</span>
-<span class="ln" id="L738">        assert_eq!(ctx.<span class="tok-fn">global_style</span>().visuals.panel_fill, palette::<span class="tok-fn">bg</span>());</span>
-<span class="ln" id="L739">        assert!(<span class="tok-fn">active</span>().light, <span class="tok-str">&quot;paper is a light scheme&quot;</span>);</span>
-<span class="ln" id="L740"></span>
-<span class="ln" id="L741">        <span class="tok-com">// An unknown identifier must be ignored rather than fatal: a</span></span>
-<span class="ln" id="L742">        <span class="tok-com">// preferences file naming a theme this build does not have has to</span></span>
-<span class="ln" id="L743">        <span class="tok-com">// still start.</span></span>
-<span class="ln" id="L744">        assert!(!<span class="tok-fn">set_by_id</span>(&amp;ctx, <span class="tok-str">&quot;no-such-theme&quot;</span>));</span>
-<span class="ln" id="L745">        assert_eq!(<span class="tok-fn">active</span>().id, <span class="tok-str">&quot;paper&quot;</span>, <span class="tok-str">&quot;an unknown id changed the theme&quot;</span>);</span>
-<span class="ln" id="L746">        <span class="tok-fn">reset</span>();</span>
-<span class="ln" id="L747">    }</span>
-<span class="ln" id="L748"></span>
-<span class="ln" id="L749">    <span class="tok-com">/// An out-of-range index must saturate rather than panic. This is read</span></span>
-<span class="ln" id="L750">    <span class="tok-com">/// inside the paint loop, which is the worst place for an index panic.</span></span>
-<span class="ln" id="L751">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L752">    <span class="tok-kw">fn</span> <span class="tok-fn">an_impossible_index_saturates_instead_of_panicking</span>() {</span>
-<span class="ln" id="L753">        <span class="tok-kw">let</span> _alone = <span class="tok-fn">alone</span>();</span>
-<span class="ln" id="L754">        ACTIVE.<span class="tok-fn">store</span>(usize::MAX, Ordering::Relaxed);</span>
-<span class="ln" id="L755">        <span class="tok-kw">let</span> _ = <span class="tok-fn">active</span>();</span>
-<span class="ln" id="L756">        assert_eq!(<span class="tok-fn">active</span>().id, THEMES[THEMES.<span class="tok-fn">len</span>() - <span class="tok-num">1</span>].id);</span>
-<span class="ln" id="L757">        <span class="tok-fn">reset</span>();</span>
-<span class="ln" id="L758">    }</span>
-<span class="ln" id="L759"></span>
-<span class="ln" id="L760">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L761">    <span class="tok-kw">fn</span> <span class="tok-fn">theme_identifiers_are_unique_and_stable</span>() {</span>
-<span class="ln" id="L762">        <span class="tok-kw">let</span> <span class="tok-kw">mut</span> ids: Vec&lt;&amp;str&gt; = THEMES.<span class="tok-fn">iter</span>().<span class="tok-fn">map</span>(|t| t.id).<span class="tok-fn">collect</span>();</span>
-<span class="ln" id="L763">        ids.<span class="tok-fn">sort_unstable</span>();</span>
-<span class="ln" id="L764">        <span class="tok-kw">let</span> count = ids.<span class="tok-fn">len</span>();</span>
-<span class="ln" id="L765">        ids.<span class="tok-fn">dedup</span>();</span>
-<span class="ln" id="L766">        assert_eq!(ids.<span class="tok-fn">len</span>(), count, <span class="tok-str">&quot;duplicate theme id&quot;</span>);</span>
-<span class="ln" id="L767">        <span class="tok-com">// Written into the preferences file, so they must stay ASCII and plain.</span></span>
-<span class="ln" id="L768">        <span class="tok-kw">for</span> theme <span class="tok-kw">in</span> THEMES {</span>
-<span class="ln" id="L769">            assert!(</span>
-<span class="ln" id="L770">                theme.id.<span class="tok-fn">chars</span>().<span class="tok-fn">all</span>(|c| c.<span class="tok-fn">is_ascii_lowercase</span>() || c == <span class="tok-str">&#x27;-&#x27;</span>),</span>
-<span class="ln" id="L771">                <span class="tok-str">&quot;{} is not a stable identifier&quot;</span>,</span>
-<span class="ln" id="L772">                theme.id</span>
-<span class="ln" id="L773">            );</span>
-<span class="ln" id="L774">            assert!(!theme.name.<span class="tok-fn">is_empty</span>());</span>
-<span class="ln" id="L775">        }</span>
-<span class="ln" id="L776">    }</span>
-<span class="ln" id="L777"></span>
-<span class="ln" id="L778">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L779">    <span class="tok-kw">fn</span> <span class="tok-fn">font_search_covers_every_supported_platform</span>() {</span>
-<span class="ln" id="L780">        <span class="tok-kw">let</span> paths = <span class="tok-fn">user_font_paths</span>();</span>
-<span class="ln" id="L781">        assert!(paths</span>
-<span class="ln" id="L782">            .<span class="tok-fn">iter</span>()</span>
-<span class="ln" id="L783">            .<span class="tok-fn">any</span>(|p| p.<span class="tok-fn">to_string_lossy</span>().<span class="tok-fn">contains</span>(<span class="tok-str">&quot;Windows&quot;</span>)));</span>
-<span class="ln" id="L784">        assert!(paths</span>
-<span class="ln" id="L785">            .<span class="tok-fn">iter</span>()</span>
-<span class="ln" id="L786">            .<span class="tok-fn">any</span>(|p| p.<span class="tok-fn">to_string_lossy</span>().<span class="tok-fn">contains</span>(<span class="tok-str">&quot;usr/share/fonts&quot;</span>)));</span>
-<span class="ln" id="L787">        assert!(paths</span>
-<span class="ln" id="L788">            .<span class="tok-fn">iter</span>()</span>
-<span class="ln" id="L789">            .<span class="tok-fn">any</span>(|p| p.<span class="tok-fn">to_string_lossy</span>().<span class="tok-fn">contains</span>(<span class="tok-str">&quot;Library/Fonts&quot;</span>)));</span>
-<span class="ln" id="L790">    }</span>
-<span class="ln" id="L791"></span>
-<span class="ln" id="L792">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L793">    <span class="tok-kw">fn</span> <span class="tok-fn">styling_applies_without_a_window</span>() {</span>
-<span class="ln" id="L794">        <span class="tok-kw">let</span> _alone = <span class="tok-fn">alone</span>();</span>
-<span class="ln" id="L795">        <span class="tok-fn">reset</span>();</span>
-<span class="ln" id="L796">        <span class="tok-kw">let</span> ctx = egui::Context::<span class="tok-fn">default</span>();</span>
-<span class="ln" id="L797">        <span class="tok-fn">install</span>(&amp;ctx);</span>
-<span class="ln" id="L798">        assert_eq!(ctx.<span class="tok-fn">global_style</span>().visuals.panel_fill, palette::<span class="tok-fn">bg</span>());</span>
-<span class="ln" id="L799">        assert!(ctx</span>
-<span class="ln" id="L800">            .<span class="tok-fn">global_style</span>()</span>
-<span class="ln" id="L801">            .text_styles</span>
-<span class="ln" id="L802">            .<span class="tok-fn">contains_key</span>(&amp;TextStyle::Monospace));</span>
-<span class="ln" id="L803">    }</span>
-<span class="ln" id="L804"></span>
-<span class="ln" id="L805">    <span class="tok-com">/// Missing JetBrains Mono must degrade to the built-in face, never panic.</span></span>
-<span class="ln" id="L806">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L807">    <span class="tok-kw">fn</span> <span class="tok-fn">missing_font_is_not_fatal</span>() {</span>
-<span class="ln" id="L808">        <span class="tok-kw">let</span> _alone = <span class="tok-fn">alone</span>();</span>
-<span class="ln" id="L809">        <span class="tok-kw">let</span> ctx = egui::Context::<span class="tok-fn">default</span>();</span>
-<span class="ln" id="L810">        <span class="tok-kw">let</span> _found = <span class="tok-fn">install_fonts</span>(&amp;ctx);</span>
-<span class="ln" id="L811">        <span class="tok-fn">install</span>(&amp;ctx);</span>
-<span class="ln" id="L812">    }</span>
-<span class="ln" id="L813">}</span>
+<span class="ln" id="L711">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L712">    <span class="tok-kw">fn</span> <span class="tok-fn">switching_theme_changes_the_palette_and_the_visuals</span>() {</span>
+<span class="ln" id="L713">        <span class="tok-kw">let</span> _alone = <span class="tok-fn">alone</span>();</span>
+<span class="ln" id="L714">        <span class="tok-fn">reset</span>();</span>
+<span class="ln" id="L715">        <span class="tok-kw">let</span> ctx = egui::Context::<span class="tok-fn">default</span>();</span>
+<span class="ln" id="L716">        <span class="tok-fn">install</span>(&amp;ctx);</span>
+<span class="ln" id="L717">        <span class="tok-kw">let</span> tokyo = palette::<span class="tok-fn">bg</span>();</span>
+<span class="ln" id="L718"></span>
+<span class="ln" id="L719">        assert!(<span class="tok-fn">set_by_id</span>(&amp;ctx, <span class="tok-str">&quot;paper&quot;</span>));</span>
+<span class="ln" id="L720">        assert_ne!(palette::<span class="tok-fn">bg</span>(), tokyo, <span class="tok-str">&quot;the palette did not change&quot;</span>);</span>
+<span class="ln" id="L721">        assert_eq!(ctx.<span class="tok-fn">global_style</span>().visuals.panel_fill, palette::<span class="tok-fn">bg</span>());</span>
+<span class="ln" id="L722">        assert!(<span class="tok-fn">active</span>().light, <span class="tok-str">&quot;paper is a light scheme&quot;</span>);</span>
+<span class="ln" id="L723"></span>
+<span class="ln" id="L724">        <span class="tok-com">// An unknown identifier must be ignored rather than fatal: a</span></span>
+<span class="ln" id="L725">        <span class="tok-com">// preferences file naming a theme this build does not have has to</span></span>
+<span class="ln" id="L726">        <span class="tok-com">// still start.</span></span>
+<span class="ln" id="L727">        assert!(!<span class="tok-fn">set_by_id</span>(&amp;ctx, <span class="tok-str">&quot;no-such-theme&quot;</span>));</span>
+<span class="ln" id="L728">        assert_eq!(<span class="tok-fn">active</span>().id, <span class="tok-str">&quot;paper&quot;</span>, <span class="tok-str">&quot;an unknown id changed the theme&quot;</span>);</span>
+<span class="ln" id="L729">        <span class="tok-fn">reset</span>();</span>
+<span class="ln" id="L730">    }</span>
+<span class="ln" id="L731"></span>
+<span class="ln" id="L732">    <span class="tok-com">/// An out-of-range index must saturate rather than panic. This is read</span></span>
+<span class="ln" id="L733">    <span class="tok-com">/// inside the paint loop, which is the worst place for an index panic.</span></span>
+<span class="ln" id="L734">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L735">    <span class="tok-kw">fn</span> <span class="tok-fn">an_impossible_index_saturates_instead_of_panicking</span>() {</span>
+<span class="ln" id="L736">        <span class="tok-kw">let</span> _alone = <span class="tok-fn">alone</span>();</span>
+<span class="ln" id="L737">        ACTIVE.<span class="tok-fn">store</span>(usize::MAX, Ordering::Relaxed);</span>
+<span class="ln" id="L738">        <span class="tok-kw">let</span> _ = <span class="tok-fn">active</span>();</span>
+<span class="ln" id="L739">        assert_eq!(<span class="tok-fn">active</span>().id, THEMES[THEMES.<span class="tok-fn">len</span>() - <span class="tok-num">1</span>].id);</span>
+<span class="ln" id="L740">        <span class="tok-fn">reset</span>();</span>
+<span class="ln" id="L741">    }</span>
+<span class="ln" id="L742"></span>
+<span class="ln" id="L743">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L744">    <span class="tok-kw">fn</span> <span class="tok-fn">theme_identifiers_are_unique_and_stable</span>() {</span>
+<span class="ln" id="L745">        <span class="tok-kw">let</span> <span class="tok-kw">mut</span> ids: Vec&lt;&amp;str&gt; = THEMES.<span class="tok-fn">iter</span>().<span class="tok-fn">map</span>(|t| t.id).<span class="tok-fn">collect</span>();</span>
+<span class="ln" id="L746">        ids.<span class="tok-fn">sort_unstable</span>();</span>
+<span class="ln" id="L747">        <span class="tok-kw">let</span> count = ids.<span class="tok-fn">len</span>();</span>
+<span class="ln" id="L748">        ids.<span class="tok-fn">dedup</span>();</span>
+<span class="ln" id="L749">        assert_eq!(ids.<span class="tok-fn">len</span>(), count, <span class="tok-str">&quot;duplicate theme id&quot;</span>);</span>
+<span class="ln" id="L750">        <span class="tok-com">// Written into the preferences file, so they must stay ASCII and plain.</span></span>
+<span class="ln" id="L751">        <span class="tok-kw">for</span> theme <span class="tok-kw">in</span> THEMES {</span>
+<span class="ln" id="L752">            assert!(</span>
+<span class="ln" id="L753">                theme.id.<span class="tok-fn">chars</span>().<span class="tok-fn">all</span>(|c| c.<span class="tok-fn">is_ascii_lowercase</span>() || c == <span class="tok-str">&#x27;-&#x27;</span>),</span>
+<span class="ln" id="L754">                <span class="tok-str">&quot;{} is not a stable identifier&quot;</span>,</span>
+<span class="ln" id="L755">                theme.id</span>
+<span class="ln" id="L756">            );</span>
+<span class="ln" id="L757">            assert!(!theme.name.<span class="tok-fn">is_empty</span>());</span>
+<span class="ln" id="L758">        }</span>
+<span class="ln" id="L759">    }</span>
+<span class="ln" id="L760"></span>
+<span class="ln" id="L761">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L762">    <span class="tok-kw">fn</span> <span class="tok-fn">font_search_covers_every_supported_platform</span>() {</span>
+<span class="ln" id="L763">        <span class="tok-kw">let</span> paths = <span class="tok-fn">user_font_paths</span>();</span>
+<span class="ln" id="L764">        assert!(paths</span>
+<span class="ln" id="L765">            .<span class="tok-fn">iter</span>()</span>
+<span class="ln" id="L766">            .<span class="tok-fn">any</span>(|p| p.<span class="tok-fn">to_string_lossy</span>().<span class="tok-fn">contains</span>(<span class="tok-str">&quot;Windows&quot;</span>)));</span>
+<span class="ln" id="L767">        assert!(paths</span>
+<span class="ln" id="L768">            .<span class="tok-fn">iter</span>()</span>
+<span class="ln" id="L769">            .<span class="tok-fn">any</span>(|p| p.<span class="tok-fn">to_string_lossy</span>().<span class="tok-fn">contains</span>(<span class="tok-str">&quot;usr/share/fonts&quot;</span>)));</span>
+<span class="ln" id="L770">        assert!(paths</span>
+<span class="ln" id="L771">            .<span class="tok-fn">iter</span>()</span>
+<span class="ln" id="L772">            .<span class="tok-fn">any</span>(|p| p.<span class="tok-fn">to_string_lossy</span>().<span class="tok-fn">contains</span>(<span class="tok-str">&quot;Library/Fonts&quot;</span>)));</span>
+<span class="ln" id="L773">    }</span>
+<span class="ln" id="L774"></span>
+<span class="ln" id="L775">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L776">    <span class="tok-kw">fn</span> <span class="tok-fn">styling_applies_without_a_window</span>() {</span>
+<span class="ln" id="L777">        <span class="tok-kw">let</span> _alone = <span class="tok-fn">alone</span>();</span>
+<span class="ln" id="L778">        <span class="tok-fn">reset</span>();</span>
+<span class="ln" id="L779">        <span class="tok-kw">let</span> ctx = egui::Context::<span class="tok-fn">default</span>();</span>
+<span class="ln" id="L780">        <span class="tok-fn">install</span>(&amp;ctx);</span>
+<span class="ln" id="L781">        assert_eq!(ctx.<span class="tok-fn">global_style</span>().visuals.panel_fill, palette::<span class="tok-fn">bg</span>());</span>
+<span class="ln" id="L782">        assert!(ctx</span>
+<span class="ln" id="L783">            .<span class="tok-fn">global_style</span>()</span>
+<span class="ln" id="L784">            .text_styles</span>
+<span class="ln" id="L785">            .<span class="tok-fn">contains_key</span>(&amp;TextStyle::Monospace));</span>
+<span class="ln" id="L786">    }</span>
+<span class="ln" id="L787"></span>
+<span class="ln" id="L788">    <span class="tok-com">/// Missing JetBrains Mono must degrade to the built-in face, never panic.</span></span>
+<span class="ln" id="L789">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L790">    <span class="tok-kw">fn</span> <span class="tok-fn">missing_font_is_not_fatal</span>() {</span>
+<span class="ln" id="L791">        <span class="tok-kw">let</span> _alone = <span class="tok-fn">alone</span>();</span>
+<span class="ln" id="L792">        <span class="tok-kw">let</span> ctx = egui::Context::<span class="tok-fn">default</span>();</span>
+<span class="ln" id="L793">        <span class="tok-kw">let</span> _found = <span class="tok-fn">install_fonts</span>(&amp;ctx);</span>
+<span class="ln" id="L794">        <span class="tok-fn">install</span>(&amp;ctx);</span>
+<span class="ln" id="L795">    }</span>
+<span class="ln" id="L796">}</span>
 </code></pre>
 </main>
 <footer class="wrap" style="padding:40px 20px;color:var(--muted)">
