@@ -72,7 +72,7 @@
 <span class="ln" id="L4"><span class="tok-com">//! # One source of colour, cross-checked by a test</span></span>
 <span class="ln" id="L5"><span class="tok-com">//!</span></span>
 <span class="ln" id="L6"><span class="tok-com">//! The hexes below are Tokyo Night, and they are the same ones</span></span>
-<span class="ln" id="L7"><span class="tok-com">//! `website/css/themes.css` declares. They are written out here rather than</span></span>
+<span class="ln" id="L7"><span class="tok-com">//! `shared-assets/palette.css` declares. They are written out here rather than</span></span>
 <span class="ln" id="L8"><span class="tok-com">//! parsed at run time because a crate should not need the website to be on disk</span></span>
 <span class="ln" id="L9"><span class="tok-com">//! to draw a circle, and a test reads that stylesheet and fails if the two ever</span></span>
 <span class="ln" id="L10"><span class="tok-com">//! disagree, which is the same arrangement `veilvoice-gui` has had since the</span></span>
@@ -147,7 +147,7 @@
 <span class="ln" id="L69"></span>
 <span class="src-item" id="fn-palette">
 <span class="ln" id="L70"><span class="tok-com">/// One complete colour scheme, matching one `[data-theme]` block in</span></span>
-<span class="ln" id="L71"><span class="tok-com">/// `website/css/themes.css` and one entry in `veilvoice-gui`&#x27;s theme table.</span></span>
+<span class="ln" id="L71"><span class="tok-com">/// `shared-assets/palette.css` and one entry in `veilvoice-gui`&#x27;s theme table.</span></span>
 <span class="ln" id="L72"><span class="tok-com">///</span></span>
 <span class="ln" id="L73"><span class="tok-com">/// The field names are the CSS custom properties one for one: `bg` is `--bg`,</span></span>
 <span class="ln" id="L74"><span class="tok-com">/// `accent_2` is `--accent-2`. A test reads that stylesheet and fails if any of</span></span>
@@ -526,7 +526,7 @@
 <span class="ln" id="L422">    <span class="tok-attr">#[test</span>]</span>
 <span class="ln" id="L423">    <span class="tok-kw">fn</span> <span class="tok-fn">every_token_matches_the_website_stylesheet</span>() {</span>
 <span class="ln" id="L424">        <span class="tok-kw">let</span> css = std::fs::<span class="tok-fn">read_to_string</span>(</span>
-<span class="ln" id="L425">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>)).<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../website/css/themes.css&quot;</span>),</span>
+<span class="ln" id="L425">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>)).<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../shared-assets/palette.css&quot;</span>),</span>
 <span class="ln" id="L426">        )</span>
 <span class="ln" id="L427">        .<span class="tok-fn">expect</span>(<span class="tok-str">&quot;themes.css should be readable from the crate directory&quot;</span>);</span>
 <span class="ln" id="L428">        <span class="tok-kw">let</span> start = css.<span class="tok-fn">find</span>(<span class="tok-str">&quot;:root,&quot;</span>).<span class="tok-fn">expect</span>(<span class="tok-str">&quot;the default block&quot;</span>);</span>
@@ -582,7 +582,7 @@
 <span class="ln" id="L478">    <span class="tok-attr">#[test</span>]</span>
 <span class="ln" id="L479">    <span class="tok-kw">fn</span> <span class="tok-fn">every_palette_matches_the_website_stylesheet</span>() {</span>
 <span class="ln" id="L480">        <span class="tok-kw">let</span> css = std::fs::<span class="tok-fn">read_to_string</span>(</span>
-<span class="ln" id="L481">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>)).<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../website/css/themes.css&quot;</span>),</span>
+<span class="ln" id="L481">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>)).<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../shared-assets/palette.css&quot;</span>),</span>
 <span class="ln" id="L482">        )</span>
 <span class="ln" id="L483">        .<span class="tok-fn">expect</span>(<span class="tok-str">&quot;themes.css should be readable from the crate directory&quot;</span>);</span>
 <span class="ln" id="L484"></span>
@@ -638,7 +638,7 @@
 <span class="ln" id="L534">    <span class="tok-attr">#[test</span>]</span>
 <span class="ln" id="L535">    <span class="tok-kw">fn</span> <span class="tok-fn">the_stylesheet_has_no_theme_this_crate_is_missing</span>() {</span>
 <span class="ln" id="L536">        <span class="tok-kw">let</span> css = std::fs::<span class="tok-fn">read_to_string</span>(</span>
-<span class="ln" id="L537">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>)).<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../website/css/themes.css&quot;</span>),</span>
+<span class="ln" id="L537">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>)).<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../shared-assets/palette.css&quot;</span>),</span>
 <span class="ln" id="L538">        )</span>
 <span class="ln" id="L539">        .<span class="tok-fn">expect</span>(<span class="tok-str">&quot;themes.css should be readable from the crate directory&quot;</span>);</span>
 <span class="ln" id="L540"></span>

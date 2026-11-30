@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 # veilvoice-website
 
-The source code of the VeilVoice website. It has two editions: the full one, which uses a little JavaScript for the live demos, the download checker and search, and a no-JavaScript edition built from plain HTML and CSS that works with scripts switched off. A small Python toolkit imports each release of the site, serves it on your own computer, and holds the nginx setup for running it on a server.
+The source code of the VeilVoice website. It has two editions: the full one, which uses a little JavaScript for the live demos, the download checker and search, and a no-JavaScript edition built from plain HTML and CSS that works with scripts switched off. A small Python toolkit builds the site from the VeilVoice sources, serves it on your own computer, and holds the nginx setup for running it on a server.
 
 [![checks](https://github.com/tilas01/veilvoice-website/actions/workflows/checks.yml/badge.svg)](https://github.com/tilas01/veilvoice-website/actions/workflows/checks.yml)
 [![CodeQL](https://github.com/tilas01/veilvoice-website/actions/workflows/codeql.yml/badge.svg)](https://github.com/tilas01/veilvoice-website/actions/workflows/codeql.yml)
@@ -21,17 +21,36 @@ This repository holds only the website, so you can read, check or host it withou
 - **tilas01/veilvoice-website**: this repository, the website.
 - **VeilVoice IPS** (Integrity Protection Service): an optional companion that watches for tampering. Its repository is being set up, and this list will link to it once it is public.
 
+## How it works
+
+```mermaid
+flowchart LR
+  vv["tilas01/veilvoice: the program, its docs and shared pictures"] --> build["tools/build.py"]
+  pages["site/ and tools/ in this repository"] --> build
+  build --> site["the finished website in site/"]
+  site --> web["published at tilas01.github.io/veilvoice-website"]
+  subgraph chart_key ["Key"]
+    direction LR
+    key_box["Box: a part of the build"]
+    key_arrow["Arrow: what feeds what"]
+  end
+```
+
+The pages that describe VeilVoice are generated from its own sources, so the site always matches the program. [docs/WEBSITE.md](docs/WEBSITE.md) explains each page.
+
 ## What is in here
 
 | Folder | What it holds |
 | --- | --- |
 | [`site/`](site) | The website itself, ready to serve. Every page, picture and script. |
-| [`tools/import-site.py`](tools/import-site.py) | Copies the website from a VeilVoice release into `site/`, at this address. |
+| [`tools/build.py`](tools/build.py) | Builds the site from these pages and a checkout of VeilVoice. |
+| [`tools/`](tools) | The generators: the section pages, the releases, roadmap and questions pages, the wiki, the search index and the addresses. |
+| [`docs/WEBSITE.md`](docs/WEBSITE.md) | How the site is made, page by page. |
 | [`hosting/local/`](hosting/local) | A small server for reading the site on your own computer. |
 | [`hosting/nginx/`](hosting/nginx) | The configuration for serving the site from your own server with nginx. |
 | [`tests/`](tests) | Checks run on every change. |
 
-Only `site/` is published. The pages are generated from the VeilVoice sources, so to change what a page says, change its source in tilas01/veilvoice: an edit made directly in `site/` is replaced by the next import. The generators are moving into this repository next, and this section will say so when they have.
+Only `site/` is published. Most pages describe VeilVoice, so they are generated from its sources: to change what a page says about the program, change it in tilas01/veilvoice and rebuild. To change how the site looks or works, change `site/` or `tools/` here. [docs/WEBSITE.md](docs/WEBSITE.md) has the details.
 
 ## Reading it on your own computer
 
@@ -51,19 +70,21 @@ Open the address it prints, normally <http://localhost:8000>. The server listens
 
 [`hosting/nginx/veilvoice.conf`](hosting/nginx/veilvoice.conf) serves `site/` over HTTPS behind Cloudflare, with a strict Content-Security-Policy, HSTS and the other security headers in [`veilvoice-headers.conf`](hosting/nginx/veilvoice-headers.conf). It keeps no access log, so the server holds no record of who visited. Replace `your.domain` with your domain and follow the comments at the top of each file.
 
-## Importing a new release
+## Building the site
+
+You need Python 3.12 or later, node 22 and a clone of [VeilVoice](https://github.com/tilas01/veilvoice) beside this one.
 
 ```bash
-python3 tools/import-site.py --from ../veilvoice                # the latest release
-python3 tools/import-site.py --from ../veilvoice --ref v0.1.23  # a particular one
-python3 tools/import-site.py --from ../veilvoice --check        # confirm site/ matches
+python3 tools/build.py --from ../veilvoice                # from VeilVoice's main
+python3 tools/build.py --from ../veilvoice --ref v0.1.24  # from a release
+python3 tools/build.py --from ../veilvoice --check        # confirm site/ is up to date
 ```
 
-It reads the release through git, so uncommitted work never reaches the site. It points every link at this website's address, keeps the 404 page out of the sitemap and adds the Google Search Console tag to the home page.
+It reads VeilVoice through git, so uncommitted work never reaches the site, and it changes nothing in that checkout. Every generator runs, then every site test suite, and only then is `site/` replaced. Every link points at this website's address, the 404 page stays out of the sitemap and the home page keeps the Google Search Console tag.
 
 ## The Search Console tag
 
-The home page carries a `google-site-verification` tag. Google uses it to confirm that this site belongs to tilas01, and drops the site from Search Console the moment it disappears. It must stay on the home page for good. The importer adds it, the tests fail without it, and the publishing workflow refuses to publish a home page that lacks it.
+The home page carries a `google-site-verification` tag. Google uses it to confirm that this site belongs to tilas01, and drops the site from Search Console the moment it disappears. It must stay on the home page for good. The build adds it, the tests fail without it, and the publishing workflow refuses to publish a home page that lacks it.
 
 ## How this repository is kept safe
 

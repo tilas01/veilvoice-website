@@ -64,7 +64,7 @@
 <main class="wrap" style="padding-top:30px">
 <p><img src="../../assets/banners/veilvoice-gui/theme.svg" alt="theme.rs" width="1200" height="150" style="width:100%;height:auto"></p>
 <h1><code>crates/veilvoice-gui/src/theme.rs</code></h1>
-<p style="color:var(--muted)"><a href="../veilvoice-gui.html">veilvoice-gui</a> &middot; 813 lines &middot; <a href="theme.src.html">read the source here</a> &middot; <a href="https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-gui/src/theme.rs" rel="noopener noreferrer">or on GitHub</a></p>
+<p style="color:var(--muted)"><a href="../veilvoice-gui.html">veilvoice-gui</a> &middot; 796 lines &middot; <a href="theme.src.html">read the source here</a> &middot; <a href="https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-gui/src/theme.rs" rel="noopener noreferrer">or on GitHub</a></p>
 <div class="wiki-layout">
 <nav class="toc" aria-label="Contents">
   <a href="#one-palette-three-front-ends">One palette, three front-ends</a>
@@ -78,7 +78,7 @@
 <section id="s-about">
 <p>Colour schemes for the desktop app.</p>
 <h2 id="one-palette-three-front-ends">One palette, three front-ends</h2>
-<p>Every theme here is the same set of twelve tokens the website defines in <code>website/css/themes.css</code>, with the same names and the same hex values, and Tokyo Night additionally matches the escape codes the CLI emits. The three front-ends are meant to read as one program rather than as three tools that happen to share a name, and the way that is kept true is by copying the numbers rather than by approximating them. Tests assert <strong>every token of every theme</strong> against the stylesheet, in <strong>both directions</strong> -- so a colour changed on either side, a theme removed from either side, or a theme added to the website and forgotten here all fail the build rather than shipping as two products that no longer look alike.</p>
+<p>Every theme here is the same set of twelve tokens the website defines in <code>shared-assets/palette.css</code>, with the same names and the same hex values, and Tokyo Night additionally matches the escape codes the CLI emits. The three front-ends are meant to read as one program rather than as three tools that happen to share a name, and the way that is kept true is by copying the numbers rather than by approximating them. Tests assert <strong>every token of every theme</strong> against the stylesheet, in <strong>both directions</strong> -- so a colour changed on either side, a theme removed from either side, or a theme added to the website and forgotten here all fail the build rather than shipping as two products that no longer look alike.</p>
 <h2 id="why-the-active-theme-is-an-index-not-a-lock">Why the active theme is an index, not a lock</h2>
 <p>Colours are read on every repaint, from the UI thread, dozens of times a frame. A <code>Mutex</code> around the palette would be a lock taken hundreds of times a second to read a constant, and a poisoned one would take the window with it. Instead the themes are a <code>const</code> array and the selection is a single <code>AtomicUsize</code>: reading is one relaxed load, it cannot fail, and it cannot be poisoned.</p>
 <p>The index is clamped on read as well as on write. A value that somehow got out of range would otherwise panic on a slice index, in a paint loop, which is the worst possible place for it -- so the read saturates to the default instead.</p>
@@ -88,7 +88,7 @@
 </section>
 <section id="s-contains">
 <h2 id="what-this-file-contains">WHAT THIS FILE CONTAINS</h2>
-<p>813 lines defining <strong>10 functions</strong> (8 public), <strong>1 type</strong> and <strong>4 constants</strong>. Everything below is read out of the source, so it cannot disagree with the code.</p>
+<p>796 lines defining <strong>10 functions</strong> (8 public), <strong>1 type</strong> and <strong>4 constants</strong>. Everything below is read out of the source, so it cannot disagree with the code.</p>
 <p><strong>The types it owns.</strong></p><ul>
 <li><code>struct Theme</code> <span style="color:var(--muted)">line 54</span> &middot; One complete colour scheme.</li>
 </ul>

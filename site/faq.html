@@ -7,6 +7,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Search Console reads this tag to confirm that tilas01 controls this site.
+     It must stay on the home page for as long as the site is listed there. -->
+<meta name="google-site-verification" content="PrXwNiHGNWIM2txx_q0gUkifC33DUK5qk3cMkXYangc" />
 <title>Questions people ask &middot; VeilVoice</title>
 <meta name="description" content="Answers to what actually gets asked, including the ones where the answer is that it does not do that.">
 <link rel="icon" href="assets/icon-32.png" type="image/png">
@@ -114,6 +117,7 @@
 </ul>
 </nav>
 <p>Every claim here is also made somewhere it can be checked: the whitepaper, the audit, the user guide or the source. Where the answer is that VeilVoice does not do something, that is the answer rather than a gap.</p>
+<p>The website&#x27;s questions page is built from this file by <code>tools/site/faq.py</code> in tilas01/veilvoice-website. This file is the source; edit it here.</p>
 <h3 id="what-does-veilvoice-actually-do">What does VeilVoice actually do?</h3>
 <p>It destroys the biometric voiceprint of a speaker and keeps the words. Pitch, formants, timbre, micro timing and the melody of an accent go; what was said stays intelligible and transcribable.</p>
 <p>That is the whole claim, and the second half is deliberate. A scrambler you cannot understand protects nobody, because nobody uses it.</p>
@@ -149,7 +153,7 @@
 <p>Free software, GPL-3.0-or-later. The source is the whole of it: no separate paid version, no telemetry, nothing held back.</p>
 <h3 id="who-wrote-it-and-why-a-pseudonym">Who wrote it, and why a pseudonym?</h3>
 <p>It is published under the name tilas01. The pseudonym is deliberate, and it costs something concrete rather than nothing: kernel-level enforcement on Windows and macOS needs a certificate issued to a verified legal identity, and so does macOS notarisation. Those are unavailable here, and the roadmap says so rather than describing them as future work.</p>
-<p>tilas01 is the developer: the architecture, the decisions about what this does and refuses to do, and a great deal of the code are theirs directly. Some of the code, the documentation and this website were drafted with the help of Claude, Anthropic&#x27;s assistant, working to that direction. Nothing reaches a release unread. Every change is reviewed, built and tested first, and the audit rounds in <code>docs/AUDIT.md</code> are the record of that review finding its own mistakes.</p>
+<p>tilas01 is the developer: the architecture, the decisions about what this does and refuses to do, and a great deal of the code are theirs directly. Some of the code, the documentation and this website were drafted with the help of Claude Code, Anthropic&#x27;s coding assistant, working to that direction. Nothing reaches a release unread. Every change is reviewed, built and tested first, and the audit rounds in <code>docs/AUDIT.md</code> are the record of that review finding its own mistakes.</p>
 <h3 id="how-do-i-know-the-download-is-the-one-that-was-published">How do I know the download is the one that was published?</h3>
 <p>Run <code>veilvoice verify</code> in the folder you downloaded to, or drop the archive on the desktop application&#x27;s verify tab. That is the whole instruction, and it does every check below in the right order.</p>
 <p>The checks, and the order is the point:</p>

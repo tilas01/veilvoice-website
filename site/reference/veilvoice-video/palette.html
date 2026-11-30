@@ -79,7 +79,7 @@
 <section id="s-about">
 <p>Colours: the site&#x27;s own tokens, and one per speaker.</p>
 <h2 id="one-source-of-colour-cross-checked-by-a-test">One source of colour, cross-checked by a test</h2>
-<p>The hexes below are Tokyo Night, and they are the same ones <code>website/css/themes.css</code> declares. They are written out here rather than parsed at run time because a crate should not need the website to be on disk to draw a circle, and a test reads that stylesheet and fails if the two ever disagree, which is the same arrangement <code>veilvoice-gui</code> has had since the themes existed.</p>
+<p>The hexes below are Tokyo Night, and they are the same ones <code>shared-assets/palette.css</code> declares. They are written out here rather than parsed at run time because a crate should not need the website to be on disk to draw a circle, and a test reads that stylesheet and fails if the two ever disagree, which is the same arrangement <code>veilvoice-gui</code> has had since the themes existed.</p>
 <h2 id="ten-speaker-colours-ordered-by-measurement-rather-than-by-eye">Ten speaker colours, ordered by measurement rather than by eye</h2>
 <p>Six of them are palette tokens. The other four are from the wider Tokyo Night set, chosen to sit between the tokens.</p>
 <p>The <strong>order</strong> was first written down by looking at a hue wheel, and it was wrong: a test comparing every pair found a further-apart pair than the one put first. So the order is now computed rather than judged, by <code>distance</code>, the &quot;redmean&quot; approximation, which is the cheap standard stand-in for perceptual difference and weights green most because the eye does.</p>
@@ -97,7 +97,7 @@
 <h2 id="what-this-file-contains">WHAT THIS FILE CONTAINS</h2>
 <p>747 lines defining <strong>9 functions</strong> (9 public), <strong>1 type</strong> and <strong>8 constants</strong>. Everything below is read out of the source, so it cannot disagree with the code.</p>
 <p><strong>The types it owns.</strong></p><ul>
-<li><code>struct Palette</code> <span style="color:var(--muted)">line 78</span> &middot; One complete colour scheme, matching one data-theme block in website/css/themes.css and one entry in veilvoice-gui&#x27;s theme table.</li>
+<li><code>struct Palette</code> <span style="color:var(--muted)">line 78</span> &middot; One complete colour scheme, matching one data-theme block in shared-assets/palette.css and one entry in veilvoice-gui&#x27;s theme table.</li>
 </ul>
 <p><strong>What happens when it runs.</strong> These are the ways in: public, and nothing else in this file calls them, so they are what an outside caller reaches first.</p><ul>
 <li><code>by_id</code> <span style="color:var(--muted)">line 279</span> &middot; The palette with this identifier.
@@ -237,7 +237,7 @@ flowchart TD
 <tr><td><code>BORDER</code> <sub>pub const</sub></td><td><a href="palette.src.html#fn-border">64</a></td><td>Hairlines and dividers.</td></tr>
 <tr><td><code>FG</code> <sub>pub const</sub></td><td><a href="palette.src.html#fn-fg">66</a></td><td>Body text.</td></tr>
 <tr><td><code>MUTED</code> <sub>pub const</sub></td><td><a href="palette.src.html#fn-muted">68</a></td><td>Secondary text.</td></tr>
-<tr><td><code>Palette</code> <sub>pub struct</sub></td><td><a href="palette.src.html#fn-palette">78</a></td><td>One complete colour scheme, matching one data-theme block in website/css/themes.css and one entry in veilvoice-gui&#x27;s theme table.</td></tr>
+<tr><td><code>Palette</code> <sub>pub struct</sub></td><td><a href="palette.src.html#fn-palette">78</a></td><td>One complete colour scheme, matching one data-theme block in shared-assets/palette.css and one entry in veilvoice-gui&#x27;s theme table.</td></tr>
 <tr><td><code>PALETTES</code> <sub>pub const</sub></td><td><a href="palette.src.html#fn-palettes">115</a></td><td>Every palette, in the order the pickers show them.</td></tr>
 <tr><td><code>DEFAULT_ID</code> <sub>pub const</sub></td><td><a href="palette.src.html#fn-default_id">272</a></td><td>The palette a render uses unless one is named.</td></tr>
 <tr><td><code>by_id</code> <sub>pub fn</sub></td><td><a href="palette.src.html#fn-by_id">279</a></td><td>The palette with this identifier.</td></tr>
