@@ -12,7 +12,6 @@
 <meta name="google-site-verification" content="PrXwNiHGNWIM2txx_q0gUkifC33DUK5qk3cMkXYangc" />
 <title>Releases &middot; VeilVoice</title>
 <meta name="description" content="Every version of VeilVoice, what changed in it, and where to get it.">
-<link rel="icon" href="assets/icon-32.png" type="image/png">
 <!-- Declarative, so it costs no script and works with JavaScript off.
      Same-origin only: a prefetch is a real request, and a privacy tool
      quietly reaching a third party to feel fast would undercut its own
@@ -29,20 +28,23 @@
 <script src="js/banner.js" defer></script>
 <script src="js/teleport.js" defer></script>
 <!-- Written by tools/site/seo.py. Edit that, not this. -->
-<link rel="canonical" href="https://tilas01.github.io/veilvoice-website/releases.html">
+<link rel="canonical" href="https://veilvoice.dev/releases.html">
+<link rel="icon" href="favicon.ico">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="VeilVoice">
-<meta property="og:url" content="https://tilas01.github.io/veilvoice-website/releases.html">
+<meta property="og:url" content="https://veilvoice.dev/releases.html">
 <meta property="og:title" content="Releases · VeilVoice">
 <meta property="og:description" content="Every version of VeilVoice, what changed in it, and where to get it.">
-<meta property="og:image" content="https://tilas01.github.io/veilvoice-website/assets/banner.png">
+<meta property="og:image" content="https://veilvoice.dev/assets/banner.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="VeilVoice: irreversible voice de-identification">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Releases · VeilVoice">
 <meta name="twitter:description" content="Every version of VeilVoice, what changed in it, and where to get it.">
-<meta name="twitter:image" content="https://tilas01.github.io/veilvoice-website/assets/banner.png">
+<meta name="twitter:image" content="https://veilvoice.dev/assets/banner.png">
 <!-- end of the generated addresses -->
 </head>
 <body>
@@ -2547,7 +2549,7 @@ veilvoice-verify file veilvoice-v0.1.9-linux-x86_64.tar.gz \
 <p>Optional extras are asked once, default to <strong>no</strong>, and are not installed at all under <code>--yes</code> -- which means &quot;do not ask me&quot;, not &quot;assume yes&quot;. VB-CABLE is proprietary donationware, so the Windows script only opens VB-Audio&#x27;s page: it will not accept somebody else&#x27;s licence on your behalf.</p>
 <p>Documented in <code>docs/INSTALL.md</code>(docs/INSTALL.md), which puts the <strong>by-hand</strong> route first, because &quot;run this script and trust it&quot; is a strange thing to ask on behalf of a tool whose argument is that you should not have to trust anybody.</p>
 <h4 id="search-the-whole-project">Search the whole project</h4>
-<p>A new <a href="https://tilas01.github.io/veilvoice/search.html">search page</a> indexes every tracked file -- the Rust and its doc comments, the documentation, the website, the tests, the build and the licences -- with sorting and filtering. Results link to the exact line on GitHub or the exact section on the site.</p>
+<p>A new <a href="https://veilvoice.dev/search.html">search page</a> indexes every tracked file -- the Rust and its doc comments, the documentation, the website, the tests, the build and the licences -- with sorting and filtering. Results link to the exact line on GitHub or the exact section on the site.</p>
 <p>It works <strong>without JavaScript</strong>. <code>website/nojs/search.html</code> is a complete static index of every file and section, generated from the same walk of the repository, so the two cannot disagree. The whole corpus is in the page and your browser&#x27;s own find-in-page searches it. Everything is expanded rather than folded away, because text inside a collapsed <code>&lt;details&gt;</code> is not searchable on every browser, and an index that answers confidently with nothing is worse than no index.</p>
 <p>Coverage is stated precisely rather than rounded up: documentation, the website, the build files and the licences are complete; Rust is indexed by item name and doc comment, <strong>not</strong> by function body.</p>
 <h4 id="packaging-and-platforms">Packaging and platforms</h4>

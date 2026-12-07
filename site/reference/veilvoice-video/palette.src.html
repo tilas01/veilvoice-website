@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>crates/veilvoice-video/src/palette.rs source &#183; VeilVoice reference</title>
 <meta name="description" content="The source of crates/veilvoice-video/src/palette.rs, on this site.">
-<link rel="icon" href="../../assets/icon-32.png" type="image/png">
 <link rel="prefetch" href="../../index.html">
 <link rel="prefetch" href="../../wiki.html">
 <link rel="stylesheet" href="../../css/themes.css">
@@ -17,20 +16,23 @@
 <script src="../../js/legal.js" defer></script>
 <script src="../../js/teleport.js" defer></script>
 <!-- Written by tools/site/seo.py. Edit that, not this. -->
-<link rel="canonical" href="https://tilas01.github.io/veilvoice-website/reference/veilvoice-video/palette.src.html">
+<link rel="canonical" href="https://veilvoice.dev/reference/veilvoice-video/palette.src.html">
+<link rel="icon" href="../../favicon.ico">
+<link rel="icon" href="../../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="VeilVoice">
-<meta property="og:url" content="https://tilas01.github.io/veilvoice-website/reference/veilvoice-video/palette.src.html">
+<meta property="og:url" content="https://veilvoice.dev/reference/veilvoice-video/palette.src.html">
 <meta property="og:title" content="crates/veilvoice-video/src/palette.rs source · VeilVoice reference">
 <meta property="og:description" content="The source of crates/veilvoice-video/src/palette.rs, on this site.">
-<meta property="og:image" content="https://tilas01.github.io/veilvoice-website/assets/banner.png">
+<meta property="og:image" content="https://veilvoice.dev/assets/banner.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="VeilVoice: irreversible voice de-identification">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="crates/veilvoice-video/src/palette.rs source · VeilVoice reference">
 <meta name="twitter:description" content="The source of crates/veilvoice-video/src/palette.rs, on this site.">
-<meta name="twitter:image" content="https://tilas01.github.io/veilvoice-website/assets/banner.png">
+<meta name="twitter:image" content="https://veilvoice.dev/assets/banner.png">
 <!-- end of the generated addresses -->
 </head>
 <body>
@@ -63,7 +65,7 @@
 </header>
 <main class="wrap" style="padding-top:30px">
 <h1><code>crates/veilvoice-video/src/palette.rs</code></h1>
-<p style="color:var(--muted)"><a href="palette.html">what this file is for</a> &middot; <a href="../veilvoice-video.html">veilvoice-video</a> &middot; 747 lines &middot; <a href="https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-video/src/palette.rs" rel="noopener noreferrer">the same file on GitHub</a></p>
+<p style="color:var(--muted)"><a href="palette.html">what this file is for</a> &middot; <a href="../veilvoice-video.html">veilvoice-video</a> &middot; 750 lines &middot; <a href="https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-video/src/palette.rs" rel="noopener noreferrer">the same file on GitHub</a></p>
 <p style="color:var(--muted)">The file as it is in the tree, in the colours you chose. A line number is a link, and so is every box in this file&#8217;s diagram: it opens here with the function it names marked.</p>
 <pre class="src"><code>
 <span class="ln" id="L1"><span class="tok-com">// SPDX-License-Identifier: GPL-3.0-or-later</span></span>
@@ -526,329 +528,332 @@
 <span class="ln" id="L422">    <span class="tok-attr">#[test</span>]</span>
 <span class="ln" id="L423">    <span class="tok-kw">fn</span> <span class="tok-fn">every_token_matches_the_website_stylesheet</span>() {</span>
 <span class="ln" id="L424">        <span class="tok-kw">let</span> css = std::fs::<span class="tok-fn">read_to_string</span>(</span>
-<span class="ln" id="L425">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>)).<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../shared-assets/palette.css&quot;</span>),</span>
-<span class="ln" id="L426">        )</span>
-<span class="ln" id="L427">        .<span class="tok-fn">expect</span>(<span class="tok-str">&quot;themes.css should be readable from the crate directory&quot;</span>);</span>
-<span class="ln" id="L428">        <span class="tok-kw">let</span> start = css.<span class="tok-fn">find</span>(<span class="tok-str">&quot;:root,&quot;</span>).<span class="tok-fn">expect</span>(<span class="tok-str">&quot;the default block&quot;</span>);</span>
-<span class="ln" id="L429">        <span class="tok-kw">let</span> block = &amp;css[start..css[start..].<span class="tok-fn">find</span>(<span class="tok-str">&#x27;}&#x27;</span>).<span class="tok-fn">unwrap</span>() + start];</span>
-<span class="ln" id="L430"></span>
-<span class="ln" id="L431">        <span class="tok-kw">for</span> (token, expected) <span class="tok-kw">in</span> [</span>
-<span class="ln" id="L432">            (<span class="tok-str">&quot;--bg:&quot;</span>, BG),</span>
-<span class="ln" id="L433">            (<span class="tok-str">&quot;--bg-inset:&quot;</span>, BG_INSET),</span>
-<span class="ln" id="L434">            (<span class="tok-str">&quot;--border:&quot;</span>, BORDER),</span>
-<span class="ln" id="L435">            (<span class="tok-str">&quot;--fg:&quot;</span>, FG),</span>
-<span class="ln" id="L436">            (<span class="tok-str">&quot;--muted:&quot;</span>, MUTED),</span>
-<span class="ln" id="L437">            (<span class="tok-str">&quot;--accent:&quot;</span>, SPEAKERS[<span class="tok-num">5</span>]),</span>
-<span class="ln" id="L438">            (<span class="tok-str">&quot;--ok:&quot;</span>, SPEAKERS[<span class="tok-num">4</span>]),</span>
-<span class="ln" id="L439">            (<span class="tok-str">&quot;--err:&quot;</span>, SPEAKERS[<span class="tok-num">6</span>]),</span>
-<span class="ln" id="L440">            (<span class="tok-str">&quot;--cyan:&quot;</span>, SPEAKERS[<span class="tok-num">8</span>]),</span>
-<span class="ln" id="L441">            (<span class="tok-str">&quot;--warn:&quot;</span>, SPEAKERS[<span class="tok-num">9</span>]),</span>
-<span class="ln" id="L442">            (<span class="tok-str">&quot;--accent-2:&quot;</span>, SPEAKERS[<span class="tok-num">3</span>]),</span>
-<span class="ln" id="L443">        ] {</span>
-<span class="ln" id="L444">            <span class="tok-kw">let</span> at = block</span>
-<span class="ln" id="L445">                .<span class="tok-fn">find</span>(token)</span>
-<span class="ln" id="L446">                .<span class="tok-fn">unwrap_or_else</span>(|| panic!(<span class="tok-str">&quot;{token} is not in themes.css&quot;</span>));</span>
-<span class="ln" id="L447">            <span class="tok-kw">let</span> rest = &amp;block[at + token.<span class="tok-fn">len</span>()..];</span>
-<span class="ln" id="L448">            <span class="tok-kw">let</span> found = rest.<span class="tok-fn">trim_start</span>();</span>
-<span class="ln" id="L449">            assert!(</span>
-<span class="ln" id="L450">                found.<span class="tok-fn">to_ascii_lowercase</span>().<span class="tok-fn">starts_with</span>(expected),</span>
-<span class="ln" id="L451">                <span class="tok-str">&quot;{token} is {} in themes.css and {expected} here&quot;</span>,</span>
-<span class="ln" id="L452">                &amp;found[..<span class="tok-num">7</span>.<span class="tok-fn">min</span>(found.<span class="tok-fn">len</span>())]</span>
-<span class="ln" id="L453">            );</span>
-<span class="ln" id="L454">        }</span>
-<span class="ln" id="L455">    }</span>
-<span class="ln" id="L456"></span>
-<span class="ln" id="L457">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L458">    <span class="tok-kw">fn</span> <span class="tok-fn">every_speaker_colour_is_a_valid_hex_and_they_are_all_different</span>() {</span>
-<span class="ln" id="L459">        <span class="tok-kw">let</span> <span class="tok-kw">mut</span> seen = Vec::<span class="tok-fn">new</span>();</span>
-<span class="ln" id="L460">        <span class="tok-kw">for</span> (slot, colour) <span class="tok-kw">in</span> SPEAKERS.<span class="tok-fn">iter</span>().<span class="tok-fn">enumerate</span>() {</span>
-<span class="ln" id="L461">            assert!(<span class="tok-fn">rgb</span>(colour).<span class="tok-fn">is_some</span>(), <span class="tok-str">&quot;slot {slot} is not a colour&quot;</span>);</span>
-<span class="ln" id="L462">            assert!(!seen.<span class="tok-fn">contains</span>(colour), <span class="tok-str">&quot;slot {slot} repeats {colour}&quot;</span>);</span>
-<span class="ln" id="L463">            seen.<span class="tok-fn">push</span>(colour);</span>
-<span class="ln" id="L464">        }</span>
-<span class="ln" id="L465">        assert_eq!(SPEAKERS.<span class="tok-fn">len</span>(), <span class="tok-num">10</span>);</span>
-<span class="ln" id="L466">    }</span>
-<span class="ln" id="L467"></span>
-<span class="ln" id="L468">    <span class="tok-com">/// Two speakers is the common case, so slots 0 and 1 must be **the**</span></span>
-<span class="ln" id="L469">    <span class="tok-com">/// furthest-apart pair in the set. The first version of this table failed</span></span>
-<span class="ln" id="L470">    <span class="tok-com">/// exactly here, which is why the order is computed rather than judged.</span></span>
-<span class="ln" id="L471">    <span class="tok-com">/// Every palette here is a palette the website has, with the same hexes.</span></span>
-<span class="ln" id="L472">    <span class="tok-com">///</span></span>
-<span class="ln" id="L473">    <span class="tok-com">/// The same arrangement `veilvoice-gui` has had since the themes existed:</span></span>
-<span class="ln" id="L474">    <span class="tok-com">/// the values are written out so a crate needs no website on disk to draw</span></span>
-<span class="ln" id="L475">    <span class="tok-com">/// a circle, and this reads the stylesheet and fails if the two ever part</span></span>
-<span class="ln" id="L476">    <span class="tok-com">/// company. Without it a theme could be changed on the site and a rendered</span></span>
-<span class="ln" id="L477">    <span class="tok-com">/// video would quietly keep the old colours.</span></span>
-<span class="ln" id="L478">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L479">    <span class="tok-kw">fn</span> <span class="tok-fn">every_palette_matches_the_website_stylesheet</span>() {</span>
-<span class="ln" id="L480">        <span class="tok-kw">let</span> css = std::fs::<span class="tok-fn">read_to_string</span>(</span>
-<span class="ln" id="L481">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>)).<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../shared-assets/palette.css&quot;</span>),</span>
-<span class="ln" id="L482">        )</span>
-<span class="ln" id="L483">        .<span class="tok-fn">expect</span>(<span class="tok-str">&quot;themes.css should be readable from the crate directory&quot;</span>);</span>
-<span class="ln" id="L484"></span>
-<span class="ln" id="L485">        <span class="tok-kw">for</span> palette <span class="tok-kw">in</span> PALETTES {</span>
-<span class="ln" id="L486">            <span class="tok-com">// The block for this theme: from its selector to the closing brace.</span></span>
-<span class="ln" id="L487">            <span class="tok-kw">let</span> marker = format!(<span class="tok-str">&quot;[data-theme=\&quot;{}\&quot;]&quot;</span>, palette.id);</span>
-<span class="ln" id="L488">            <span class="tok-kw">let</span> start = css</span>
-<span class="ln" id="L489">                .<span class="tok-fn">find</span>(&amp;marker)</span>
-<span class="ln" id="L490">                .<span class="tok-fn">unwrap_or_else</span>(|| panic!(<span class="tok-str">&quot;{} is not in themes.css&quot;</span>, palette.id));</span>
-<span class="ln" id="L491">            <span class="tok-kw">let</span> block = &amp;css[start..];</span>
-<span class="ln" id="L492">            <span class="tok-kw">let</span> end = block.<span class="tok-fn">find</span>(<span class="tok-str">&#x27;}&#x27;</span>).<span class="tok-fn">expect</span>(<span class="tok-str">&quot;a theme block must close&quot;</span>);</span>
-<span class="ln" id="L493">            <span class="tok-kw">let</span> block = &amp;block[..end];</span>
-<span class="ln" id="L494"></span>
-<span class="ln" id="L495">            <span class="tok-kw">for</span> (token, value) <span class="tok-kw">in</span> [</span>
-<span class="ln" id="L496">                (<span class="tok-str">&quot;--bg&quot;</span>, palette.bg),</span>
-<span class="ln" id="L497">                (<span class="tok-str">&quot;--bg-soft&quot;</span>, palette.bg_soft),</span>
-<span class="ln" id="L498">                (<span class="tok-str">&quot;--bg-inset&quot;</span>, palette.bg_inset),</span>
-<span class="ln" id="L499">                (<span class="tok-str">&quot;--border&quot;</span>, palette.border),</span>
-<span class="ln" id="L500">                (<span class="tok-str">&quot;--fg&quot;</span>, palette.fg),</span>
-<span class="ln" id="L501">                (<span class="tok-str">&quot;--muted&quot;</span>, palette.muted),</span>
-<span class="ln" id="L502">                (<span class="tok-str">&quot;--accent&quot;</span>, palette.accent),</span>
-<span class="ln" id="L503">                (<span class="tok-str">&quot;--accent-2&quot;</span>, palette.accent_2),</span>
-<span class="ln" id="L504">                (<span class="tok-str">&quot;--cyan&quot;</span>, palette.cyan),</span>
-<span class="ln" id="L505">                (<span class="tok-str">&quot;--ok&quot;</span>, palette.ok),</span>
-<span class="ln" id="L506">                (<span class="tok-str">&quot;--warn&quot;</span>, palette.warn),</span>
-<span class="ln" id="L507">                (<span class="tok-str">&quot;--err&quot;</span>, palette.err),</span>
-<span class="ln" id="L508">            ] {</span>
-<span class="ln" id="L509">                <span class="tok-com">// `--accent` would otherwise match `--accent-2`.</span></span>
-<span class="ln" id="L510">                <span class="tok-kw">let</span> wanted = format!(<span class="tok-str">&quot;{token}:&quot;</span>);</span>
-<span class="ln" id="L511">                <span class="tok-kw">let</span> at = block</span>
-<span class="ln" id="L512">                    .<span class="tok-fn">match_indices</span>(&amp;wanted)</span>
-<span class="ln" id="L513">                    .<span class="tok-fn">find</span>(|(index, _)| {</span>
-<span class="ln" id="L514">                        block[..*index].<span class="tok-fn">ends_with</span>(char::is_whitespace) || *index == <span class="tok-num">0</span></span>
-<span class="ln" id="L515">                    })</span>
-<span class="ln" id="L516">                    .<span class="tok-fn">unwrap_or_else</span>(|| panic!(<span class="tok-str">&quot;{} has no {token}&quot;</span>, palette.id))</span>
-<span class="ln" id="L517">                    .<span class="tok-num">0</span>;</span>
-<span class="ln" id="L518">                <span class="tok-kw">let</span> rest = &amp;block[at + wanted.<span class="tok-fn">len</span>()..];</span>
-<span class="ln" id="L519">                <span class="tok-kw">let</span> declared = rest.<span class="tok-fn">trim_start</span>();</span>
-<span class="ln" id="L520">                assert!(</span>
-<span class="ln" id="L521">                    declared.<span class="tok-fn">to_lowercase</span>().<span class="tok-fn">starts_with</span>(&amp;value.<span class="tok-fn">to_lowercase</span>()),</span>
-<span class="ln" id="L522">                    <span class="tok-str">&quot;{} {token} is {} here and {} in themes.css&quot;</span>,</span>
-<span class="ln" id="L523">                    palette.id,</span>
-<span class="ln" id="L524">                    value,</span>
-<span class="ln" id="L525">                    &amp;declared[..<span class="tok-num">7</span>.<span class="tok-fn">min</span>(declared.<span class="tok-fn">len</span>())]</span>
-<span class="ln" id="L526">                );</span>
-<span class="ln" id="L527">            }</span>
-<span class="ln" id="L528">        }</span>
-<span class="ln" id="L529">    }</span>
-<span class="ln" id="L530"></span>
-<span class="ln" id="L531">    <span class="tok-com">/// The stylesheet must not hold a theme this crate has never heard of. A</span></span>
-<span class="ln" id="L532">    <span class="tok-com">/// picker offering nine and a renderer knowing eight is a picker with one</span></span>
-<span class="ln" id="L533">    <span class="tok-com">/// entry that silently draws in the wrong colours.</span></span>
-<span class="ln" id="L534">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L535">    <span class="tok-kw">fn</span> <span class="tok-fn">the_stylesheet_has_no_theme_this_crate_is_missing</span>() {</span>
-<span class="ln" id="L536">        <span class="tok-kw">let</span> css = std::fs::<span class="tok-fn">read_to_string</span>(</span>
-<span class="ln" id="L537">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>)).<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../shared-assets/palette.css&quot;</span>),</span>
-<span class="ln" id="L538">        )</span>
-<span class="ln" id="L539">        .<span class="tok-fn">expect</span>(<span class="tok-str">&quot;themes.css should be readable from the crate directory&quot;</span>);</span>
-<span class="ln" id="L540"></span>
-<span class="ln" id="L541">        <span class="tok-kw">for</span> (index, _) <span class="tok-kw">in</span> css.<span class="tok-fn">match_indices</span>(<span class="tok-str">&quot;[data-theme=\&quot;&quot;</span>) {</span>
-<span class="ln" id="L542">            <span class="tok-kw">let</span> rest = &amp;css[index + <span class="tok-str">&quot;[data-theme=\&quot;&quot;</span>.<span class="tok-fn">len</span>()..];</span>
-<span class="ln" id="L543">            <span class="tok-kw">let</span> id: String = rest.<span class="tok-fn">chars</span>().<span class="tok-fn">take_while</span>(|c| *c != <span class="tok-str">&#x27;&quot;&#x27;</span>).<span class="tok-fn">collect</span>();</span>
-<span class="ln" id="L544">            assert!(</span>
-<span class="ln" id="L545">                <span class="tok-fn">by_id</span>(&amp;id).<span class="tok-fn">is_some</span>(),</span>
-<span class="ln" id="L546">                <span class="tok-str">&quot;themes.css declares {id:?} and this crate has no palette for it&quot;</span></span>
-<span class="ln" id="L547">            );</span>
-<span class="ln" id="L548">        }</span>
-<span class="ln" id="L549">    }</span>
-<span class="ln" id="L550"></span>
-<span class="ln" id="L551">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L552">    <span class="tok-kw">fn</span> <span class="tok-fn">the_default_is_tokyo_night_and_matches_the_constants</span>() {</span>
-<span class="ln" id="L553">        <span class="tok-kw">let</span> default = <span class="tok-fn">default_palette</span>();</span>
-<span class="ln" id="L554">        assert_eq!(default.id, DEFAULT_ID);</span>
-<span class="ln" id="L555">        assert_eq!(default.bg, BG);</span>
-<span class="ln" id="L556">        assert_eq!(default.bg_inset, BG_INSET);</span>
-<span class="ln" id="L557">        assert_eq!(default.border, BORDER);</span>
-<span class="ln" id="L558">        assert_eq!(default.fg, FG);</span>
-<span class="ln" id="L559">        assert_eq!(default.muted, MUTED);</span>
-<span class="ln" id="L560">    }</span>
-<span class="ln" id="L561"></span>
-<span class="ln" id="L562">    <span class="tok-com">/// An unknown name is refused rather than falling back. A caller who typed</span></span>
-<span class="ln" id="L563">    <span class="tok-com">/// a theme meant it, and drawing in a different one answers a question</span></span>
-<span class="ln" id="L564">    <span class="tok-com">/// they did not ask.</span></span>
-<span class="ln" id="L565">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L566">    <span class="tok-kw">fn</span> <span class="tok-fn">an_unknown_identifier_is_refused_rather_than_defaulted</span>() {</span>
-<span class="ln" id="L567">        assert!(<span class="tok-fn">by_id</span>(<span class="tok-str">&quot;tokyo-night&quot;</span>).<span class="tok-fn">is_some</span>());</span>
-<span class="ln" id="L568">        assert!(<span class="tok-fn">by_id</span>(<span class="tok-str">&quot;gruvbox&quot;</span>).<span class="tok-fn">is_some</span>());</span>
-<span class="ln" id="L569">        assert!(<span class="tok-fn">by_id</span>(<span class="tok-str">&quot;solarised&quot;</span>).<span class="tok-fn">is_none</span>(), <span class="tok-str">&quot;not a spelling this has&quot;</span>);</span>
-<span class="ln" id="L570">        assert!(<span class="tok-fn">by_id</span>(<span class="tok-str">&quot;&quot;</span>).<span class="tok-fn">is_none</span>());</span>
-<span class="ln" id="L571">        assert!(<span class="tok-fn">by_id</span>(<span class="tok-str">&quot;TOKYO-NIGHT&quot;</span>).<span class="tok-fn">is_none</span>(), <span class="tok-str">&quot;identifiers are exact&quot;</span>);</span>
-<span class="ln" id="L572">    }</span>
-<span class="ln" id="L573"></span>
-<span class="ln" id="L574">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L575">    <span class="tok-kw">fn</span> <span class="tok-fn">every_identifier_is_unique_and_every_colour_parses</span>() {</span>
-<span class="ln" id="L576">        <span class="tok-kw">let</span> <span class="tok-kw">mut</span> ids = <span class="tok-fn">ids</span>();</span>
-<span class="ln" id="L577">        <span class="tok-kw">let</span> count = ids.<span class="tok-fn">len</span>();</span>
-<span class="ln" id="L578">        ids.<span class="tok-fn">sort_unstable</span>();</span>
-<span class="ln" id="L579">        ids.<span class="tok-fn">dedup</span>();</span>
-<span class="ln" id="L580">        assert_eq!(ids.<span class="tok-fn">len</span>(), count, <span class="tok-str">&quot;two palettes share an identifier&quot;</span>);</span>
-<span class="ln" id="L581">        assert!(count &gt;= <span class="tok-num">9</span>, <span class="tok-str">&quot;the website offers nine; this has {count}&quot;</span>);</span>
-<span class="ln" id="L582"></span>
-<span class="ln" id="L583">        <span class="tok-kw">for</span> palette <span class="tok-kw">in</span> PALETTES {</span>
-<span class="ln" id="L584">            <span class="tok-kw">for</span> (what, colour) <span class="tok-kw">in</span> [</span>
-<span class="ln" id="L585">                (<span class="tok-str">&quot;bg&quot;</span>, palette.bg),</span>
-<span class="ln" id="L586">                (<span class="tok-str">&quot;bg-soft&quot;</span>, palette.bg_soft),</span>
-<span class="ln" id="L587">                (<span class="tok-str">&quot;bg-inset&quot;</span>, palette.bg_inset),</span>
-<span class="ln" id="L588">                (<span class="tok-str">&quot;border&quot;</span>, palette.border),</span>
-<span class="ln" id="L589">                (<span class="tok-str">&quot;fg&quot;</span>, palette.fg),</span>
-<span class="ln" id="L590">                (<span class="tok-str">&quot;muted&quot;</span>, palette.muted),</span>
-<span class="ln" id="L591">                (<span class="tok-str">&quot;accent&quot;</span>, palette.accent),</span>
-<span class="ln" id="L592">                (<span class="tok-str">&quot;accent-2&quot;</span>, palette.accent_2),</span>
-<span class="ln" id="L593">                (<span class="tok-str">&quot;cyan&quot;</span>, palette.cyan),</span>
-<span class="ln" id="L594">                (<span class="tok-str">&quot;ok&quot;</span>, palette.ok),</span>
-<span class="ln" id="L595">                (<span class="tok-str">&quot;warn&quot;</span>, palette.warn),</span>
-<span class="ln" id="L596">                (<span class="tok-str">&quot;err&quot;</span>, palette.err),</span>
-<span class="ln" id="L597">            ] {</span>
-<span class="ln" id="L598">                assert!(</span>
-<span class="ln" id="L599">                    <span class="tok-fn">rgb</span>(colour).<span class="tok-fn">is_some</span>(),</span>
-<span class="ln" id="L600">                    <span class="tok-str">&quot;{} {what} is {colour:?}, which is not #rrggbb&quot;</span>,</span>
-<span class="ln" id="L601">                    palette.id</span>
-<span class="ln" id="L602">                );</span>
-<span class="ln" id="L603">            }</span>
-<span class="ln" id="L604">        }</span>
-<span class="ln" id="L605">    }</span>
-<span class="ln" id="L606"></span>
-<span class="ln" id="L607">    <span class="tok-com">/// Text has to be readable on the page in every palette, light or dark.</span></span>
-<span class="ln" id="L608">    <span class="tok-com">/// WCAG&#x27;s floor for body text is 4.5:1; this is the arithmetic, not a</span></span>
-<span class="ln" id="L609">    <span class="tok-com">/// judgement.</span></span>
-<span class="ln" id="L610">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L611">    <span class="tok-kw">fn</span> <span class="tok-fn">body_text_is_readable_on_the_page_in_every_palette</span>() {</span>
-<span class="ln" id="L612">        <span class="tok-kw">for</span> palette <span class="tok-kw">in</span> PALETTES {</span>
-<span class="ln" id="L613">            <span class="tok-kw">let</span> ratio = <span class="tok-fn">contrast</span>(palette.fg, palette.bg);</span>
-<span class="ln" id="L614">            assert!(</span>
-<span class="ln" id="L615">                ratio &gt;= <span class="tok-num">4.5</span>,</span>
-<span class="ln" id="L616">                <span class="tok-str">&quot;{}: fg on bg is {ratio:.2}:1, under 4.5&quot;</span>,</span>
-<span class="ln" id="L617">                palette.id</span>
-<span class="ln" id="L618">            );</span>
-<span class="ln" id="L619">        }</span>
-<span class="ln" id="L620">    }</span>
-<span class="ln" id="L621"></span>
-<span class="ln" id="L622">    <span class="tok-com">/// The speaker circles are one measured set shared by every palette, so</span></span>
-<span class="ln" id="L623">    <span class="tok-com">/// the thing that has to hold per palette is that a name drawn on a circle</span></span>
-<span class="ln" id="L624">    <span class="tok-com">/// is readable. `ink_on` computes that rather than assuming it.</span></span>
-<span class="ln" id="L625">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L626">    <span class="tok-kw">fn</span> <span class="tok-fn">a_name_on_a_speaker_circle_is_readable_whatever_the_palette</span>() {</span>
-<span class="ln" id="L627">        <span class="tok-kw">for</span> slot <span class="tok-kw">in</span> <span class="tok-num">0</span>..SPEAKERS.<span class="tok-fn">len</span>() {</span>
-<span class="ln" id="L628">            <span class="tok-kw">let</span> circle = <span class="tok-fn">speaker</span>(slot);</span>
-<span class="ln" id="L629">            <span class="tok-kw">let</span> ratio = <span class="tok-fn">contrast</span>(<span class="tok-fn">ink_on</span>(circle), circle);</span>
-<span class="ln" id="L630">            assert!(</span>
-<span class="ln" id="L631">                ratio &gt;= <span class="tok-num">4.5</span>,</span>
-<span class="ln" id="L632">                <span class="tok-str">&quot;slot {slot} ({circle}) gives {ratio:.2}:1 for its label&quot;</span></span>
-<span class="ln" id="L633">            );</span>
-<span class="ln" id="L634">        }</span>
-<span class="ln" id="L635">    }</span>
-<span class="ln" id="L636"></span>
-<span class="ln" id="L637">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L638">    <span class="tok-kw">fn</span> <span class="tok-fn">the_first_two_slots_are_the_furthest_apart_pair_in_the_set</span>() {</span>
-<span class="ln" id="L639">        <span class="tok-kw">let</span> first_pair = <span class="tok-fn">distance</span>(SPEAKERS[<span class="tok-num">0</span>], SPEAKERS[<span class="tok-num">1</span>]);</span>
-<span class="ln" id="L640">        <span class="tok-kw">for</span> (i, a) <span class="tok-kw">in</span> SPEAKERS.<span class="tok-fn">iter</span>().<span class="tok-fn">enumerate</span>() {</span>
-<span class="ln" id="L641">            <span class="tok-kw">for</span> b <span class="tok-kw">in</span> SPEAKERS.<span class="tok-fn">iter</span>().<span class="tok-fn">skip</span>(i + <span class="tok-num">1</span>) {</span>
-<span class="ln" id="L642">                assert!(</span>
-<span class="ln" id="L643">                    <span class="tok-fn">distance</span>(a, b) &lt;= first_pair + <span class="tok-num">0.5</span>,</span>
-<span class="ln" id="L644">                    <span class="tok-str">&quot;{a} and {b} are further apart than slots 0 and 1&quot;</span></span>
-<span class="ln" id="L645">                );</span>
-<span class="ln" id="L646">            }</span>
-<span class="ln" id="L647">        }</span>
-<span class="ln" id="L648">    }</span>
-<span class="ln" id="L649"></span>
-<span class="ln" id="L650">    <span class="tok-com">/// Every slot after the first two must be the colour whose nearest</span></span>
-<span class="ln" id="L651">    <span class="tok-com">/// neighbour among those already used is furthest away. That is what makes</span></span>
-<span class="ln" id="L652">    <span class="tok-com">/// a four-speaker recording use four well-separated colours rather than</span></span>
-<span class="ln" id="L653">    <span class="tok-com">/// the first four somebody happened to list.</span></span>
-<span class="ln" id="L654">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L655">    <span class="tok-kw">fn</span> <span class="tok-fn">the_order_is_maximin_so_it_degrades_gracefully</span>() {</span>
-<span class="ln" id="L656">        <span class="tok-kw">for</span> slot <span class="tok-kw">in</span> <span class="tok-num">2</span>..SPEAKERS.<span class="tok-fn">len</span>() {</span>
-<span class="ln" id="L657">            <span class="tok-kw">let</span> used = &amp;SPEAKERS[..slot];</span>
-<span class="ln" id="L658">            <span class="tok-kw">let</span> nearest = |colour: &amp;str| {</span>
-<span class="ln" id="L659">                used.<span class="tok-fn">iter</span>()</span>
-<span class="ln" id="L660">                    .<span class="tok-fn">map</span>(|other| <span class="tok-fn">distance</span>(colour, other))</span>
-<span class="ln" id="L661">                    .<span class="tok-fn">fold</span>(f32::INFINITY, f32::min)</span>
-<span class="ln" id="L662">            };</span>
-<span class="ln" id="L663">            <span class="tok-kw">let</span> chosen = <span class="tok-fn">nearest</span>(SPEAKERS[slot]);</span>
-<span class="ln" id="L664">            <span class="tok-kw">for</span> later <span class="tok-kw">in</span> &amp;SPEAKERS[slot + <span class="tok-num">1</span>..] {</span>
-<span class="ln" id="L665">                assert!(</span>
-<span class="ln" id="L666">                    <span class="tok-fn">nearest</span>(later) &lt;= chosen + <span class="tok-num">0.5</span>,</span>
-<span class="ln" id="L667">                    <span class="tok-str">&quot;slot {slot} should have been {later}: it is further from the \</span></span>
-<span class="ln" id="L668"><span class="tok-str">                     colours already in use&quot;</span></span>
-<span class="ln" id="L669">                );</span>
-<span class="ln" id="L670">            }</span>
-<span class="ln" id="L671">        }</span>
-<span class="ln" id="L672">    }</span>
-<span class="ln" id="L673"></span>
-<span class="ln" id="L674">    <span class="tok-com">/// The figures quoted in the module documentation, checked.</span></span>
-<span class="ln" id="L675">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L676">    <span class="tok-kw">fn</span> <span class="tok-fn">the_spread_is_what_the_documentation_says</span>() {</span>
-<span class="ln" id="L677">        <span class="tok-kw">let</span> <span class="tok-kw">mut</span> furthest: f32 = <span class="tok-num">0.0</span>;</span>
-<span class="ln" id="L678">        <span class="tok-kw">let</span> <span class="tok-kw">mut</span> closest = f32::INFINITY;</span>
-<span class="ln" id="L679">        <span class="tok-kw">for</span> (i, a) <span class="tok-kw">in</span> SPEAKERS.<span class="tok-fn">iter</span>().<span class="tok-fn">enumerate</span>() {</span>
-<span class="ln" id="L680">            <span class="tok-kw">for</span> b <span class="tok-kw">in</span> SPEAKERS.<span class="tok-fn">iter</span>().<span class="tok-fn">skip</span>(i + <span class="tok-num">1</span>) {</span>
-<span class="ln" id="L681">                furthest = furthest.<span class="tok-fn">max</span>(<span class="tok-fn">distance</span>(a, b));</span>
-<span class="ln" id="L682">                closest = closest.<span class="tok-fn">min</span>(<span class="tok-fn">distance</span>(a, b));</span>
-<span class="ln" id="L683">            }</span>
-<span class="ln" id="L684">        }</span>
-<span class="ln" id="L685">        assert!(</span>
-<span class="ln" id="L686">            (furthest - <span class="tok-num">507.0</span>).<span class="tok-fn">abs</span>() &lt; <span class="tok-num">2.0</span>,</span>
-<span class="ln" id="L687">            <span class="tok-str">&quot;furthest pair is {furthest}&quot;</span></span>
-<span class="ln" id="L688">        );</span>
-<span class="ln" id="L689">        assert!((closest - <span class="tok-num">63.0</span>).<span class="tok-fn">abs</span>() &lt; <span class="tok-num">2.0</span>, <span class="tok-str">&quot;closest pair is {closest}&quot;</span>);</span>
-<span class="ln" id="L690">    }</span>
-<span class="ln" id="L691"></span>
-<span class="ln" id="L692">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L693">    <span class="tok-kw">fn</span> <span class="tok-fn">a_distance_between_two_non_colours_is_zero_rather_than_a_panic</span>() {</span>
-<span class="ln" id="L694">        assert_eq!(<span class="tok-fn">distance</span>(<span class="tok-str">&quot;nonsense&quot;</span>, <span class="tok-str">&quot;#7aa2f7&quot;</span>), <span class="tok-num">0.0</span>);</span>
-<span class="ln" id="L695">        assert_eq!(<span class="tok-fn">distance</span>(<span class="tok-str">&quot;#7aa2f7&quot;</span>, <span class="tok-str">&quot;#7aa2f7&quot;</span>), <span class="tok-num">0.0</span>);</span>
-<span class="ln" id="L696">    }</span>
-<span class="ln" id="L697"></span>
-<span class="ln" id="L698">    <span class="tok-com">/// Every speaker colour has to be visible against the page it is drawn on.</span></span>
-<span class="ln" id="L699">    <span class="tok-com">/// Computed, not assumed -- the same rule the custom palettes follow.</span></span>
-<span class="ln" id="L700">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L701">    <span class="tok-kw">fn</span> <span class="tok-fn">every_speaker_colour_is_visible_on_the_background</span>() {</span>
-<span class="ln" id="L702">        <span class="tok-kw">for</span> (slot, colour) <span class="tok-kw">in</span> SPEAKERS.<span class="tok-fn">iter</span>().<span class="tok-fn">enumerate</span>() {</span>
-<span class="ln" id="L703">            <span class="tok-kw">let</span> ratio = <span class="tok-fn">contrast</span>(colour, BG);</span>
-<span class="ln" id="L704">            assert!(</span>
-<span class="ln" id="L705">                ratio &gt;= <span class="tok-num">3.0</span>,</span>
-<span class="ln" id="L706">                <span class="tok-str">&quot;slot {slot} ({colour}) is {ratio:.2}:1 against the background, and a \</span></span>
-<span class="ln" id="L707"><span class="tok-str">                 shape needs 3:1&quot;</span></span>
-<span class="ln" id="L708">            );</span>
-<span class="ln" id="L709">        }</span>
-<span class="ln" id="L710">    }</span>
-<span class="ln" id="L711"></span>
-<span class="ln" id="L712">    <span class="tok-com">/// A name drawn on a speaker&#x27;s colour must be readable on it.</span></span>
-<span class="ln" id="L713">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L714">    <span class="tok-kw">fn</span> <span class="tok-fn">the_ink_chosen_for_each_colour_is_readable_on_it</span>() {</span>
-<span class="ln" id="L715">        <span class="tok-kw">for</span> colour <span class="tok-kw">in</span> SPEAKERS {</span>
-<span class="ln" id="L716">            <span class="tok-kw">let</span> ink = <span class="tok-fn">ink_on</span>(colour);</span>
-<span class="ln" id="L717">            assert!(</span>
-<span class="ln" id="L718">                <span class="tok-fn">contrast</span>(colour, ink) &gt;= <span class="tok-num">4.5</span>,</span>
-<span class="ln" id="L719">                <span class="tok-str">&quot;{ink} on {colour} is only {:.2}:1&quot;</span>,</span>
-<span class="ln" id="L720">                <span class="tok-fn">contrast</span>(colour, ink)</span>
-<span class="ln" id="L721">            );</span>
-<span class="ln" id="L722">        }</span>
-<span class="ln" id="L723">    }</span>
-<span class="ln" id="L724"></span>
-<span class="ln" id="L725">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L726">    <span class="tok-kw">fn</span> <span class="tok-fn">a_colour_that_is_not_a_colour_is_refused_rather_than_guessed_at</span>() {</span>
-<span class="ln" id="L727">        <span class="tok-kw">for</span> bad <span class="tok-kw">in</span> [<span class="tok-str">&quot;&quot;</span>, <span class="tok-str">&quot;#&quot;</span>, <span class="tok-str">&quot;#fff&quot;</span>, <span class="tok-str">&quot;#gggggg&quot;</span>, <span class="tok-str">&quot;7aa2f7&quot;</span>, <span class="tok-str">&quot;#7aa2f7f7&quot;</span>, <span class="tok-str">&quot;blue&quot;</span>] {</span>
-<span class="ln" id="L728">            assert!(<span class="tok-fn">rgb</span>(bad).<span class="tok-fn">is_none</span>(), <span class="tok-str">&quot;{bad:?} parsed as a colour&quot;</span>);</span>
-<span class="ln" id="L729">        }</span>
-<span class="ln" id="L730">        assert_eq!(<span class="tok-fn">luminance</span>(<span class="tok-str">&quot;nonsense&quot;</span>), <span class="tok-num">0.0</span>);</span>
-<span class="ln" id="L731">    }</span>
-<span class="ln" id="L732"></span>
-<span class="ln" id="L733">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L734">    <span class="tok-kw">fn</span> <span class="tok-fn">luminance_and_contrast_are_the_documented_ranges</span>() {</span>
-<span class="ln" id="L735">        assert!(<span class="tok-fn">luminance</span>(<span class="tok-str">&quot;#000000&quot;</span>) &lt; 1e-<span class="tok-num">6</span>);</span>
-<span class="ln" id="L736">        assert!((<span class="tok-fn">luminance</span>(<span class="tok-str">&quot;#ffffff&quot;</span>) - <span class="tok-num">1.0</span>).<span class="tok-fn">abs</span>() &lt; 1e-<span class="tok-num">4</span>);</span>
-<span class="ln" id="L737">        assert!((<span class="tok-fn">contrast</span>(<span class="tok-str">&quot;#000000&quot;</span>, <span class="tok-str">&quot;#ffffff&quot;</span>) - <span class="tok-num">21.0</span>).<span class="tok-fn">abs</span>() &lt; <span class="tok-num">0.01</span>);</span>
-<span class="ln" id="L738">        assert!((<span class="tok-fn">contrast</span>(<span class="tok-str">&quot;#7aa2f7&quot;</span>, <span class="tok-str">&quot;#7aa2f7&quot;</span>) - <span class="tok-num">1.0</span>).<span class="tok-fn">abs</span>() &lt; 1e-<span class="tok-num">4</span>);</span>
-<span class="ln" id="L739">    }</span>
-<span class="ln" id="L740"></span>
-<span class="ln" id="L741">    <span class="tok-attr">#[test</span>]</span>
-<span class="ln" id="L742">    <span class="tok-kw">fn</span> <span class="tok-fn">asking_past_the_table_wraps</span>() {</span>
-<span class="ln" id="L743">        assert_eq!(<span class="tok-fn">speaker</span>(<span class="tok-num">0</span>), SPEAKERS[<span class="tok-num">0</span>]);</span>
-<span class="ln" id="L744">        assert_eq!(<span class="tok-fn">speaker</span>(<span class="tok-num">10</span>), SPEAKERS[<span class="tok-num">0</span>]);</span>
-<span class="ln" id="L745">        <span class="tok-kw">let</span> _ = <span class="tok-fn">speaker</span>(usize::MAX);</span>
-<span class="ln" id="L746">    }</span>
-<span class="ln" id="L747">}</span>
+<span class="ln" id="L425">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>))</span>
+<span class="ln" id="L426">                .<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../shared-assets/palette.css&quot;</span>),</span>
+<span class="ln" id="L427">        )</span>
+<span class="ln" id="L428">        .<span class="tok-fn">expect</span>(<span class="tok-str">&quot;themes.css should be readable from the crate directory&quot;</span>);</span>
+<span class="ln" id="L429">        <span class="tok-kw">let</span> start = css.<span class="tok-fn">find</span>(<span class="tok-str">&quot;:root,&quot;</span>).<span class="tok-fn">expect</span>(<span class="tok-str">&quot;the default block&quot;</span>);</span>
+<span class="ln" id="L430">        <span class="tok-kw">let</span> block = &amp;css[start..css[start..].<span class="tok-fn">find</span>(<span class="tok-str">&#x27;}&#x27;</span>).<span class="tok-fn">unwrap</span>() + start];</span>
+<span class="ln" id="L431"></span>
+<span class="ln" id="L432">        <span class="tok-kw">for</span> (token, expected) <span class="tok-kw">in</span> [</span>
+<span class="ln" id="L433">            (<span class="tok-str">&quot;--bg:&quot;</span>, BG),</span>
+<span class="ln" id="L434">            (<span class="tok-str">&quot;--bg-inset:&quot;</span>, BG_INSET),</span>
+<span class="ln" id="L435">            (<span class="tok-str">&quot;--border:&quot;</span>, BORDER),</span>
+<span class="ln" id="L436">            (<span class="tok-str">&quot;--fg:&quot;</span>, FG),</span>
+<span class="ln" id="L437">            (<span class="tok-str">&quot;--muted:&quot;</span>, MUTED),</span>
+<span class="ln" id="L438">            (<span class="tok-str">&quot;--accent:&quot;</span>, SPEAKERS[<span class="tok-num">5</span>]),</span>
+<span class="ln" id="L439">            (<span class="tok-str">&quot;--ok:&quot;</span>, SPEAKERS[<span class="tok-num">4</span>]),</span>
+<span class="ln" id="L440">            (<span class="tok-str">&quot;--err:&quot;</span>, SPEAKERS[<span class="tok-num">6</span>]),</span>
+<span class="ln" id="L441">            (<span class="tok-str">&quot;--cyan:&quot;</span>, SPEAKERS[<span class="tok-num">8</span>]),</span>
+<span class="ln" id="L442">            (<span class="tok-str">&quot;--warn:&quot;</span>, SPEAKERS[<span class="tok-num">9</span>]),</span>
+<span class="ln" id="L443">            (<span class="tok-str">&quot;--accent-2:&quot;</span>, SPEAKERS[<span class="tok-num">3</span>]),</span>
+<span class="ln" id="L444">        ] {</span>
+<span class="ln" id="L445">            <span class="tok-kw">let</span> at = block</span>
+<span class="ln" id="L446">                .<span class="tok-fn">find</span>(token)</span>
+<span class="ln" id="L447">                .<span class="tok-fn">unwrap_or_else</span>(|| panic!(<span class="tok-str">&quot;{token} is not in themes.css&quot;</span>));</span>
+<span class="ln" id="L448">            <span class="tok-kw">let</span> rest = &amp;block[at + token.<span class="tok-fn">len</span>()..];</span>
+<span class="ln" id="L449">            <span class="tok-kw">let</span> found = rest.<span class="tok-fn">trim_start</span>();</span>
+<span class="ln" id="L450">            assert!(</span>
+<span class="ln" id="L451">                found.<span class="tok-fn">to_ascii_lowercase</span>().<span class="tok-fn">starts_with</span>(expected),</span>
+<span class="ln" id="L452">                <span class="tok-str">&quot;{token} is {} in themes.css and {expected} here&quot;</span>,</span>
+<span class="ln" id="L453">                &amp;found[..<span class="tok-num">7</span>.<span class="tok-fn">min</span>(found.<span class="tok-fn">len</span>())]</span>
+<span class="ln" id="L454">            );</span>
+<span class="ln" id="L455">        }</span>
+<span class="ln" id="L456">    }</span>
+<span class="ln" id="L457"></span>
+<span class="ln" id="L458">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L459">    <span class="tok-kw">fn</span> <span class="tok-fn">every_speaker_colour_is_a_valid_hex_and_they_are_all_different</span>() {</span>
+<span class="ln" id="L460">        <span class="tok-kw">let</span> <span class="tok-kw">mut</span> seen = Vec::<span class="tok-fn">new</span>();</span>
+<span class="ln" id="L461">        <span class="tok-kw">for</span> (slot, colour) <span class="tok-kw">in</span> SPEAKERS.<span class="tok-fn">iter</span>().<span class="tok-fn">enumerate</span>() {</span>
+<span class="ln" id="L462">            assert!(<span class="tok-fn">rgb</span>(colour).<span class="tok-fn">is_some</span>(), <span class="tok-str">&quot;slot {slot} is not a colour&quot;</span>);</span>
+<span class="ln" id="L463">            assert!(!seen.<span class="tok-fn">contains</span>(colour), <span class="tok-str">&quot;slot {slot} repeats {colour}&quot;</span>);</span>
+<span class="ln" id="L464">            seen.<span class="tok-fn">push</span>(colour);</span>
+<span class="ln" id="L465">        }</span>
+<span class="ln" id="L466">        assert_eq!(SPEAKERS.<span class="tok-fn">len</span>(), <span class="tok-num">10</span>);</span>
+<span class="ln" id="L467">    }</span>
+<span class="ln" id="L468"></span>
+<span class="ln" id="L469">    <span class="tok-com">/// Two speakers is the common case, so slots 0 and 1 must be **the**</span></span>
+<span class="ln" id="L470">    <span class="tok-com">/// furthest-apart pair in the set. The first version of this table failed</span></span>
+<span class="ln" id="L471">    <span class="tok-com">/// exactly here, which is why the order is computed rather than judged.</span></span>
+<span class="ln" id="L472">    <span class="tok-com">/// Every palette here is a palette the website has, with the same hexes.</span></span>
+<span class="ln" id="L473">    <span class="tok-com">///</span></span>
+<span class="ln" id="L474">    <span class="tok-com">/// The same arrangement `veilvoice-gui` has had since the themes existed:</span></span>
+<span class="ln" id="L475">    <span class="tok-com">/// the values are written out so a crate needs no website on disk to draw</span></span>
+<span class="ln" id="L476">    <span class="tok-com">/// a circle, and this reads the stylesheet and fails if the two ever part</span></span>
+<span class="ln" id="L477">    <span class="tok-com">/// company. Without it a theme could be changed on the site and a rendered</span></span>
+<span class="ln" id="L478">    <span class="tok-com">/// video would quietly keep the old colours.</span></span>
+<span class="ln" id="L479">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L480">    <span class="tok-kw">fn</span> <span class="tok-fn">every_palette_matches_the_website_stylesheet</span>() {</span>
+<span class="ln" id="L481">        <span class="tok-kw">let</span> css = std::fs::<span class="tok-fn">read_to_string</span>(</span>
+<span class="ln" id="L482">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>))</span>
+<span class="ln" id="L483">                .<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../shared-assets/palette.css&quot;</span>),</span>
+<span class="ln" id="L484">        )</span>
+<span class="ln" id="L485">        .<span class="tok-fn">expect</span>(<span class="tok-str">&quot;themes.css should be readable from the crate directory&quot;</span>);</span>
+<span class="ln" id="L486"></span>
+<span class="ln" id="L487">        <span class="tok-kw">for</span> palette <span class="tok-kw">in</span> PALETTES {</span>
+<span class="ln" id="L488">            <span class="tok-com">// The block for this theme: from its selector to the closing brace.</span></span>
+<span class="ln" id="L489">            <span class="tok-kw">let</span> marker = format!(<span class="tok-str">&quot;[data-theme=\&quot;{}\&quot;]&quot;</span>, palette.id);</span>
+<span class="ln" id="L490">            <span class="tok-kw">let</span> start = css</span>
+<span class="ln" id="L491">                .<span class="tok-fn">find</span>(&amp;marker)</span>
+<span class="ln" id="L492">                .<span class="tok-fn">unwrap_or_else</span>(|| panic!(<span class="tok-str">&quot;{} is not in themes.css&quot;</span>, palette.id));</span>
+<span class="ln" id="L493">            <span class="tok-kw">let</span> block = &amp;css[start..];</span>
+<span class="ln" id="L494">            <span class="tok-kw">let</span> end = block.<span class="tok-fn">find</span>(<span class="tok-str">&#x27;}&#x27;</span>).<span class="tok-fn">expect</span>(<span class="tok-str">&quot;a theme block must close&quot;</span>);</span>
+<span class="ln" id="L495">            <span class="tok-kw">let</span> block = &amp;block[..end];</span>
+<span class="ln" id="L496"></span>
+<span class="ln" id="L497">            <span class="tok-kw">for</span> (token, value) <span class="tok-kw">in</span> [</span>
+<span class="ln" id="L498">                (<span class="tok-str">&quot;--bg&quot;</span>, palette.bg),</span>
+<span class="ln" id="L499">                (<span class="tok-str">&quot;--bg-soft&quot;</span>, palette.bg_soft),</span>
+<span class="ln" id="L500">                (<span class="tok-str">&quot;--bg-inset&quot;</span>, palette.bg_inset),</span>
+<span class="ln" id="L501">                (<span class="tok-str">&quot;--border&quot;</span>, palette.border),</span>
+<span class="ln" id="L502">                (<span class="tok-str">&quot;--fg&quot;</span>, palette.fg),</span>
+<span class="ln" id="L503">                (<span class="tok-str">&quot;--muted&quot;</span>, palette.muted),</span>
+<span class="ln" id="L504">                (<span class="tok-str">&quot;--accent&quot;</span>, palette.accent),</span>
+<span class="ln" id="L505">                (<span class="tok-str">&quot;--accent-2&quot;</span>, palette.accent_2),</span>
+<span class="ln" id="L506">                (<span class="tok-str">&quot;--cyan&quot;</span>, palette.cyan),</span>
+<span class="ln" id="L507">                (<span class="tok-str">&quot;--ok&quot;</span>, palette.ok),</span>
+<span class="ln" id="L508">                (<span class="tok-str">&quot;--warn&quot;</span>, palette.warn),</span>
+<span class="ln" id="L509">                (<span class="tok-str">&quot;--err&quot;</span>, palette.err),</span>
+<span class="ln" id="L510">            ] {</span>
+<span class="ln" id="L511">                <span class="tok-com">// `--accent` would otherwise match `--accent-2`.</span></span>
+<span class="ln" id="L512">                <span class="tok-kw">let</span> wanted = format!(<span class="tok-str">&quot;{token}:&quot;</span>);</span>
+<span class="ln" id="L513">                <span class="tok-kw">let</span> at = block</span>
+<span class="ln" id="L514">                    .<span class="tok-fn">match_indices</span>(&amp;wanted)</span>
+<span class="ln" id="L515">                    .<span class="tok-fn">find</span>(|(index, _)| {</span>
+<span class="ln" id="L516">                        block[..*index].<span class="tok-fn">ends_with</span>(char::is_whitespace) || *index == <span class="tok-num">0</span></span>
+<span class="ln" id="L517">                    })</span>
+<span class="ln" id="L518">                    .<span class="tok-fn">unwrap_or_else</span>(|| panic!(<span class="tok-str">&quot;{} has no {token}&quot;</span>, palette.id))</span>
+<span class="ln" id="L519">                    .<span class="tok-num">0</span>;</span>
+<span class="ln" id="L520">                <span class="tok-kw">let</span> rest = &amp;block[at + wanted.<span class="tok-fn">len</span>()..];</span>
+<span class="ln" id="L521">                <span class="tok-kw">let</span> declared = rest.<span class="tok-fn">trim_start</span>();</span>
+<span class="ln" id="L522">                assert!(</span>
+<span class="ln" id="L523">                    declared.<span class="tok-fn">to_lowercase</span>().<span class="tok-fn">starts_with</span>(&amp;value.<span class="tok-fn">to_lowercase</span>()),</span>
+<span class="ln" id="L524">                    <span class="tok-str">&quot;{} {token} is {} here and {} in themes.css&quot;</span>,</span>
+<span class="ln" id="L525">                    palette.id,</span>
+<span class="ln" id="L526">                    value,</span>
+<span class="ln" id="L527">                    &amp;declared[..<span class="tok-num">7</span>.<span class="tok-fn">min</span>(declared.<span class="tok-fn">len</span>())]</span>
+<span class="ln" id="L528">                );</span>
+<span class="ln" id="L529">            }</span>
+<span class="ln" id="L530">        }</span>
+<span class="ln" id="L531">    }</span>
+<span class="ln" id="L532"></span>
+<span class="ln" id="L533">    <span class="tok-com">/// The stylesheet must not hold a theme this crate has never heard of. A</span></span>
+<span class="ln" id="L534">    <span class="tok-com">/// picker offering nine and a renderer knowing eight is a picker with one</span></span>
+<span class="ln" id="L535">    <span class="tok-com">/// entry that silently draws in the wrong colours.</span></span>
+<span class="ln" id="L536">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L537">    <span class="tok-kw">fn</span> <span class="tok-fn">the_stylesheet_has_no_theme_this_crate_is_missing</span>() {</span>
+<span class="ln" id="L538">        <span class="tok-kw">let</span> css = std::fs::<span class="tok-fn">read_to_string</span>(</span>
+<span class="ln" id="L539">            std::path::Path::<span class="tok-fn">new</span>(env!(<span class="tok-str">&quot;CARGO_MANIFEST_DIR&quot;</span>))</span>
+<span class="ln" id="L540">                .<span class="tok-fn">join</span>(<span class="tok-str">&quot;../../shared-assets/palette.css&quot;</span>),</span>
+<span class="ln" id="L541">        )</span>
+<span class="ln" id="L542">        .<span class="tok-fn">expect</span>(<span class="tok-str">&quot;themes.css should be readable from the crate directory&quot;</span>);</span>
+<span class="ln" id="L543"></span>
+<span class="ln" id="L544">        <span class="tok-kw">for</span> (index, _) <span class="tok-kw">in</span> css.<span class="tok-fn">match_indices</span>(<span class="tok-str">&quot;[data-theme=\&quot;&quot;</span>) {</span>
+<span class="ln" id="L545">            <span class="tok-kw">let</span> rest = &amp;css[index + <span class="tok-str">&quot;[data-theme=\&quot;&quot;</span>.<span class="tok-fn">len</span>()..];</span>
+<span class="ln" id="L546">            <span class="tok-kw">let</span> id: String = rest.<span class="tok-fn">chars</span>().<span class="tok-fn">take_while</span>(|c| *c != <span class="tok-str">&#x27;&quot;&#x27;</span>).<span class="tok-fn">collect</span>();</span>
+<span class="ln" id="L547">            assert!(</span>
+<span class="ln" id="L548">                <span class="tok-fn">by_id</span>(&amp;id).<span class="tok-fn">is_some</span>(),</span>
+<span class="ln" id="L549">                <span class="tok-str">&quot;themes.css declares {id:?} and this crate has no palette for it&quot;</span></span>
+<span class="ln" id="L550">            );</span>
+<span class="ln" id="L551">        }</span>
+<span class="ln" id="L552">    }</span>
+<span class="ln" id="L553"></span>
+<span class="ln" id="L554">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L555">    <span class="tok-kw">fn</span> <span class="tok-fn">the_default_is_tokyo_night_and_matches_the_constants</span>() {</span>
+<span class="ln" id="L556">        <span class="tok-kw">let</span> default = <span class="tok-fn">default_palette</span>();</span>
+<span class="ln" id="L557">        assert_eq!(default.id, DEFAULT_ID);</span>
+<span class="ln" id="L558">        assert_eq!(default.bg, BG);</span>
+<span class="ln" id="L559">        assert_eq!(default.bg_inset, BG_INSET);</span>
+<span class="ln" id="L560">        assert_eq!(default.border, BORDER);</span>
+<span class="ln" id="L561">        assert_eq!(default.fg, FG);</span>
+<span class="ln" id="L562">        assert_eq!(default.muted, MUTED);</span>
+<span class="ln" id="L563">    }</span>
+<span class="ln" id="L564"></span>
+<span class="ln" id="L565">    <span class="tok-com">/// An unknown name is refused rather than falling back. A caller who typed</span></span>
+<span class="ln" id="L566">    <span class="tok-com">/// a theme meant it, and drawing in a different one answers a question</span></span>
+<span class="ln" id="L567">    <span class="tok-com">/// they did not ask.</span></span>
+<span class="ln" id="L568">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L569">    <span class="tok-kw">fn</span> <span class="tok-fn">an_unknown_identifier_is_refused_rather_than_defaulted</span>() {</span>
+<span class="ln" id="L570">        assert!(<span class="tok-fn">by_id</span>(<span class="tok-str">&quot;tokyo-night&quot;</span>).<span class="tok-fn">is_some</span>());</span>
+<span class="ln" id="L571">        assert!(<span class="tok-fn">by_id</span>(<span class="tok-str">&quot;gruvbox&quot;</span>).<span class="tok-fn">is_some</span>());</span>
+<span class="ln" id="L572">        assert!(<span class="tok-fn">by_id</span>(<span class="tok-str">&quot;solarised&quot;</span>).<span class="tok-fn">is_none</span>(), <span class="tok-str">&quot;not a spelling this has&quot;</span>);</span>
+<span class="ln" id="L573">        assert!(<span class="tok-fn">by_id</span>(<span class="tok-str">&quot;&quot;</span>).<span class="tok-fn">is_none</span>());</span>
+<span class="ln" id="L574">        assert!(<span class="tok-fn">by_id</span>(<span class="tok-str">&quot;TOKYO-NIGHT&quot;</span>).<span class="tok-fn">is_none</span>(), <span class="tok-str">&quot;identifiers are exact&quot;</span>);</span>
+<span class="ln" id="L575">    }</span>
+<span class="ln" id="L576"></span>
+<span class="ln" id="L577">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L578">    <span class="tok-kw">fn</span> <span class="tok-fn">every_identifier_is_unique_and_every_colour_parses</span>() {</span>
+<span class="ln" id="L579">        <span class="tok-kw">let</span> <span class="tok-kw">mut</span> ids = <span class="tok-fn">ids</span>();</span>
+<span class="ln" id="L580">        <span class="tok-kw">let</span> count = ids.<span class="tok-fn">len</span>();</span>
+<span class="ln" id="L581">        ids.<span class="tok-fn">sort_unstable</span>();</span>
+<span class="ln" id="L582">        ids.<span class="tok-fn">dedup</span>();</span>
+<span class="ln" id="L583">        assert_eq!(ids.<span class="tok-fn">len</span>(), count, <span class="tok-str">&quot;two palettes share an identifier&quot;</span>);</span>
+<span class="ln" id="L584">        assert!(count &gt;= <span class="tok-num">9</span>, <span class="tok-str">&quot;the website offers nine; this has {count}&quot;</span>);</span>
+<span class="ln" id="L585"></span>
+<span class="ln" id="L586">        <span class="tok-kw">for</span> palette <span class="tok-kw">in</span> PALETTES {</span>
+<span class="ln" id="L587">            <span class="tok-kw">for</span> (what, colour) <span class="tok-kw">in</span> [</span>
+<span class="ln" id="L588">                (<span class="tok-str">&quot;bg&quot;</span>, palette.bg),</span>
+<span class="ln" id="L589">                (<span class="tok-str">&quot;bg-soft&quot;</span>, palette.bg_soft),</span>
+<span class="ln" id="L590">                (<span class="tok-str">&quot;bg-inset&quot;</span>, palette.bg_inset),</span>
+<span class="ln" id="L591">                (<span class="tok-str">&quot;border&quot;</span>, palette.border),</span>
+<span class="ln" id="L592">                (<span class="tok-str">&quot;fg&quot;</span>, palette.fg),</span>
+<span class="ln" id="L593">                (<span class="tok-str">&quot;muted&quot;</span>, palette.muted),</span>
+<span class="ln" id="L594">                (<span class="tok-str">&quot;accent&quot;</span>, palette.accent),</span>
+<span class="ln" id="L595">                (<span class="tok-str">&quot;accent-2&quot;</span>, palette.accent_2),</span>
+<span class="ln" id="L596">                (<span class="tok-str">&quot;cyan&quot;</span>, palette.cyan),</span>
+<span class="ln" id="L597">                (<span class="tok-str">&quot;ok&quot;</span>, palette.ok),</span>
+<span class="ln" id="L598">                (<span class="tok-str">&quot;warn&quot;</span>, palette.warn),</span>
+<span class="ln" id="L599">                (<span class="tok-str">&quot;err&quot;</span>, palette.err),</span>
+<span class="ln" id="L600">            ] {</span>
+<span class="ln" id="L601">                assert!(</span>
+<span class="ln" id="L602">                    <span class="tok-fn">rgb</span>(colour).<span class="tok-fn">is_some</span>(),</span>
+<span class="ln" id="L603">                    <span class="tok-str">&quot;{} {what} is {colour:?}, which is not #rrggbb&quot;</span>,</span>
+<span class="ln" id="L604">                    palette.id</span>
+<span class="ln" id="L605">                );</span>
+<span class="ln" id="L606">            }</span>
+<span class="ln" id="L607">        }</span>
+<span class="ln" id="L608">    }</span>
+<span class="ln" id="L609"></span>
+<span class="ln" id="L610">    <span class="tok-com">/// Text has to be readable on the page in every palette, light or dark.</span></span>
+<span class="ln" id="L611">    <span class="tok-com">/// WCAG&#x27;s floor for body text is 4.5:1; this is the arithmetic, not a</span></span>
+<span class="ln" id="L612">    <span class="tok-com">/// judgement.</span></span>
+<span class="ln" id="L613">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L614">    <span class="tok-kw">fn</span> <span class="tok-fn">body_text_is_readable_on_the_page_in_every_palette</span>() {</span>
+<span class="ln" id="L615">        <span class="tok-kw">for</span> palette <span class="tok-kw">in</span> PALETTES {</span>
+<span class="ln" id="L616">            <span class="tok-kw">let</span> ratio = <span class="tok-fn">contrast</span>(palette.fg, palette.bg);</span>
+<span class="ln" id="L617">            assert!(</span>
+<span class="ln" id="L618">                ratio &gt;= <span class="tok-num">4.5</span>,</span>
+<span class="ln" id="L619">                <span class="tok-str">&quot;{}: fg on bg is {ratio:.2}:1, under 4.5&quot;</span>,</span>
+<span class="ln" id="L620">                palette.id</span>
+<span class="ln" id="L621">            );</span>
+<span class="ln" id="L622">        }</span>
+<span class="ln" id="L623">    }</span>
+<span class="ln" id="L624"></span>
+<span class="ln" id="L625">    <span class="tok-com">/// The speaker circles are one measured set shared by every palette, so</span></span>
+<span class="ln" id="L626">    <span class="tok-com">/// the thing that has to hold per palette is that a name drawn on a circle</span></span>
+<span class="ln" id="L627">    <span class="tok-com">/// is readable. `ink_on` computes that rather than assuming it.</span></span>
+<span class="ln" id="L628">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L629">    <span class="tok-kw">fn</span> <span class="tok-fn">a_name_on_a_speaker_circle_is_readable_whatever_the_palette</span>() {</span>
+<span class="ln" id="L630">        <span class="tok-kw">for</span> slot <span class="tok-kw">in</span> <span class="tok-num">0</span>..SPEAKERS.<span class="tok-fn">len</span>() {</span>
+<span class="ln" id="L631">            <span class="tok-kw">let</span> circle = <span class="tok-fn">speaker</span>(slot);</span>
+<span class="ln" id="L632">            <span class="tok-kw">let</span> ratio = <span class="tok-fn">contrast</span>(<span class="tok-fn">ink_on</span>(circle), circle);</span>
+<span class="ln" id="L633">            assert!(</span>
+<span class="ln" id="L634">                ratio &gt;= <span class="tok-num">4.5</span>,</span>
+<span class="ln" id="L635">                <span class="tok-str">&quot;slot {slot} ({circle}) gives {ratio:.2}:1 for its label&quot;</span></span>
+<span class="ln" id="L636">            );</span>
+<span class="ln" id="L637">        }</span>
+<span class="ln" id="L638">    }</span>
+<span class="ln" id="L639"></span>
+<span class="ln" id="L640">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L641">    <span class="tok-kw">fn</span> <span class="tok-fn">the_first_two_slots_are_the_furthest_apart_pair_in_the_set</span>() {</span>
+<span class="ln" id="L642">        <span class="tok-kw">let</span> first_pair = <span class="tok-fn">distance</span>(SPEAKERS[<span class="tok-num">0</span>], SPEAKERS[<span class="tok-num">1</span>]);</span>
+<span class="ln" id="L643">        <span class="tok-kw">for</span> (i, a) <span class="tok-kw">in</span> SPEAKERS.<span class="tok-fn">iter</span>().<span class="tok-fn">enumerate</span>() {</span>
+<span class="ln" id="L644">            <span class="tok-kw">for</span> b <span class="tok-kw">in</span> SPEAKERS.<span class="tok-fn">iter</span>().<span class="tok-fn">skip</span>(i + <span class="tok-num">1</span>) {</span>
+<span class="ln" id="L645">                assert!(</span>
+<span class="ln" id="L646">                    <span class="tok-fn">distance</span>(a, b) &lt;= first_pair + <span class="tok-num">0.5</span>,</span>
+<span class="ln" id="L647">                    <span class="tok-str">&quot;{a} and {b} are further apart than slots 0 and 1&quot;</span></span>
+<span class="ln" id="L648">                );</span>
+<span class="ln" id="L649">            }</span>
+<span class="ln" id="L650">        }</span>
+<span class="ln" id="L651">    }</span>
+<span class="ln" id="L652"></span>
+<span class="ln" id="L653">    <span class="tok-com">/// Every slot after the first two must be the colour whose nearest</span></span>
+<span class="ln" id="L654">    <span class="tok-com">/// neighbour among those already used is furthest away. That is what makes</span></span>
+<span class="ln" id="L655">    <span class="tok-com">/// a four-speaker recording use four well-separated colours rather than</span></span>
+<span class="ln" id="L656">    <span class="tok-com">/// the first four somebody happened to list.</span></span>
+<span class="ln" id="L657">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L658">    <span class="tok-kw">fn</span> <span class="tok-fn">the_order_is_maximin_so_it_degrades_gracefully</span>() {</span>
+<span class="ln" id="L659">        <span class="tok-kw">for</span> slot <span class="tok-kw">in</span> <span class="tok-num">2</span>..SPEAKERS.<span class="tok-fn">len</span>() {</span>
+<span class="ln" id="L660">            <span class="tok-kw">let</span> used = &amp;SPEAKERS[..slot];</span>
+<span class="ln" id="L661">            <span class="tok-kw">let</span> nearest = |colour: &amp;str| {</span>
+<span class="ln" id="L662">                used.<span class="tok-fn">iter</span>()</span>
+<span class="ln" id="L663">                    .<span class="tok-fn">map</span>(|other| <span class="tok-fn">distance</span>(colour, other))</span>
+<span class="ln" id="L664">                    .<span class="tok-fn">fold</span>(f32::INFINITY, f32::min)</span>
+<span class="ln" id="L665">            };</span>
+<span class="ln" id="L666">            <span class="tok-kw">let</span> chosen = <span class="tok-fn">nearest</span>(SPEAKERS[slot]);</span>
+<span class="ln" id="L667">            <span class="tok-kw">for</span> later <span class="tok-kw">in</span> &amp;SPEAKERS[slot + <span class="tok-num">1</span>..] {</span>
+<span class="ln" id="L668">                assert!(</span>
+<span class="ln" id="L669">                    <span class="tok-fn">nearest</span>(later) &lt;= chosen + <span class="tok-num">0.5</span>,</span>
+<span class="ln" id="L670">                    <span class="tok-str">&quot;slot {slot} should have been {later}: it is further from the \</span></span>
+<span class="ln" id="L671"><span class="tok-str">                     colours already in use&quot;</span></span>
+<span class="ln" id="L672">                );</span>
+<span class="ln" id="L673">            }</span>
+<span class="ln" id="L674">        }</span>
+<span class="ln" id="L675">    }</span>
+<span class="ln" id="L676"></span>
+<span class="ln" id="L677">    <span class="tok-com">/// The figures quoted in the module documentation, checked.</span></span>
+<span class="ln" id="L678">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L679">    <span class="tok-kw">fn</span> <span class="tok-fn">the_spread_is_what_the_documentation_says</span>() {</span>
+<span class="ln" id="L680">        <span class="tok-kw">let</span> <span class="tok-kw">mut</span> furthest: f32 = <span class="tok-num">0.0</span>;</span>
+<span class="ln" id="L681">        <span class="tok-kw">let</span> <span class="tok-kw">mut</span> closest = f32::INFINITY;</span>
+<span class="ln" id="L682">        <span class="tok-kw">for</span> (i, a) <span class="tok-kw">in</span> SPEAKERS.<span class="tok-fn">iter</span>().<span class="tok-fn">enumerate</span>() {</span>
+<span class="ln" id="L683">            <span class="tok-kw">for</span> b <span class="tok-kw">in</span> SPEAKERS.<span class="tok-fn">iter</span>().<span class="tok-fn">skip</span>(i + <span class="tok-num">1</span>) {</span>
+<span class="ln" id="L684">                furthest = furthest.<span class="tok-fn">max</span>(<span class="tok-fn">distance</span>(a, b));</span>
+<span class="ln" id="L685">                closest = closest.<span class="tok-fn">min</span>(<span class="tok-fn">distance</span>(a, b));</span>
+<span class="ln" id="L686">            }</span>
+<span class="ln" id="L687">        }</span>
+<span class="ln" id="L688">        assert!(</span>
+<span class="ln" id="L689">            (furthest - <span class="tok-num">507.0</span>).<span class="tok-fn">abs</span>() &lt; <span class="tok-num">2.0</span>,</span>
+<span class="ln" id="L690">            <span class="tok-str">&quot;furthest pair is {furthest}&quot;</span></span>
+<span class="ln" id="L691">        );</span>
+<span class="ln" id="L692">        assert!((closest - <span class="tok-num">63.0</span>).<span class="tok-fn">abs</span>() &lt; <span class="tok-num">2.0</span>, <span class="tok-str">&quot;closest pair is {closest}&quot;</span>);</span>
+<span class="ln" id="L693">    }</span>
+<span class="ln" id="L694"></span>
+<span class="ln" id="L695">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L696">    <span class="tok-kw">fn</span> <span class="tok-fn">a_distance_between_two_non_colours_is_zero_rather_than_a_panic</span>() {</span>
+<span class="ln" id="L697">        assert_eq!(<span class="tok-fn">distance</span>(<span class="tok-str">&quot;nonsense&quot;</span>, <span class="tok-str">&quot;#7aa2f7&quot;</span>), <span class="tok-num">0.0</span>);</span>
+<span class="ln" id="L698">        assert_eq!(<span class="tok-fn">distance</span>(<span class="tok-str">&quot;#7aa2f7&quot;</span>, <span class="tok-str">&quot;#7aa2f7&quot;</span>), <span class="tok-num">0.0</span>);</span>
+<span class="ln" id="L699">    }</span>
+<span class="ln" id="L700"></span>
+<span class="ln" id="L701">    <span class="tok-com">/// Every speaker colour has to be visible against the page it is drawn on.</span></span>
+<span class="ln" id="L702">    <span class="tok-com">/// Computed, not assumed -- the same rule the custom palettes follow.</span></span>
+<span class="ln" id="L703">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L704">    <span class="tok-kw">fn</span> <span class="tok-fn">every_speaker_colour_is_visible_on_the_background</span>() {</span>
+<span class="ln" id="L705">        <span class="tok-kw">for</span> (slot, colour) <span class="tok-kw">in</span> SPEAKERS.<span class="tok-fn">iter</span>().<span class="tok-fn">enumerate</span>() {</span>
+<span class="ln" id="L706">            <span class="tok-kw">let</span> ratio = <span class="tok-fn">contrast</span>(colour, BG);</span>
+<span class="ln" id="L707">            assert!(</span>
+<span class="ln" id="L708">                ratio &gt;= <span class="tok-num">3.0</span>,</span>
+<span class="ln" id="L709">                <span class="tok-str">&quot;slot {slot} ({colour}) is {ratio:.2}:1 against the background, and a \</span></span>
+<span class="ln" id="L710"><span class="tok-str">                 shape needs 3:1&quot;</span></span>
+<span class="ln" id="L711">            );</span>
+<span class="ln" id="L712">        }</span>
+<span class="ln" id="L713">    }</span>
+<span class="ln" id="L714"></span>
+<span class="ln" id="L715">    <span class="tok-com">/// A name drawn on a speaker&#x27;s colour must be readable on it.</span></span>
+<span class="ln" id="L716">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L717">    <span class="tok-kw">fn</span> <span class="tok-fn">the_ink_chosen_for_each_colour_is_readable_on_it</span>() {</span>
+<span class="ln" id="L718">        <span class="tok-kw">for</span> colour <span class="tok-kw">in</span> SPEAKERS {</span>
+<span class="ln" id="L719">            <span class="tok-kw">let</span> ink = <span class="tok-fn">ink_on</span>(colour);</span>
+<span class="ln" id="L720">            assert!(</span>
+<span class="ln" id="L721">                <span class="tok-fn">contrast</span>(colour, ink) &gt;= <span class="tok-num">4.5</span>,</span>
+<span class="ln" id="L722">                <span class="tok-str">&quot;{ink} on {colour} is only {:.2}:1&quot;</span>,</span>
+<span class="ln" id="L723">                <span class="tok-fn">contrast</span>(colour, ink)</span>
+<span class="ln" id="L724">            );</span>
+<span class="ln" id="L725">        }</span>
+<span class="ln" id="L726">    }</span>
+<span class="ln" id="L727"></span>
+<span class="ln" id="L728">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L729">    <span class="tok-kw">fn</span> <span class="tok-fn">a_colour_that_is_not_a_colour_is_refused_rather_than_guessed_at</span>() {</span>
+<span class="ln" id="L730">        <span class="tok-kw">for</span> bad <span class="tok-kw">in</span> [<span class="tok-str">&quot;&quot;</span>, <span class="tok-str">&quot;#&quot;</span>, <span class="tok-str">&quot;#fff&quot;</span>, <span class="tok-str">&quot;#gggggg&quot;</span>, <span class="tok-str">&quot;7aa2f7&quot;</span>, <span class="tok-str">&quot;#7aa2f7f7&quot;</span>, <span class="tok-str">&quot;blue&quot;</span>] {</span>
+<span class="ln" id="L731">            assert!(<span class="tok-fn">rgb</span>(bad).<span class="tok-fn">is_none</span>(), <span class="tok-str">&quot;{bad:?} parsed as a colour&quot;</span>);</span>
+<span class="ln" id="L732">        }</span>
+<span class="ln" id="L733">        assert_eq!(<span class="tok-fn">luminance</span>(<span class="tok-str">&quot;nonsense&quot;</span>), <span class="tok-num">0.0</span>);</span>
+<span class="ln" id="L734">    }</span>
+<span class="ln" id="L735"></span>
+<span class="ln" id="L736">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L737">    <span class="tok-kw">fn</span> <span class="tok-fn">luminance_and_contrast_are_the_documented_ranges</span>() {</span>
+<span class="ln" id="L738">        assert!(<span class="tok-fn">luminance</span>(<span class="tok-str">&quot;#000000&quot;</span>) &lt; 1e-<span class="tok-num">6</span>);</span>
+<span class="ln" id="L739">        assert!((<span class="tok-fn">luminance</span>(<span class="tok-str">&quot;#ffffff&quot;</span>) - <span class="tok-num">1.0</span>).<span class="tok-fn">abs</span>() &lt; 1e-<span class="tok-num">4</span>);</span>
+<span class="ln" id="L740">        assert!((<span class="tok-fn">contrast</span>(<span class="tok-str">&quot;#000000&quot;</span>, <span class="tok-str">&quot;#ffffff&quot;</span>) - <span class="tok-num">21.0</span>).<span class="tok-fn">abs</span>() &lt; <span class="tok-num">0.01</span>);</span>
+<span class="ln" id="L741">        assert!((<span class="tok-fn">contrast</span>(<span class="tok-str">&quot;#7aa2f7&quot;</span>, <span class="tok-str">&quot;#7aa2f7&quot;</span>) - <span class="tok-num">1.0</span>).<span class="tok-fn">abs</span>() &lt; 1e-<span class="tok-num">4</span>);</span>
+<span class="ln" id="L742">    }</span>
+<span class="ln" id="L743"></span>
+<span class="ln" id="L744">    <span class="tok-attr">#[test</span>]</span>
+<span class="ln" id="L745">    <span class="tok-kw">fn</span> <span class="tok-fn">asking_past_the_table_wraps</span>() {</span>
+<span class="ln" id="L746">        assert_eq!(<span class="tok-fn">speaker</span>(<span class="tok-num">0</span>), SPEAKERS[<span class="tok-num">0</span>]);</span>
+<span class="ln" id="L747">        assert_eq!(<span class="tok-fn">speaker</span>(<span class="tok-num">10</span>), SPEAKERS[<span class="tok-num">0</span>]);</span>
+<span class="ln" id="L748">        <span class="tok-kw">let</span> _ = <span class="tok-fn">speaker</span>(usize::MAX);</span>
+<span class="ln" id="L749">    }</span>
+<span class="ln" id="L750">}</span>
 </code></pre>
 </main>
 <footer class="wrap" style="padding:40px 20px;color:var(--muted)">

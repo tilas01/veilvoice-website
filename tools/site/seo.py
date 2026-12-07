@@ -48,27 +48,12 @@ def read(path):
         return handle.read()
 
 
-def repository():
-    """The owner and name of this project, from the workspace manifest.
-
-    `Cargo.toml` is where this project says where it lives, so the address of
-    its website is worked out from that rather than typed here. A fork that
-    changes the manifest gets its own addresses without editing this file.
-    """
-    manifest = read(os.path.join(ROOT, "Cargo.toml"))
-    found = re.search(r'^repository\s*=\s*"https://github\.com/([^/"]+)/([^/"]+)"',
-                      manifest, re.M)
-    if not found:
-        raise SystemExit(
-            "Cargo.toml has no `repository = \"https://github.com/<owner>/<name>\"`, "
-            "so the address of the website cannot be derived from it")
-    return found.group(1), found.group(2)
-
-
-# Where the site is published. It has its own repository,
-# tilas01/veilvoice-website, and is served from that repository's address.
-OWNER, NAME = repository()
-BASE = "https://%s.github.io/%s-website/" % (OWNER, NAME)
+# Where the site is published: veilvoice.dev, served by GitHub Pages from
+# tilas01/veilvoice-website behind Cloudflare. The repository's own GitHub
+# Pages address now answers with a permanent redirect to the same path here, so every canonical link, the sitemap and the previews
+# name this address and nothing else. Someone hosting their own copy changes
+# this one line.
+BASE = "https://veilvoice.dev/"
 
 # The picture a link to this site shows. It is the banner the front page draws
 # in CSS, rendered by `assets/generate.py`, at 1280x640: GitHub's social card
@@ -77,6 +62,22 @@ PREVIEW = "assets/banner.png"
 PREVIEW_W, PREVIEW_H = 1280, 640
 
 SITE_NAME = "VeilVoice"
+
+# The icons a browser tab, a bookmark, a phone's home screen and a search
+# result show. tools/site/icons.py writes the files.
+#
+# Google shows a site's icon beside it in search results. It reads the
+# `rel="icon"` links on the home page, wants a square picture whose side is a
+# multiple of 48 pixels, and fetches it like any other page, so the icons must
+# not be blocked by robots.txt. favicon.ico holds 16, 32, 48, 64, 128 and 256
+# pixels, which also suits every browser that asks for /favicon.ico without
+# reading the page. The 192 pixel PNG is the large copy for search results,
+# Android and the iPhone home screen, which scales it to the size it wants.
+ICONS = (
+    '<link rel="icon" href="%sfavicon.ico">',
+    '<link rel="icon" href="%sassets/icon-192.png" type="image/png" sizes="192x192">',
+    '<link rel="apple-touch-icon" href="%sassets/icon-192.png">',
+)
 
 OPEN = "<!-- Written by tools/site/seo.py. Edit that, not this. -->"
 CLOSE = "<!-- end of the generated addresses -->"
@@ -87,7 +88,7 @@ BLOCK = re.compile(re.escape(OPEN) + r".*?" + re.escape(CLOSE) + r"\n?", re.S)
 # before this existed, and is removed rather than left to contradict the block.
 OWNED = re.compile(
     r'^[ \t]*<(?:meta\s+(?:property|name)="(?:og:[^"]*|twitter:[^"]*)"[^>]*'
-    r'|link\s+rel="canonical"[^>]*)>[ \t]*\n',
+    r'|link\s+rel="(?:canonical|icon|apple-touch-icon)"[^>]*)>[ \t]*\n',
     re.M,
 )
 
@@ -147,14 +148,34 @@ def escape(text):
                  .replace(">", "&gt;").replace('"', "&quot;"))
 
 
+# Pages that are another edition of a page already listed. The no-JavaScript
+# front page says what the front page says, so it names the front page as
+# canonical and is left out of the sitemap: a search for VeilVoice should land
+# on one home page, not split between two. The no-JavaScript search page is a
+# different page (the whole index printed out), so it keeps its own address.
+EDITIONS = {"nojs/index.html": "index.html"}
+
+# What Google shows as the site's name in results, read from the front page.
+# JSON-LD is data, not a script: browsers never run it, so it sits within the
+# Content-Security-Policy that allows scripts from this site only.
+SITE_DATA = (
+    '<script type="application/ld+json">'
+    '{"@context":"https://schema.org","@type":"WebSite",'
+    '"name":"VeilVoice","alternateName":["veilvoice.dev"],"url":"%s"}'
+    "</script>"
+)
+
+
 def tags(relative, title, description):
-    """The block of addresses and preview tags for one page."""
-    url = address(relative)
+    """The block of addresses, icons and preview tags for one page."""
+    url = address(EDITIONS.get(relative, relative))
     image = BASE + PREVIEW
+    up = up_to_root(relative)
     kind = "website" if relative in ("index.html", "nojs/index.html") else "article"
     lines = [
         OPEN,
         '<link rel="canonical" href="%s">' % url,
+    ] + [line % up for line in ICONS] + [
         '<meta property="og:type" content="%s">' % kind,
         '<meta property="og:site_name" content="%s">' % SITE_NAME,
         '<meta property="og:url" content="%s">' % url,
@@ -169,13 +190,23 @@ def tags(relative, title, description):
         '<meta name="twitter:title" content="%s">' % escape(title),
         '<meta name="twitter:description" content="%s">' % escape(description),
         '<meta name="twitter:image" content="%s">' % image,
+    ] + ([SITE_DATA % BASE] if relative == "index.html" else []) + [
         CLOSE,
     ]
     return "\n".join(lines) + "\n"
 
 
+# A page that only forwards the reader somewhere else (tools/site/aliases.py
+# writes them) names its destination as canonical itself. It is left exactly
+# as written and kept out of the sitemap, which lists pages worth finding.
+FORWARD = re.compile(r'<meta\s+http-equiv="refresh"', re.I)
+
+
 def head_of(relative, text):
-    """The page with its address block current, or `None` if it has no head."""
+    """The page with its address block current, or `None` if it has no head
+    or only forwards to another page."""
+    if FORWARD.search(text):
+        return None
     title = TITLE.search(text)
     description = DESCRIPTION.search(text)
     if not title or "</head>" not in text:
@@ -251,7 +282,8 @@ def build():
         updated = head_of(relative, read(path))
         if updated is None:
             continue
-        listed.append(relative)
+        if relative not in EDITIONS:
+            listed.append(relative)
         out["website/" + relative] = updated
     out["website/robots.txt"] = robots()
     out["website/sitemap.xml"] = sitemap(listed)

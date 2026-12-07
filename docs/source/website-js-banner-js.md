@@ -11,7 +11,7 @@
 
 # `website/js/banner.js`
 
-[the source](https://github.com/tilas01/veilvoice/blob/main/website/js/banner.js) &middot; 39 lines
+[the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/banner.js) &middot; 39 lines
 
 ## What it does
 

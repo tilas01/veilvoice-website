@@ -66,12 +66,13 @@ const PAGES = discoverPages();
 const ALLOWED_LINK_HOSTS = [
   "github.com", "raw.githubusercontent.com", "api.github.com",
   "www.audacityteam.org", "vb-audio.com", "creativecommons.org", "www.gnu.org",
-  // This project's own published site, which the release notes link to when
-  // they tell somebody where to compare a key fingerprint, and the advisory
-  // database the audit cites by name. Both are links a reader follows on
-  // purpose; neither is an asset the page loads, which the separate check
-  // below still refuses outright.
-  "tilas01.github.io", "rustsec.org",
+  // This project's own site, which canonical links, previews and the
+  // sitemap name in full and the release notes link to when they tell
+  // somebody where to compare a key fingerprint, and the advisory database
+  // the audit cites by name. Both are links a reader follows on purpose;
+  // neither is an asset the page loads, which the separate check below
+  // still refuses outright.
+  "veilvoice.dev", "rustsec.org",
   // The audio routing software each platform actually uses, the registry the
   // crates are published to, and the manual pages the BSD instructions cite.
   // These arrived with the wiki: the documents have always named them, and
@@ -162,7 +163,10 @@ function run() {
     }
 
     // The fingerprint is how a reader tells a real release from a forged one.
-    if (!raw.replace(/\s/g, "").toUpperCase().includes(fingerprint)) {
+    // A page that only forwards to another (tools/site/aliases.py) is gone
+    // before it can be read, and the page it lands on carries the fingerprint.
+    const forwards = /<meta\s+http-equiv="refresh"/i.test(raw);
+    if (!forwards && !raw.replace(/\s/g, "").toUpperCase().includes(fingerprint)) {
       problems.push("the signing-key fingerprint is missing from this page");
     }
 

@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VeilVoice: internal audit</title>
 <meta name="description" content="Audit history. Every defect found and fixed, in order, including the ones an earlier round had called clean.">
-<link rel="icon" href="../assets/icon-32.png" type="image/png">
 <link rel="prefetch" href="../index.html">
 <link rel="prefetch" href="../wiki.html">
 <link rel="stylesheet" href="../css/themes.css">
@@ -17,20 +16,23 @@
 <script src="../js/legal.js" defer></script>
 <script src="../js/teleport.js" defer></script>
 <!-- Written by tools/site/seo.py. Edit that, not this. -->
-<link rel="canonical" href="https://tilas01.github.io/veilvoice-website/wiki/Doc-AUDIT.html">
+<link rel="canonical" href="https://veilvoice.dev/wiki/Doc-AUDIT.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="VeilVoice">
-<meta property="og:url" content="https://tilas01.github.io/veilvoice-website/wiki/Doc-AUDIT.html">
+<meta property="og:url" content="https://veilvoice.dev/wiki/Doc-AUDIT.html">
 <meta property="og:title" content="VeilVoice: internal audit">
 <meta property="og:description" content="Audit history. Every defect found and fixed, in order, including the ones an earlier round had called clean.">
-<meta property="og:image" content="https://tilas01.github.io/veilvoice-website/assets/banner.png">
+<meta property="og:image" content="https://veilvoice.dev/assets/banner.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="VeilVoice: irreversible voice de-identification">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VeilVoice: internal audit">
 <meta name="twitter:description" content="Audit history. Every defect found and fixed, in order, including the ones an earlier round had called clean.">
-<meta name="twitter:image" content="https://tilas01.github.io/veilvoice-website/assets/banner.png">
+<meta name="twitter:image" content="https://veilvoice.dev/assets/banner.png">
 <!-- end of the generated addresses -->
 </head>
 <body>
@@ -167,7 +169,7 @@
 <p><strong>Regression test:</strong> <code>clearing_leaves_nothing_behind</code> now plants a decoy record first and checks that it goes too.</p>
 <h3 id="f-324-a-volume-with-a-name-that-is-not-ascii-was-never-found">F-324: a volume with a name that is not ASCII was never found</h3>
 <p><strong>Where:</strong> <code>unescape_mount</code> in <code>crates/veilvoice-setup/src/volumes.rs</code>.</p>
-<p><strong>What happened:</strong> Reading <code>/proc/mounts</code>, it pushed each byte of the mount path as a <code>char</code>, which reads UTF-8 as Latin-1. A Cryptomator or VeraCrypt volume mounted at <code>/media/ryder/Clé</code> came out with its é as two Latin-1 characters, a path that does not exist, so the volume was not offered. Its escape handling also sliced the string by bytes, which panics if a backslash is ever followed by a character longer than one byte.</p>
+<p><strong>What happened:</strong> Reading <code>/proc/mounts</code>, it pushed each byte of the mount path as a <code>char</code>, which reads UTF-8 as Latin-1. A Cryptomator or VeraCrypt volume mounted at <code>/media/user/Clé</code> came out with its é as two Latin-1 characters, a path that does not exist, so the volume was not offered. Its escape handling also sliced the string by bytes, which panics if a backslash is ever followed by a character longer than one byte.</p>
 <p><strong>Fix:</strong> It works on bytes, accepts an escape only as exactly three octal digits, and decodes the result once at the end.</p>
 <p><strong>Regression test:</strong> <code>an_escaped_mount_point_is_read_back_whole</code> gains a name with é in it, an escape beside it, and two near-escapes that must be kept as written.</p>
 <h3 id="f-325-a-hoard-records-length-check-could-wrap-on-the-32-bit-build">F-325: a hoard record's length check could wrap on the 32-bit build</h3>
@@ -253,7 +255,7 @@
 <p><strong>Regression test:</strong> <code>version.py --check</code> fails on any stale example. The release comparison was checked by hand on both platforms (v0.1.9 and a release candidate against newer releases, and the same release against itself); the installers have no test harness of their own.</p>
 <h3 id="f-341-the-wiki-pages-in-the-repository-showed-their-links-as-brackets">F-341: the wiki pages in the repository showed their links as brackets</h3>
 <p><strong>Where:</strong> <code>tools/docs/generate.py</code>, <code>tools/docs/wiki.py</code> and <code>tools/docs/sources.py</code>, which write <code>wiki/</code>; <code>tools/site/wiki_site.py</code>; <code>tools/site-tests/links.test.js</code>.</p>
-<p><strong>What happened:</strong> Every crate page in <code>wiki/</code> opened with <code>[[Reference]]</code>, and the file pages, the reference index, the landing page and the sidebar linked to each other the same way. That syntax is a link only inside a GitHub wiki. The same pages are tracked in this repository, and anyone reading them there, on GitHub or in a Markdown editor, saw the brackets and the page name as plain text, which reads as something left behind by whatever wrote the page. Ryder found it.</p>
+<p><strong>What happened:</strong> Every crate page in <code>wiki/</code> opened with <code>[[Reference]]</code>, and the file pages, the reference index, the landing page and the sidebar linked to each other the same way. That syntax is a link only inside a GitHub wiki. The same pages are tracked in this repository, and anyone reading them there, on GitHub or in a Markdown editor, saw the brackets and the page name as plain text, which reads as something left behind by whatever wrote the page. tilas01 found it.</p>
 <p><strong>Fix:</strong> The generators write ordinary links, <code>[Reference](https://github.com/tilas01/veilvoice/blob/main/docs/Reference)</code>, which the wiki resolves the same way and which read as links everywhere else. <code>wiki.py</code>'s dead-link check reads both forms, and <code>wiki_site.py</code> uses its pattern rather than keeping a copy.</p>
 <p><strong>Regression test:</strong> <code>links.test.js</code> now fails on any <code>[[link]]</code> outside code in a tracked Markdown or HTML file, and shows itself a plain one it must catch and a quoted one it must not. <code>wiki.py --self-test</code> checks that the dead-link reader sees both forms of link and skips quoted ones. The same file also checks every full link to a file on main, such as <code>raw.githubusercontent.com/tilas01/veilvoice/main/...</code>, against the tree, so a file moved to veilvoice-website cannot leave a link behind. It found none of those.</p>
 <h3 id="f-342-the-openbsd-and-netbsd-archives-had-a-launcher-for-a-window-they-do-not-carry">F-342: the OpenBSD and NetBSD archives had a launcher for a window they do not carry</h3>
@@ -277,10 +279,10 @@
 <p><strong>Fix:</strong> A panic hook, installed first thing in <code>main</code>, recognises the standard library's report of a closed pipe on standard output and exits quietly with status 141, the status a shell gives a program <code>SIGPIPE</code> ended, so a script using <code>pipefail</code> still sees that the output was cut short. Every other panic goes to the default hook as before.</p>
 <p><strong>Regression test:</strong> <code>a_closed_pipe_is_recognised_on_unix_and_on_windows</code> and <code>every_other_panic_is_still_reported</code>, which includes a full disk and a closed standard error.</p>
 <h3 id="words-items-also-fixed">Words items also fixed</h3>
-<ul><li>The README's Licence section now carries the notice the GPL's &quot;How to Apply These Terms&quot; appendix asks for: copyright tilas01, version 3 or any later version, with a pointer to LICENSE and the SPDX identifier every source file carries. <code>LICENSE</code> has that appendix's example filled in for this repository, with its name, the year 2026 and tilas01, as Ryder asked. Its three placeholder lines are the only change, so the licence terms above them are still exactly the FSF's text.</li></ul>
+<ul><li>The README's Licence section now carries the notice the GPL's &quot;How to Apply These Terms&quot; appendix asks for: copyright tilas01, version 3 or any later version, with a pointer to LICENSE and the SPDX identifier every source file carries. <code>LICENSE</code> has that appendix's example filled in for this repository, with its name, the year 2026 and tilas01, as tilas01 asked. Its three placeholder lines are the only change, so the licence terms above them are still exactly the FSF's text.</li></ul>
 <ul><li><code>tools/audit/network_claims.py</code> cited F-235 where it meant F-246, the commands page that said no command reaches the network.</li><li><code>crates/veilvoice-watch/src/lib.rs</code> said &quot;because&quot; twice in one sentence.</li><li>Found while checking the wiki against the code:</li><li>The README's BSD section said the window is not shipped. FreeBSD's v0.1.23 archive carries it.</li><li>The README told macOS users to right-click and Open. macOS 15 removed that, so it now points to <strong>Open Anyway</strong> in System Settings, as INSTALL.md does.</li><li>INSTALL.md asked for Rust 1.96.0. The oldest compiler every crate is checked against is 1.94, the <code>rust-version</code>. 1.96.0 is what release builds pin.</li><li>INSTALL.md gave the legal identity as the reason there is no notarisation. It now gives the 99 US dollar yearly cost as well.</li><li>INSTALL.md's &quot;What is not finished&quot; said the OpenBSD, NetBSD, <code>.deb</code> and <code>.rpm</code> builds do not exist. They do, and it now points to PACKAGING.md's table rather than keeping a second list.</li><li>WEBSITE.md called the site's scripts ES modules. They are classic scripts.</li><li>USING_THE_CRATES.md, and the comment on the default in <code>kdf.rs</code>, called the KDF defaults &quot;the RFC 9106 profile&quot;. 256 MiB, three passes and four lanes is RFC 9106's second profile with four times its memory, and the comment had the two profiles the wrong way round.</li><li>The user guide had two sections numbered 5.5. The second and everything after it moved up by one, along with the four references to them.</li><li>The user guide said the lock's two copies are in two directories, then that they share one unless VeilVoice runs as an administrator. The second is right, and the first now points to it.</li><li>The user guide called the Lock tab &quot;the security tab&quot; four times.</li><li>In veilvoice-website, in a separate patch: its SECURITY.md promised a reply within a few days, which VeilVoice's own policy deliberately does not, and its README's licence notice now reads as the main README's does.</li></ul>
 <h3 id="tooling-items-closed-on-main-without-a-change-here">Tooling items closed on main without a change here</h3>
-<ul><li>zizmor 1.31.1 on main d4316b90 reports nothing. The <code>workflow_run</code> triggers in <code>pages.yml</code> and <code>wiki.yml</code> and the kept checkout credentials in <code>rewrite.yml</code> and <code>signing.yml</code> carry ignore notes that give their reasons, and every Dependabot group has a seven-day cooldown (F-297).</li><li>CI now builds and tests the audio crate without default features (F-288).</li><li>The stale &quot;CLI-only&quot; FreeBSD comment in <code>release.yml</code> was corrected for v0.1.23.</li><li>The ten leftover Dependabot branches go through the branch clean-up script Ryder runs.</li></ul>
+<ul><li>zizmor 1.31.1 on main d4316b90 reports nothing. The <code>workflow_run</code> triggers in <code>pages.yml</code> and <code>wiki.yml</code> and the kept checkout credentials in <code>rewrite.yml</code> and <code>signing.yml</code> carry ignore notes that give their reasons, and every Dependabot group has a seven-day cooldown (F-297).</li><li>CI now builds and tests the audio crate without default features (F-288).</li><li>The stale &quot;CLI-only&quot; FreeBSD comment in <code>release.yml</code> was corrected for v0.1.23.</li><li>The ten leftover Dependabot branches go through the branch clean-up script tilas01 runs.</li></ul>
 <h3 id="also-in-the-patch">Also in the patch</h3>
 <ul><li><code>crates/veilvoice-cli/src/lock.rs</code> cites F-231, the empty-passphrase finding, in place of the unnumbered placeholder the reseal commit left.</li></ul>
 <h3 id="closed-without-a-change">Closed without a change</h3>
@@ -2302,7 +2304,7 @@ which is NOT the VeilVoice key. Treat this download as unverified.</code></pre>
 curl: (<span class="tok-num">22</span>) The requested URL returned error: <span class="tok-num">403</span>
   ok   fingerprint matches 8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A</code></pre>
 <p>An error from another program, inside the step that anchors every other check in the script, immediately above the word <code>ok</code>, with nothing to say those two lines are about different things. The check had in fact passed. Somebody reading that output has to know how the script is written to know that.</p>
-<p>Measured on a machine whose network refuses <code>tilas01.github.io</code> and allows <code>raw.githubusercontent.com</code>, which is an ordinary situation rather than a contrived one: a filtering proxy, a restricted network, or GitHub Pages being down for a few minutes.</p>
+<p>Measured on a machine whose network refuses the GitHub Pages host the website was then served from and allows <code>raw.githubusercontent.com</code>, which is an ordinary situation rather than a contrived one: a filtering proxy, a restricted network, or GitHub Pages being down for a few minutes.</p>
 <p>The first attempt's own output is now suppressed and replaced with a line in the script's voice saying which copy it is falling back to. The final failure stays loud and still names both addresses. The PowerShell installer never printed the raw error, because its fetch swallows the exception, but it also never said it had fallen back; it says so now.</p>
 <p><strong>This one shipped.</strong> It is in v0.1.14 and in every release with an installer before it. It is not a verification failure, and that distinction is worth keeping: no check was skipped and nothing unverified was installed. What failed was the script's account of itself, in the one place where a reader is being asked to trust a chain of checks they cannot see.</p>
 <h3 id="f-78----four-tests-shared-one-global-and-could-undo-each-other">F-78 -- four tests shared one global and could undo each other</h3>

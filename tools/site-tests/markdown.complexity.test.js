@@ -166,7 +166,7 @@ function run() {
   // Markdown, which is F-8 all over again: safe, wrong, and quietly wrong.
   const realistic = [
     "[the whitepaper](docs/WHITEPAPER.md)",
-    "[a link](https://tilas01.github.io/veilvoice/#verify)",
+    "[a link](https://veilvoice.dev/#verify)",
     "![banner](assets/banner.png)",
     '[titled](https://example.org/a "with a title")',
     "[" + "long label ".repeat(20) + "](docs/AUDIT.md)",

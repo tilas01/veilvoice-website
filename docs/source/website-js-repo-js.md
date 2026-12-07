@@ -11,7 +11,7 @@
 
 # `website/js/repo.js`
 
-[the source](https://github.com/tilas01/veilvoice/blob/main/website/js/repo.js) &middot; 392 lines
+[the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/repo.js) &middot; 392 lines
 
 ## What it does
 

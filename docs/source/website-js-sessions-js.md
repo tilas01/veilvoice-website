@@ -11,7 +11,7 @@
 
 # `website/js/sessions.js`
 
-[the source](https://github.com/tilas01/veilvoice/blob/main/website/js/sessions.js) &middot; 219 lines
+[the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/sessions.js) &middot; 219 lines
 
 ## What it does
 

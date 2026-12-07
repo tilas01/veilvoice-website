@@ -46,12 +46,17 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "..", "..");
 const SITE = path.join(ROOT, "website");
 
+// A page that only forwards to another (tools/site/aliases.py) has no header,
+// no previews and no place in the sitemap: it is gone before it is seen.
+// addresses.test.js checks those pages on their own terms.
+const FORWARDS = /<meta\s+http-equiv="refresh"/i;
+
 /** Every `.html` file under `website/`, repository-relative, sorted. */
 function pages(dir = SITE, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : 1)) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) { pages(full, out); }
-    else if (entry.name.endsWith(".html")) { out.push(path.relative(ROOT, full)); }
+    else if (entry.name.endsWith(".html") && !FORWARDS.test(fs.readFileSync(full, "utf8"))) { out.push(path.relative(ROOT, full)); }
   }
   return out;
 }

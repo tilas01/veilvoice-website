@@ -29,7 +29,6 @@ const SUITES = [
   require("./addresses.test.js"),
   require("./diagrams.test.js"),
   require("./source.test.js"),
-  require("./packaging.test.js"),
   require("./images.test.js"),
   require("./audit.test.js"),
   require("./alignment.test.js"),

@@ -34,12 +34,29 @@ function read(rel) {
   return fs.readFileSync(path.join(ROOT, rel), "utf8");
 }
 
+// A page that only forwards to another (tools/site/aliases.py) has no header,
+// no previews and no place in the sitemap: it is gone before it is seen.
+// addresses.test.js checks those pages on their own terms.
+const FORWARDS = /<meta\s+http-equiv="refresh"/i;
+
+/** Every page that only forwards to another, relative to `website/`. */
+function forwarding(dir = SITE, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : 1)) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) { forwarding(full, out); }
+    else if (entry.name.endsWith(".html") && FORWARDS.test(fs.readFileSync(full, "utf8"))) {
+      out.push(path.relative(SITE, full).replace(/\\/g, "/"));
+    }
+  }
+  return out;
+}
+
 /** Every page of the site, relative to `website/`, sorted. */
 function pages(dir = SITE, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : 1)) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) { pages(full, out); }
-    else if (entry.name.endsWith(".html")) {
+    else if (entry.name.endsWith(".html") && !FORWARDS.test(fs.readFileSync(full, "utf8"))) {
       out.push(path.relative(SITE, full).replace(/\\/g, "/"));
     }
   }
@@ -75,7 +92,19 @@ function run() {
     const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
     const base = listed.length ? listed[0].replace(/[^/]*$/, "") : "";
     const tails = new Set(listed.map(url => url.slice(base.length) || "index.html"));
-    const missing = all.filter(rel => !tails.has(rel) && !tails.has(rel.replace(/index\.html$/, "")));
+    // A page whose canonical is another page (the no-JavaScript front page)
+    // is that page's second edition and is rightly left out.
+    const own = rel => {
+      const m = read("website/" + rel).match(/<link rel="canonical" href="([^"]*)"/);
+      const tail = m ? m[1].slice(base.length) : null;
+      return tail === null || tail === rel || tail + "index.html" === rel || (tail === "" && rel === "index.html");
+    };
+    const missing = all.filter(rel => own(rel) && !tails.has(rel) && !tails.has(rel.replace(/index\.html$/, "")));
+    const doubled = all.filter(rel => !own(rel) && (tails.has(rel) || tails.has(rel.replace(/index\.html$/, ""))));
+    if (doubled.length) {
+      fail(`${doubled.length} page(s) name another page as canonical but are still in the ` +
+           `sitemap: ${doubled.slice(0, 5).join(", ")}`);
+    }
     if (!listed.length) {
       fail("website/sitemap.xml lists no pages");
     } else if (missing.length) {
@@ -128,6 +157,48 @@ function run() {
          `URL: ${noTitle.slice(0, 5).join(", ")}`);
   } else {
     pass("every page carries a preview title");
+  }
+
+  // A forwarding page names a listed page as canonical, and is not listed itself.
+  const listedUrls = new Set(sitemap ? [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]) : []);
+  const badForward = [];
+  const shortcuts = forwarding();
+  for (const rel of shortcuts) {
+    const html = read("website/" + rel);
+    const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]*)"/g)].map(m => m[1]);
+    const own = [...listedUrls].some(url => url.endsWith("/" + rel.replace(/index\.html$/, "")));
+    if (canonical.length !== 1) { badForward.push(`${rel}: ${canonical.length} canonical links`); }
+    else if (!listedUrls.has(canonical[0])) { badForward.push(`${rel}: forwards to ${canonical[0]}, which the sitemap does not list`); }
+    if (own) { badForward.push(`${rel}: is in the sitemap, but only forwards`); }
+  }
+  if (badForward.length) {
+    fail(`forwarding pages that would mislead a crawler: ${badForward.slice(0, 5).join("; ")}`);
+  } else {
+    pass(`all ${shortcuts.length} short addresses name their destination as canonical and stay out of the sitemap`);
+  }
+
+  // The site's name in search results, from the front page's WebSite data.
+  const named = /<script type="application\/ld\+json">(\{[^<]*\})<\/script>/.exec(read("website/index.html"));
+  let site = null;
+  try { site = named ? JSON.parse(named[1]) : null; } catch (e) { site = null; }
+  if (!site || site["@type"] !== "WebSite" || site.name !== "VeilVoice") {
+    fail("the front page carries no readable WebSite data naming VeilVoice, so Google guesses the site's name");
+  } else {
+    pass("the front page names the site VeilVoice for search results");
+  }
+
+  // The icon search results show: linked from the home page, and there.
+  const home = read("website/index.html");
+  const icons = [...home.matchAll(/<link rel="icon" href="([^"]+)"[^>]*>/g)].map(m => m[1]);
+  const absent = icons.filter(href => !fs.existsSync(path.join(SITE, href)));
+  if (!icons.length) {
+    fail("the home page links no icon, so search results show a blank globe");
+  } else if (absent.length) {
+    fail(`the home page links icons that are not on the site: ${absent.join(", ")}`);
+  } else if (!fs.existsSync(path.join(SITE, "favicon.ico"))) {
+    fail("website/favicon.ico is missing, and browsers ask for it at the root");
+  } else {
+    pass(`the home page links ${icons.length} icons, and favicon.ico is at the root`);
   }
 
   return failures;

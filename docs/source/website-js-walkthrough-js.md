@@ -11,7 +11,7 @@
 
 # `website/js/walkthrough.js`
 
-[the source](https://github.com/tilas01/veilvoice/blob/main/website/js/walkthrough.js) &middot; 162 lines
+[the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/walkthrough.js) &middot; 162 lines
 
 ## What it does
 

@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Installing VeilVoice</title>
 <meta name="description" content="Installing. Per operating system, with the verification step in place rather than bolted on.">
-<link rel="icon" href="../assets/icon-32.png" type="image/png">
 <link rel="prefetch" href="../index.html">
 <link rel="prefetch" href="../wiki.html">
 <link rel="stylesheet" href="../css/themes.css">
@@ -17,20 +16,23 @@
 <script src="../js/legal.js" defer></script>
 <script src="../js/teleport.js" defer></script>
 <!-- Written by tools/site/seo.py. Edit that, not this. -->
-<link rel="canonical" href="https://tilas01.github.io/veilvoice-website/wiki/Doc-INSTALL.html">
+<link rel="canonical" href="https://veilvoice.dev/wiki/Doc-INSTALL.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="VeilVoice">
-<meta property="og:url" content="https://tilas01.github.io/veilvoice-website/wiki/Doc-INSTALL.html">
+<meta property="og:url" content="https://veilvoice.dev/wiki/Doc-INSTALL.html">
 <meta property="og:title" content="Installing VeilVoice">
 <meta property="og:description" content="Installing. Per operating system, with the verification step in place rather than bolted on.">
-<meta property="og:image" content="https://tilas01.github.io/veilvoice-website/assets/banner.png">
+<meta property="og:image" content="https://veilvoice.dev/assets/banner.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="VeilVoice: irreversible voice de-identification">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Installing VeilVoice">
 <meta name="twitter:description" content="Installing. Per operating system, with the verification step in place rather than bolted on.">
-<meta name="twitter:image" content="https://tilas01.github.io/veilvoice-website/assets/banner.png">
+<meta name="twitter:image" content="https://veilvoice.dev/assets/banner.png">
 <!-- end of the generated addresses -->
 </head>
 <body>
@@ -89,14 +91,14 @@
 <h2 id="the-fingerprint">The fingerprint</h2>
 <p>Everything below rests on one value:</p>
 <pre><code>8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A</code></pre>
-<p>That is the OpenPGP key VeilVoice releases are signed with. It is published in <a href="../wiki/Doc-README.html"><code>README.md</code></a>, on <a href="https://tilas01.github.io/veilvoice-website/" rel="noopener noreferrer">the website</a>, in the wiki, and in every release's notes, and it is <strong>hardcoded in the install scripts</strong> rather than fetched, because a fingerprint you download alongside the thing it is meant to authenticate is not a check, it is a formality.</p>
+<p>That is the OpenPGP key VeilVoice releases are signed with. It is published in <a href="../wiki/Doc-README.html"><code>README.md</code></a>, on <a href="https://veilvoice.dev/" rel="noopener noreferrer">the website</a>, in the wiki, and in every release's notes, and it is <strong>hardcoded in the install scripts</strong> rather than fetched, because a fingerprint you download alongside the thing it is meant to authenticate is not a check, it is a formality.</p>
 <p>The key's user ID is exactly <code>tilas01</code>, with no e-mail address attached.</p>
 <p>If the fingerprint you see anywhere disagrees with the one above, stop.</p>
 <hr>
 <h2 id="1-by-hand">1. By hand</h2>
 <p>Four commands, on any platform with GnuPG and a SHA-256 tool. Replace <code>v0.1.23</code> and the archive name with the release and build you want; the <a href="https://github.com/tilas01/veilvoice/releases" rel="noopener noreferrer">releases page</a> lists them.</p>
 <pre><code><span class="tok-com"># 1. Get the key, and check its fingerprint against the value above.</span>
-<span class="tok-kw">curl</span> -fsSLO https://tilas01.github.io/veilvoice-website/assets/veilvoice-signing-key.asc
+<span class="tok-kw">curl</span> -fsSLO https://veilvoice.dev/assets/veilvoice-signing-key.asc
 <span class="tok-kw">gpg</span> --import veilvoice-signing-key.asc
 <span class="tok-kw">gpg</span> --fingerprint tilas01</code></pre>
 <p>Compare what that prints against the fingerprint above, <strong>character by character</strong>. This is the only step that anchors any of the others, and it is the one step nothing can do for you.</p>

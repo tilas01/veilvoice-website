@@ -74,6 +74,7 @@ SHARED = {
 # (the measured test counts and its workflow hardening).
 GENERATORS = [
     ("artwork", ["assets/generate.py"]),
+    ("icons for browsers and search results", ["tools/site/icons.py"]),
     ("release cards", ["tools/release/card.py"]),
     ("screenshot borders", ["tools/shots/crop.py"]),
     ("screenshot height", ["tools/shots/fit.py"]),
@@ -93,6 +94,8 @@ GENERATORS = [
     ("roadmap page", ["tools/site/roadmap.py"]),
     ("questions page", ["tools/site/faq.py"]),
     ("releases page", ["tools/site/releases.py"]),
+    ("the IPS and website pages", ["tools/site/repos.py"]),
+    ("short addresses", ["tools/site/aliases.py"]),
     ("addresses and the sitemap", ["tools/site/seo.py"]),
     ("per-file graphs", ["tools/graphs/generate.py"]),
     ("search index", ["tools/search-index/generate.py"]),
@@ -240,6 +243,16 @@ def collect(tree, into):
     place(built, os.path.join(into, "site"))
     for theirs, ours in RESULTS.items():
         place(os.path.join(tree, *theirs.split("/")), os.path.join(into, *ours.split("/")))
+    # The wiki pages about the site's own source, which live here; the rest of
+    # the wiki belongs to VeilVoice.
+    wiki = os.path.join(into, "wiki")
+    os.makedirs(wiki, exist_ok=True)
+    for name in os.listdir(wiki):
+        if name.startswith("Source-"):
+            os.remove(os.path.join(wiki, name))
+    for name in sorted(os.listdir(os.path.join(tree, "wiki"))):
+        if name.startswith("Source-"):
+            place(os.path.join(tree, "wiki", name), os.path.join(wiki, name))
 
 
 def main():

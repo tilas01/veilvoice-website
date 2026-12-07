@@ -11,8 +11,8 @@ tilas01/veilvoice and committed there under website/. This takes that folder
 exactly as it was at a release tag, so the site always describes a version
 you can download, and makes the three changes the new address needs:
 
-1. Every link to the old address, tilas01.github.io/veilvoice, now names this
-   site instead. The old address keeps working, because it redirects here,
+1. Every link to the old addresses, tilas01.github.io/veilvoice and
+   tilas01.github.io/veilvoice-website, now names veilvoice.dev instead. The old address keeps working, because it redirects here,
    but canonical links, the sitemap and social previews should name the page
    people are meant to land on.
 2. The home page carries the Google Search Console verification tag. Search
@@ -43,12 +43,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SITE = os.path.join(ROOT, "site")
 
-NEW = "https://tilas01.github.io/veilvoice-website"
+NEW = "https://veilvoice.dev"
 
-# The old address, with or without its scheme (link text often leaves it
-# off), but not this repository's own address, which starts with the same
-# letters: `(?![\w-])` stops "veilvoice" matching "veilvoice-website".
-OLD = re.compile(r"(https?://)?tilas01\.github\.io/veilvoice(?![\w-])")
+# Both old addresses, with or without the scheme (link text often leaves it
+# off). `(?![\w-])` stops "veilvoice" matching a longer name such as
+# "veilvoicefoo", which was never this site.
+OLD = re.compile(r"(https?://)?tilas01\.github\.io/veilvoice(?:-website)?(?![\w-])")
 
 
 def _moved(match):

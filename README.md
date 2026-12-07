@@ -9,7 +9,7 @@ The source code of the VeilVoice website. It has two editions: the full one, whi
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tilas01/veilvoice-website/badge)](https://scorecard.dev/viewer/?uri=github.com/tilas01/veilvoice-website)
 [![Licence: GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue)](LICENSE)
 
-**The website:** [tilas01.github.io/veilvoice-website](https://tilas01.github.io/veilvoice-website/)
+**The website:** [veilvoice.dev](https://veilvoice.dev/)
 
 ## Part of VeilVoice
 
@@ -28,7 +28,7 @@ flowchart LR
   vv["tilas01/veilvoice: the program, its docs and shared pictures"] --> build["tools/build.py"]
   pages["site/ and tools/ in this repository"] --> build
   build --> site["the finished website in site/"]
-  site --> web["published at tilas01.github.io/veilvoice-website"]
+  site --> web["published at veilvoice.dev"]
   subgraph chart_key ["Key"]
     direction LR
     key_box["Box: a part of the build"]

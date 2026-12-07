@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tilas01.github.io/veilvoice-website/sitemap.xml
+Sitemap: https://veilvoice.dev/sitemap.xml

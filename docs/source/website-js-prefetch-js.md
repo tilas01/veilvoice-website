@@ -11,7 +11,7 @@
 
 # `website/js/prefetch.js`
 
-[the source](https://github.com/tilas01/veilvoice/blob/main/website/js/prefetch.js) &middot; 146 lines
+[the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/prefetch.js) &middot; 146 lines
 
 ## What it does
 

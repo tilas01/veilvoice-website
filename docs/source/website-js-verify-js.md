@@ -11,7 +11,7 @@
 
 # `website/js/verify.js`
 
-[the source](https://github.com/tilas01/veilvoice/blob/main/website/js/verify.js) &middot; 211 lines
+[the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/verify.js) &middot; 211 lines
 
 ## What it does
 

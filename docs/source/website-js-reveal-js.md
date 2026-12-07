@@ -11,7 +11,7 @@
 
 # `website/js/reveal.js`
 
-[the source](https://github.com/tilas01/veilvoice/blob/main/website/js/reveal.js) &middot; 125 lines
+[the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/reveal.js) &middot; 125 lines
 
 ## What it does
 

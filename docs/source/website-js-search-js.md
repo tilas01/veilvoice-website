@@ -11,7 +11,7 @@
 
 # `website/js/search.js`
 
-[the source](https://github.com/tilas01/veilvoice/blob/main/website/js/search.js) &middot; 496 lines
+[the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/search.js) &middot; 496 lines
 
 ## What it does
 

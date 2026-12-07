@@ -1,0 +1,152 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Written by tools/site/repos.py. Edit that, not this. -->
+<html lang="en" data-theme="tokyo-night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Search Console reads this tag to confirm that tilas01 controls this site.
+     It must stay on the home page for as long as the site is listed there. -->
+<meta name="google-site-verification" content="PrXwNiHGNWIM2txx_q0gUkifC33DUK5qk3cMkXYangc" />
+<title>VeilVoice IPS &middot; VeilVoice</title>
+<meta name="description" content="The optional Integrity Protection Service for VeilVoice: it watches VeilVoice's own files for tampering, puts them back and tells you.">
+<!-- Declarative, so it costs no script and works with JavaScript off.
+     Same-origin only: a prefetch is a real request, and a privacy tool
+     quietly reaching a third party to feel fast would undercut its own
+     argument. The megabyte-sized search index is NOT here on purpose --
+     js/prefetch.js fetches that one only when the connection is willing. -->
+<link rel="prefetch" href="../wiki.html">
+<link rel="prefetch" href="../search.html">
+<link rel="stylesheet" href="../css/themes.css">
+<link rel="stylesheet" href="../css/main.css">
+<script src="../js/theme.js"></script>
+<script src="../js/prefetch.js" defer></script>
+<script src="../js/legal.js" defer></script>
+<script src="../js/reveal.js" defer></script>
+<script src="../js/banner.js" defer></script>
+<script src="../js/teleport.js" defer></script>
+<!-- Written by tools/site/seo.py. Edit that, not this. -->
+<link rel="canonical" href="https://veilvoice.dev/ips/">
+<link rel="icon" href="../favicon.ico">
+<link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeilVoice">
+<meta property="og:url" content="https://veilvoice.dev/ips/">
+<meta property="og:title" content="VeilVoice IPS · VeilVoice">
+<meta property="og:description" content="The optional Integrity Protection Service for VeilVoice: it watches VeilVoice's own files for tampering, puts them back and tells you.">
+<meta property="og:image" content="https://veilvoice.dev/assets/banner.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="VeilVoice: irreversible voice de-identification">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VeilVoice IPS · VeilVoice">
+<meta name="twitter:description" content="The optional Integrity Protection Service for VeilVoice: it watches VeilVoice's own files for tampering, puts them back and tells you.">
+<meta name="twitter:image" content="https://veilvoice.dev/assets/banner.png">
+<!-- end of the generated addresses -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <img src="../assets/icon-32.png" alt="" width="32" height="32">
+      <a href="../index.html">VEILVOICE</a>
+    </div>
+    <nav class="links">
+      <a href="../index.html#what">what</a>
+      <a href="../index.html#download">download</a>
+      <a href="../index.html#demo">demo</a>
+      <a href="../index.html#guide">guide</a>
+      <a href="../index.html#verify">verify</a>
+      <a href="../index.html#crypto">security</a>
+      <a href="../faq.html">faq</a>
+      <a href="../roadmap.html">roadmap</a>
+      <a href="../releases.html">releases</a>
+      <a href="../wiki.html">wiki</a>
+      <a href="../reference/index.html">reference</a>
+      <a href="../search.html">index</a>
+      <a href="https://github.com/tilas01/veilvoice" rel="noopener noreferrer">github</a>
+    </nav>
+    <!-- Controls, not navigation. The switch used to sit among the nav
+         links, where it read as another destination; it changes which
+         edition of the site you are served, which is the same kind of
+         choice as the colour scheme beside it. -->
+    <div class="controls">
+      <a class="js-toggle" href="../nojs/index.html" role="switch" aria-checked="false"
+         title="Switch to the HTML-and-CSS edition. This does not turn JavaScript off in your browser -- it serves you pages that run no scripts at all.">
+        <span>JavaScript</span>
+        <span class="js-toggle-track" aria-hidden="true"><span class="js-toggle-knob"></span></span>
+        <span class="js-toggle-state js-when-on">on</span>
+        <span class="js-toggle-state js-when-off">off</span>
+        <span class="js-toggle-lock">(locked: scripts are not running)</span>
+      </a>
+      <label for="theme" style="position:absolute;left:-9999px">Colour scheme</label>
+      <select id="theme" class="theme-pick" title="Colour scheme"></select>
+    </div>
+  </div>
+</header>
+<main class="wrap" style="padding-top:30px">
+<h1>VeilVoice IPS</h1>
+<p class="lede">The Integrity Protection Service. An optional companion that watches VeilVoice's own files for tampering, puts back anything changed without your passphrase, and tells you at the next unlock.</p>
+
+<section>
+<h2>Optional, and off by default</h2>
+<p>VeilVoice works fully without it. It does not ship with VeilVoice: you choose to install it, and the installer checks its signature and hash first, shows what it does and asks you to confirm twice. It works offline like VeilVoice, is written in Rust with no <code>unsafe</code> code, and is signed with the same key as every VeilVoice release.</p>
+</section>
+
+<section>
+<h2>What it does</h2>
+<ul>
+  <li><strong>Watches</strong> every file VeilVoice keeps, so a file that is changed, removed, added or renamed is caught.</li>
+  <li><strong>Knows what VeilVoice changed.</strong> VeilVoice signs a list of its own files after every change it makes, and anything not on a signed list is treated as tampering.</li>
+  <li><strong>Puts things back</strong> from encrypted copies only it can read.</li>
+  <li><strong>Names the program</strong> that made the change, where the operating system can tell.</li>
+  <li><strong>Reports at your next unlock</strong>, in VeilVoice's window and at its command line, with a plain recommendation for what to do next.</li>
+  <li><strong>Keeps an encrypted log</strong> of what it found and did, for as long as you choose.</li>
+</ul>
+</section>
+
+<section>
+<h2>What it cannot do</h2>
+<ul>
+  <li>It cannot stop an administrator. Anyone with administrator or root access can stop or remove it. It can notice afterwards and tell you.</li>
+  <li>On Windows it cannot block every program without a kernel driver, which needs a certificate this project cannot get.</li>
+  <li>On macOS it detects, repairs and blocks only partly, because full blocking needs a paid Apple developer membership and an entitlement Apple must grant.</li>
+</ul>
+</section>
+
+<section>
+<h2>Where it stands</h2>
+<p>It is being built, and is not released yet. Its source will be public in its own repository, tilas01/veilvoice-integrity-protection-service, and this page will link to it and to its downloads once it is. The <a href="../roadmap.html">roadmap</a> has the order of work.</p>
+</section>
+
+<section>
+<h2>Short addresses</h2>
+<p><code>veilvoice.dev/ips</code> is the address to share. <code>veilvoice.dev/integrity-protection-service</code> and <code>veilvoice.dev/veilvoice-integrity-protection-service</code> bring you here too.</p>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>
+      VeilVoice &middot; GPL-3.0-or-later ·
+      <a href="https://github.com/tilas01/veilvoice" rel="noopener noreferrer">source</a> ·
+      <a href="../wiki.html">wiki</a> ·
+      <a href="../user-agreements/LEGAL-WAIVER.txt">legal</a> ·
+      <a href="../nojs/index.html">no-javascript version</a>
+    </p>
+    <p>
+      Signing key <span class="fp">8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A</span>
+    </p>
+    <p>
+      Virtual audio routing on Windows is usually provided by VB-CABLE, which is
+      proprietary donationware and is not bundled: install it separately if you
+      want it.
+    </p>
+      <p class="credit">
+      Written and maintained by <a href="https://github.com/tilas01" rel="noopener noreferrer">tilas01</a>, who holds the copyright.
+      Every change is reviewed, built and tested before release.
+    </p>
+</div>
+</footer>
+</body>
+</html>

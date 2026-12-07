@@ -3,7 +3,7 @@
 
 # `website/js/legal.js`
 
-[The website's source](Source-index) &middot; 199 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/website/js/legal.js)
+[The website's source](Source-index) &middot; 199 lines &middot; [read the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/legal.js)
 
 ## What it does
 

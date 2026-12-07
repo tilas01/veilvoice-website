@@ -11,7 +11,7 @@
 
 # `website/css/themes.css`
 
-[the source](https://github.com/tilas01/veilvoice/blob/main/website/css/themes.css) &middot; 174 lines
+[the source](https://github.com/tilas01/veilvoice-website/blob/main/site/css/themes.css) &middot; 174 lines
 
 ## What it does
 

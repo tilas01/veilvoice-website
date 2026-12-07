@@ -61,12 +61,13 @@ class Sitemap(unittest.TestCase):
 
     def test_the_published_sitemap_lists_the_home_page_and_not_404(self):
         xml = (ROOT / "site" / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertIn("<loc>https://tilas01.github.io/veilvoice-website/</loc>", xml)
+        self.assertIn("<loc>https://veilvoice.dev/</loc>", xml)
         self.assertNotIn("404.html", xml)
 
     def test_robots_names_the_sitemap(self):
         robots = (ROOT / "site" / "robots.txt").read_text(encoding="utf-8")
-        self.assertIn("Sitemap: https://tilas01.github.io/veilvoice-website/sitemap.xml", robots)
+        self.assertIn("Sitemap: https://veilvoice.dev/sitemap.xml", robots)
+        self.assertNotIn("github.io", robots)
 
 
 class NewAddress(unittest.TestCase):
@@ -76,24 +77,98 @@ class NewAddress(unittest.TestCase):
     def test_links_move(self):
         self.assertEqual(
             self.moved('href="https://tilas01.github.io/veilvoice/faq.html"'),
-            'href="https://tilas01.github.io/veilvoice-website/faq.html"',
+            'href="https://veilvoice.dev/faq.html"',
         )
 
     def test_the_bare_address_moves(self):
         self.assertEqual(self.moved("https://tilas01.github.io/veilvoice"),
-                         "https://tilas01.github.io/veilvoice-website")
+                         "https://veilvoice.dev")
+
+    def test_the_second_old_address_moves_too(self):
+        self.assertEqual(
+            self.moved('href="https://tilas01.github.io/veilvoice-website/wiki.html#a"'),
+            'href="https://veilvoice.dev/wiki.html#a"',
+        )
 
     def test_link_text_without_a_scheme_moves(self):
         self.assertEqual(self.moved("[tilas01.github.io/veilvoice](x)"),
-                         "[tilas01.github.io/veilvoice-website](x)")
+                         "[veilvoice.dev](x)")
 
     def test_the_new_address_is_left_alone(self):
-        text = "https://tilas01.github.io/veilvoice-website/ and tilas01.github.io/veilvoice-website"
+        text = "https://veilvoice.dev/ and veilvoice.dev"
         self.assertEqual(self.moved(text), text)
 
     def test_the_source_repository_is_left_alone(self):
         text = "https://github.com/tilas01/veilvoice"
         self.assertEqual(self.moved(text), text)
+
+
+aliases = load("tools/site/aliases.py", "aliases")
+
+
+class ShortAddresses(unittest.TestCase):
+    """veilvoice.dev/<repository name> reaches that repository's page."""
+
+    def test_every_alias_is_published_and_forwards(self):
+        for alias, target in aliases.ALIASES.items():
+            page = (ROOT / "site" / alias / "index.html").read_text(encoding="utf-8")
+            with self.subTest(alias=alias):
+                self.assertIn('http-equiv="refresh"', page)
+                self.assertIn('<link rel="canonical" href="https://veilvoice.dev/%s">' % target, page)
+                self.assertIn('src="../js/forward.js"', page)
+
+    def test_the_long_names_reach_the_same_pages(self):
+        self.assertEqual(aliases.ALIASES["integrity-protection-service"], "ips/")
+        self.assertEqual(aliases.ALIASES["veilvoice-integrity-protection-service"], "ips/")
+        self.assertEqual(aliases.ALIASES["website-source"], "website/")
+        self.assertEqual(aliases.ALIASES["veilvoice-website"], "website/")
+        self.assertEqual(aliases.ALIASES["veilvoice"], "")
+        self.assertEqual(aliases.ALIASES["homepage"], "")
+
+    def test_the_destinations_are_real_listed_pages(self):
+        xml = (ROOT / "site" / "sitemap.xml").read_text(encoding="utf-8")
+        for target in set(aliases.ALIASES.values()):
+            self.assertIn("<loc>https://veilvoice.dev/%s</loc>" % target, xml)
+        for alias in aliases.ALIASES:
+            self.assertNotIn("veilvoice.dev/%s/</loc>" % alias, xml)
+
+
+class Icons(unittest.TestCase):
+    """The icon Google shows beside the site in search results."""
+
+    def test_the_home_page_links_the_icons(self):
+        head = (ROOT / "site" / "index.html").read_text(encoding="utf-8").split("</head>", 1)[0]
+        self.assertIn('<link rel="icon" href="favicon.ico">', head)
+        self.assertIn('<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">', head)
+
+    def test_the_ico_holds_a_48_pixel_image(self):
+        blob = (ROOT / "site" / "favicon.ico").read_bytes()
+        count = int.from_bytes(blob[4:6], "little")
+        sides = {blob[6 + 16 * i] or 256 for i in range(count)}
+        self.assertIn(48, sides)
+
+    def test_the_large_icon_is_a_multiple_of_48(self):
+        blob = (ROOT / "site" / "assets" / "icon-192.png").read_bytes()
+        width = int.from_bytes(blob[16:20], "big")
+        height = int.from_bytes(blob[20:24], "big")
+        self.assertEqual(width, height)
+        self.assertEqual(width % 48, 0)
+
+
+old_address = load("tools/old_address.py", "old_address")
+
+
+class OldAddress(unittest.TestCase):
+    """No file, in any folder, names the old GitHub Pages address.
+
+    tools/old_address.py is the same file as tilas01/veilvoice's
+    tools/audit/old_address.py, so the rule is one rule in every repository."""
+
+    def test_the_reader_finds_every_form(self):
+        self.assertEqual(old_address.self_test(), 0)
+
+    def test_no_file_names_the_old_address(self):
+        self.assertEqual(old_address.scan(old_address.root()), [])
 
 
 class LocalServer(unittest.TestCase):

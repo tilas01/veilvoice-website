@@ -11,7 +11,7 @@
 
 # `website/js/legal.js`
 
-[the source](https://github.com/tilas01/veilvoice/blob/main/website/js/legal.js) &middot; 199 lines
+[the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/legal.js) &middot; 199 lines
 
 ## What it does
 
