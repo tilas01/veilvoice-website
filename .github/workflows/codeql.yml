@@ -12,9 +12,9 @@
 # untrusted text reaching a prompt for an AI model, so a pull request that
 # introduces a prompt injection route is caught in review.
 #
-# JavaScript is analysed from the commit that first adds the site's scripts;
-# until then the repository has none, and CodeQL fails on a language with no
-# source. That commit adds `javascript-typescript` to the matrix below.
+# Findings go to the repository's Security tab, which only people with write
+# access can open, so each one is also printed in the run's log with a count per
+# rule in its summary, by the same script tilas01/veilvoice uses.
 #
 # GitHub's default CodeQL setup must stay off in Settings, Code security, while
 # this file exists: the two refuse to run side by side.
@@ -53,12 +53,17 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: ${{ matrix.language }}
           build-mode: none
           queries: security-extended
 
-      - uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           category: /language:${{ matrix.language }}
+          output: ${{ runner.temp }}/codeql-results
+
+      # After the upload, so it can only add to what the Security tab shows.
+      - name: list the findings
+        run: python3 tools/repo/sarif_summary.py "$RUNNER_TEMP/codeql-results"

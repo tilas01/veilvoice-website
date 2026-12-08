@@ -89,7 +89,7 @@ The home page carries a `google-site-verification` tag. Google uses it to confir
 ## How this repository is kept safe
 
 - **Every commit is signed** by tilas01.
-- **CodeQL** scans the scripts and workflows.
+- **CodeQL** scans the scripts and workflows, and `tools/repo/sarif_summary.py` lists each finding in the run's log as well as the Security tab.
 - **zizmor** checks every workflow change. It is installed only if its hash matches the pinned one.
 - **OpenSSF Scorecard** compares the repository's settings with good practice.
 - **Dependabot** proposes updates to the pinned actions and to zizmor, each held back for seven days after release. Nothing merges by itself.
