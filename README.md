@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-# veilvoice-website
+<div align="center">
+  <a href="https://veilvoice.dev/"><img src="https://github.com/tilas01/veilvoice-website/raw/main/assets/icon-animated.gif" width="128" height="128" alt="VeilVoice website icon"></a>
+  <h1>VeilVoice website</h1>
+  <p><strong>The source of veilvoice.dev, with a no-JavaScript edition that works with scripts switched off.</strong></p>
+  <p><a href="https://veilvoice.dev/">veilvoice.dev</a></p>
+</div>
+
+[![VeilVoice website: veilvoice.dev](assets/banner.gif)](https://veilvoice.dev/)
 
 The source code of the VeilVoice website. It has two editions: the full one, which uses a little JavaScript for the live demos, the download checker and search, and a no-JavaScript edition built from plain HTML and CSS that works with scripts switched off. A small Python toolkit builds the site from the VeilVoice sources, serves it on your own computer, and holds the nginx setup for running it on a server.
 
