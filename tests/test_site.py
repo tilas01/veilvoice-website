@@ -7,6 +7,8 @@ Standard library only, so they run anywhere Python 3.12 or later does.
 """
 
 import importlib.util
+import json
+import re
 import unittest
 from pathlib import Path
 
@@ -183,6 +185,109 @@ class LocalServer(unittest.TestCase):
         names = {name.lower(): value for name, value in serve.security_headers()}
         self.assertNotIn("strict-transport-security", names)
         self.assertNotIn("upgrade-insecure-requests", names["content-security-policy"])
+
+
+class RedesignDraft(unittest.TestCase):
+    """My redesign draft in drafts/redesign: every choice toggles, with or without scripts."""
+
+    DIR = ROOT / "drafts" / "redesign"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.build = load("drafts/redesign/build.py", "redesign_build")
+        cls.js = (cls.DIR / "index.html").read_text(encoding="utf-8")
+        cls.nojs = (cls.DIR / "nojs.html").read_text(encoding="utf-8")
+
+    def test_the_committed_pages_match_the_generator(self):
+        self.assertEqual(self.build.page(script=True), self.js)
+        self.assertEqual(self.build.page(script=False), self.nojs)
+
+    def test_every_choice_has_exactly_one_default(self):
+        groups = ["palette"] + [g for g, _, _ in self.build.GLOBAL + self.build.SECTIONS]
+        for page in (self.js, self.nojs):
+            for group in groups:
+                inputs = re.findall(rf'<input type="radio" form="picks" name="{group}"[^>]*>', page)
+                self.assertGreater(len(inputs), 1, group)
+                self.assertEqual(sum(" checked" in i for i in inputs), 1, group)
+
+    def test_every_section_can_be_left_out(self):
+        for group, _, options in self.build.SECTIONS:
+            self.assertEqual(options[-1][0], "off", group)
+
+    def test_the_no_javascript_page_has_no_script(self):
+        self.assertNotIn("<script", self.nojs.lower())
+
+    def test_the_export_works_without_javascript(self):
+        # The picks live in one GET form, so Export puts them in the address bar.
+        for page in (self.js, self.nojs):
+            self.assertIn('<form id="picks" class="picker" method="get"', page)
+            self.assertIn('id="export"', page)
+
+    def test_nothing_is_loaded_from_another_server(self):
+        for page in (self.js, self.nojs):
+            self.assertIsNone(re.search(r"""<(script|link|img|iframe|source|video|audio)[^>]+(src|href|srcset|poster)\s*=\s*["']?(https?:)?//""", page))
+            self.assertNotIn("@import", page)
+            self.assertIsNone(re.search(r"""url\(\s*["']?(https?:)?//""", page))
+
+    def test_code_is_set_in_jetbrains_mono(self):
+        for page in (self.js, self.nojs):
+            self.assertIn('--mono:"JetBrains Mono"', page)
+            self.assertIn("code,pre,kbd,samp,.mono{font-family:var(--mono)}", page)
+
+    def test_jetbrains_mono_is_served_from_here(self):
+        # Every weight the draft uses comes from fonts/, under the OFL that ships beside it.
+        fonts = self.DIR / "fonts"
+        self.assertIn("SIL Open Font License, Version 1.1", (fonts / "OFL.txt").read_text(encoding="utf-8"))
+        rules = self.build.BASE_CSS.replace(self.build.FONT_CSS, "")
+        used = {int(w) for w in re.findall(r"font-weight:(\d+)", rules)} | {400, 700}
+        for page in (self.js, self.nojs):
+            faces = re.findall(r'@font-face\{font-family:"JetBrains Mono";src:url\("fonts/([\w-]+\.woff2)"\) format\("woff2"\);font-weight:(\d+);font-display:swap\}', page)
+            self.assertEqual({int(w) for _, w in faces}, used)
+            for name, _ in faces:
+                self.assertTrue((fonts / name).is_file(), name)
+
+    def test_a_bad_palette_is_refused(self):
+        good = {t: "#123456" for t in self.build.TOKENS} | {"name": "Fine"}
+        self.build.check_palettes({"fine-1": good})
+        for key, change in (("Bad Key", {}), ("x\"y", {}), ("ok", {"bg": "red"}),
+                            ("ok", {"fg": "#12345"}), ("ok", {"accent": "#12345g;x"}),
+                            ("ok", {"light": "yes"})):
+            with self.assertRaises(ValueError, msg=(key, change)):
+                self.build.check_palettes({key: good | change})
+
+    def test_light_palettes_ask_for_light_controls(self):
+        palettes = json.loads((self.DIR / "palettes.json").read_text(encoding="utf-8"))
+        css = self.build.palette_css(palettes)
+        for key, p in palettes.items():
+            scheme = "light" if p.get("light") else "dark"
+            self.assertRegex(css, rf"#palette-{key}:checked\)\{{[^}}]*color-scheme:{scheme}\}}")
+        self.assertTrue(palettes["tokyo-night-light"]["light"])
+        self.assertTrue(palettes["paper"]["light"])
+
+    def test_the_draft_carries_no_artwork(self):
+        images = [p for p in self.DIR.rglob("*") if p.suffix.lower() in {".svg", ".png", ".gif", ".jpg", ".jpeg", ".webp", ".avif"}]
+        self.assertEqual(images, [])
+        for page in (self.js, self.nojs):
+            self.assertNotIn('class="art"', page)
+
+    def test_the_palette_set_is_the_agreed_one(self):
+        palettes = json.loads((self.DIR / "palettes.json").read_text(encoding="utf-8"))
+        self.assertEqual(list(palettes), [
+            "dusk", "dusk-blue", "dusk-violet", "dusk-teal", "ink-amber", "ink", "veil", "ember", "mist",
+            "tokyo-night", "tokyo-night-storm", "tokyo-night-light", "gruvbox", "dracula", "nord",
+            "catppuccin", "everforest", "solarized", "rose-pine", "paper"])
+
+    def test_the_house_style_holds(self):
+        for page in (self.js, self.nojs, (self.DIR / "build.py").read_text(encoding="utf-8")):
+            self.assertNotIn("\u2014", page)
+            self.assertIsNone(re.search(r"&mdash;|&#0*8212;|&#[xX]0*2014;|\\2014", page))
+        self.assertIn('<html lang="en-GB">', self.js)
+
+    def test_every_existing_palette_stays_an_option(self):
+        themes = (ROOT / "site" / "css" / "themes.css").read_text(encoding="utf-8")
+        existing = set(re.findall(r'data-theme="([a-z-]+)"', themes))
+        drafts = set(json.loads((self.DIR / "palettes.json").read_text(encoding="utf-8")))
+        self.assertTrue(existing <= drafts, existing - drafts)
 
 
 if __name__ == "__main__":
