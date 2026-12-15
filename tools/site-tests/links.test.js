@@ -134,9 +134,9 @@ function strayWikiLinks(prose, isHtml) {
   const blank = m => " ".repeat(m.length);
   const text = isHtml
     ? prose
-      .replace(/<script\b[\s\S]*?<\/script>/gi, blank)
-      .replace(/<style\b[\s\S]*?<\/style>/gi, blank)
-      .replace(/<svg\b[\s\S]*?<\/svg>/gi, blank)
+      .replace(/<script\b[\s\S]*?<\/script\s*>/gi, blank)
+      .replace(/<style\b[\s\S]*?<\/style\s*>/gi, blank)
+      .replace(/<svg\b[\s\S]*?<\/svg\s*>/gi, blank)
     : prose;
   return [...text.matchAll(WIKI_LINK)].map(m => m[0]);
 }

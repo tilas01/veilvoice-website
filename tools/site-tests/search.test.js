@@ -475,7 +475,7 @@ async function run() {
 
     // Finding something is only useful if you can then go to it.
     check("the static index links to the repository",
-          /https:\/\/github\.com\/tilas01\/veilvoice\/blob\/main\//.test(staticHtml));
+          staticHtml.includes('href="https://github.com/tilas01/veilvoice/blob/main/'));
     check("the static index links back to the live search",
           /href="\.\.\/search\.html"/.test(staticHtml));
     check("the static index links to the no-JavaScript edition",

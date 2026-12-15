@@ -150,14 +150,18 @@ function run() {
 
   for (const rel of trackedFiles()) {
     const full = path.join(ROOT, rel);
-    if (
-      BINARY.test(rel) ||
-      BINARY_DIRS.some((dir) => dir.test(rel)) ||
-      !fs.existsSync(full) ||
-      fs.statSync(full).isDirectory()
-    ) { continue; }
+    if (BINARY.test(rel) || BINARY_DIRS.some((dir) => dir.test(rel))) { continue; }
 
-    const text = fs.readFileSync(full, "utf8");
+    // Read it and handle the failure, rather than checking first and reading
+    // after: the file can change between the two. A tracked path that is gone
+    // or is a folder (a submodule) is skipped, as before.
+    let text;
+    try {
+      text = fs.readFileSync(full, "utf8");
+    } catch (error) {
+      if (error.code === "ENOENT" || error.code === "EISDIR") { continue; }
+      throw error;
+    }
     scanned++;
     const problems = [];
 
