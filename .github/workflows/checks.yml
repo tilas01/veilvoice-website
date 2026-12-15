@@ -34,3 +34,13 @@ jobs:
 
       - name: Every page loads with the security headers
         run: python hosting/local/serve.py --check
+
+      # The same guard runs in all three repositories: nothing may still
+      # point at the old GitHub Pages address.
+      - name: No old website address
+        run: |
+          python tools/old_address.py --self-test
+          python tools/old_address.py
+
+      - name: The local check runs every step CI runs
+        run: python tools/precheck.py --drift
