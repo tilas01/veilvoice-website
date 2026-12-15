@@ -23,6 +23,8 @@ STEPS = [
     ("every page loads with the security headers", ["python", "hosting/local/serve.py", "--check"]),
     ("no old website address (self-test)", ["python", "tools/old_address.py", "--self-test"]),
     ("no old website address", ["python", "tools/old_address.py"]),
+    ("the link reader (self-test)", ["python", "tools/md_links.py", "--self-test"]),
+    ("every link between the Markdown files leads somewhere", ["python", "tools/md_links.py"]),
     ("this list matches checks.yml", ["python", "tools/precheck.py", "--drift"]),
 ]
 

@@ -71,7 +71,7 @@
 <nav class="toc" aria-label="Contents">
   <a href="#the-signal-path">The signal path</a>
   <a href="#why-it-is-one-way-in-one-paragraph">Why it is one-way, in one paragraph</a>
-  <a href="#forward-secrecy-and-what-reseedsecs-is-really-for">Forward secrecy, and what reseedsecs is really for</a>
+  <a href="#forward-secrecy-and-what-reseed_secs-is-really-for">Forward secrecy, and what reseed_secs is really for</a>
   <a href="#a-roll-cannot-happen-faster-than-a-frame-and-the-interface-must-say-so">A roll cannot happen faster than a frame, and the interface must say so</a>
   <a href="#real-time-constraints">Real-time constraints</a>
   <a href="#configuration-is-validated-in-one-place">Configuration is validated in one place</a>
@@ -101,7 +101,7 @@
 <li><strong>The phase is gone.</strong> The measured phase of every frame is discarded and replaced. Phase carries the precise waveform and a speaker&#x27;s micro-timing; it is never stored, so nothing downstream can restore it.</li>
 </ul>
 <p>The CSPRNG modulation on top means there is not even one fixed transform to characterise. That is a third reason, and it is the weakest of the three: randomness alone would be reversible by anyone holding the seed. The seed never leaves the process and is zeroized on drop, but the argument does not rest on that.</p>
-<h2 id="forward-secrecy-and-what-reseedsecs-is-really-for">Forward secrecy, and what <code>reseed_secs</code> is really for</h2>
+<h2 id="forward-secrecy-and-what-reseed_secs-is-really-for">Forward secrecy, and what <code>reseed_secs</code> is really for</h2>
 <p>The modulation stream rolls onto a fresh seed every <code>DeidConfig::reseed_secs</code> (two seconds by default), drawing the new seed from the stream it replaces. ChaCha20 cannot be run backwards, so obtaining the current state tells an adversary nothing about the modulation that drove any earlier segment: a long recording is a chain of short independently-sealed streams rather than one long one.</p>
 <p><strong>This is forward secrecy, not irreversibility.</strong> Rolling more often does not make the output harder to invert -- the phase discard and the many-to-one mapping already did that, and they do not depend on the ratchet at all. Setting <code>reseed_secs</code> to <code>0.0</code> keeps one stream for the session and the output is exactly as unlinkable as before.</p>
 <h2 id="a-roll-cannot-happen-faster-than-a-frame-and-the-interface-must-say-so">A roll cannot happen faster than a frame, and the interface must say so</h2>

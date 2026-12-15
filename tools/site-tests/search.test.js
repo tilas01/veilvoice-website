@@ -270,6 +270,19 @@ async function run() {
     "\\u200b-\\u200f\\u2028\\u2029\\u202a-\\u202e" +
     "\\u2060\\u2066-\\u2069\\ue000-\\uf8ff\\ufeff\\ufffd]"
   );
+  // The static page is in nojs/, one folder below the addresses the index
+  // holds, so every "open" link has to climb out of it first. Written as they
+  // were, all 64 pointed into nojs/ and Google found none of them.
+  {
+    const opens = [...staticHtml.matchAll(/<p class="meta"><a href="([^"]+)">open /g)]
+      .map(m => m[1]).filter(u => !/^[a-z][a-z0-9+.-]*:|^\//i.test(u));
+    const missing = opens.filter(u => {
+      const file = path.resolve(path.dirname(STATIC_PATH), u.split("#")[0]);
+      return !fs.existsSync(file);
+    });
+    check(`every "open" link on the static page names a page (${opens.length})`,
+          opens.length > 0 && missing.length === 0);
+  }
   check("no section carries a stray control character",
         !index.secs.some(s => STRAY.test((s.h || "") + (s.x || ""))));
 

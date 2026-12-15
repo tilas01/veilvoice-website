@@ -739,7 +739,7 @@ def render_static(index):
                 ' %d sections</span></summary>'
                 % (esc(doc["p"]), esc(doc["r"]), doc["n"], len(sections)))
             add('<p class="meta"><a href="%s">open %s</a></p>'
-                % (esc(doc["u"]), esc(doc["t"])))
+                % (esc(from_nojs(doc["u"])), esc(doc["t"])))
             if sections:
                 add('<ul>')
                 for section in sections:
@@ -755,6 +755,19 @@ def render_static(index):
     add('</body>')
     add('</html>')
     return "\n".join(out) + "\n"
+
+
+def from_nojs(url):
+    """A page address from the index, as a link on `nojs/search.html`.
+
+    The index holds addresses relative to the site root, which is where the
+    live search runs. The static page is one folder down, so a relative one
+    written as it is pointed into `nojs/`, where none of those pages are.
+    Google reported 64 of them as not found.
+    """
+    if re.match(r"^[a-z][a-z0-9+.-]*:|^/|^#", url, re.I):
+        return url
+    return "../" + url
 
 
 def finished(rel, text):

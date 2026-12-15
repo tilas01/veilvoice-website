@@ -42,5 +42,12 @@ jobs:
           python tools/old_address.py --self-test
           python tools/old_address.py
 
+      # A link between documents breaks quietly when a file is renamed or a
+      # heading reworded. The same file runs in all three repositories.
+      - name: Every link between the Markdown files leads somewhere
+        run: |
+          python tools/md_links.py --self-test
+          python tools/md_links.py
+
       - name: The local check runs every step CI runs
         run: python tools/precheck.py --drift

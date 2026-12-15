@@ -11,7 +11,7 @@
 
 # `website/js/legal.js`
 
-[the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/legal.js) &middot; 199 lines
+[the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/legal.js) &middot; 207 lines
 
 ## What it does
 
@@ -45,8 +45,8 @@ resolved one, so a call made through a variable will not appear.
 
 | Function | Line |
 |---|---:|
-| `accepted` | 42 |
-| `remember` | 46 |
-| `build` | 50 |
-| `show` | 138 |
-| `sync` | 153 |
+| `accepted` | 50 |
+| `remember` | 54 |
+| `build` | 58 |
+| `show` | 146 |
+| `sync` | 161 |

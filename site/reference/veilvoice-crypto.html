@@ -192,7 +192,7 @@ assert!(container::open_with_password(b&quot;wrong&quot;, &amp;sealed).is_err())
 <a href="veilvoice-crypto/lock.src.html">
 <rect x="217.9" y="420.0" width="108.6" height="54.0" rx="7" fill="var(--bg-soft, #1f2335)" stroke="var(--border, #2f3549)" stroke-width="1.5"/>
 <text x="272.2" y="442.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="var(--fg, #c0caf5)" text-anchor="middle">lock.rs</text>
-<text x="272.2" y="459.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="var(--muted, #737aa2)" text-anchor="middle">2384 lines</text>
+<text x="272.2" y="459.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="var(--muted, #737aa2)" text-anchor="middle">2419 lines</text>
 </a>
 <a href="veilvoice-crypto/privatefile.src.html">
 <rect x="142.5" y="520.0" width="140.8" height="54.0" rx="7" fill="var(--bg-soft, #1f2335)" stroke="var(--border, #2f3549)" stroke-width="1.5"/>
@@ -222,12 +222,12 @@ assert!(container::open_with_password(b&quot;wrong&quot;, &amp;sealed).is_err())
 <a href="veilvoice-crypto/tape.src.html">
 <rect x="225.9" y="320.0" width="100.5" height="54.0" rx="7" fill="var(--bg-soft, #1f2335)" stroke="var(--border, #2f3549)" stroke-width="1.5"/>
 <text x="276.2" y="342.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="var(--fg, #c0caf5)" text-anchor="middle">tape.rs</text>
-<text x="276.2" y="359.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="var(--muted, #737aa2)" text-anchor="middle">391 lines</text>
+<text x="276.2" y="359.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="var(--muted, #737aa2)" text-anchor="middle">400 lines</text>
 </a>
 <a href="veilvoice-crypto/vault.src.html">
 <rect x="309.4" y="520.0" width="100.5" height="54.0" rx="7" fill="var(--bg-soft, #1f2335)" stroke="var(--border, #2f3549)" stroke-width="1.5"/>
 <text x="359.6" y="542.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="var(--fg, #c0caf5)" text-anchor="middle">vault.rs</text>
-<text x="359.6" y="559.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="var(--muted, #737aa2)" text-anchor="middle">904 lines</text>
+<text x="359.6" y="559.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="var(--muted, #737aa2)" text-anchor="middle">942 lines</text>
 </a>
 <a href="veilvoice-crypto/weave.src.html">
 <rect x="352.5" y="420.0" width="108.6" height="54.0" rx="7" fill="var(--bg-soft, #1f2335)" stroke="var(--border, #2f3549)" stroke-width="1.5"/>
@@ -255,14 +255,14 @@ flowchart TD
     n_hybrid[&quot;hybrid.rs&lt;br/&gt;531 lines&quot;]
     n_kdf[&quot;kdf.rs&lt;br/&gt;650 lines&quot;]
     n_layout[&quot;layout.rs&lt;br/&gt;331 lines&quot;]
-    n_lock[&quot;lock.rs&lt;br/&gt;2384 lines&quot;]
+    n_lock[&quot;lock.rs&lt;br/&gt;2419 lines&quot;]
     n_privatefile[&quot;privatefile.rs&lt;br/&gt;411 lines&quot;]
     n_reseal[&quot;reseal.rs&lt;br/&gt;538 lines&quot;]
     n_reset[&quot;reset.rs&lt;br/&gt;903 lines&quot;]
     n_shred[&quot;shred.rs&lt;br/&gt;417 lines&quot;]
     n_studio[&quot;studio.rs&lt;br/&gt;1522 lines&quot;]
-    n_tape[&quot;tape.rs&lt;br/&gt;391 lines&quot;]
-    n_vault[&quot;vault.rs&lt;br/&gt;904 lines&quot;]
+    n_tape[&quot;tape.rs&lt;br/&gt;400 lines&quot;]
+    n_vault[&quot;vault.rs&lt;br/&gt;942 lines&quot;]
     n_weave[&quot;weave.rs&lt;br/&gt;1818 lines&quot;]
     n_decoy --&gt; n_kdf
     n_decoy --&gt; n_lock
@@ -323,14 +323,14 @@ flowchart TD
 <tr><td><a href="veilvoice-crypto/kdf.html"><code>kdf.rs</code></a></td><td>650</td><td>Password-based key derivation with Argon2id.</td></tr>
 <tr><td><a href="veilvoice-crypto/layout.html"><code>layout.rs</code></a></td><td>331</td><td>Everything VeilVoice keeps between runs, in one list.</td></tr>
 <tr><td><a href="veilvoice-crypto/lib.html"><code>lib.rs</code></a></td><td>289</td><td>Key derivation, post-quantum-hybrid key agreement, authenticated encryption and amnesic secret storage for VeilVoice.</td></tr>
-<tr><td><a href="veilvoice-crypto/lock.html"><code>lock.rs</code></a></td><td>2384</td><td>The application lock: an Argon2id password verifier with a rate limit.</td></tr>
+<tr><td><a href="veilvoice-crypto/lock.html"><code>lock.rs</code></a></td><td>2419</td><td>The application lock: an Argon2id password verifier with a rate limit.</td></tr>
 <tr><td><a href="veilvoice-crypto/privatefile.html"><code>privatefile.rs</code></a></td><td>411</td><td>Writing a file that only its owner can read.</td></tr>
 <tr><td><a href="veilvoice-crypto/reseal.html"><code>reseal.rs</code></a></td><td>538</td><td>Finding files that were sealed under no passphrase at all, and sealing them again under a real one.</td></tr>
 <tr><td><a href="veilvoice-crypto/reset.html"><code>reset.rs</code></a></td><td>903</td><td>Putting this machine back to a new install.</td></tr>
 <tr><td><a href="veilvoice-crypto/shred.html"><code>shred.rs</code></a></td><td>417</td><td>Secure erasure, the self-destruct.</td></tr>
 <tr><td><a href="veilvoice-crypto/studio.html"><code>studio.rs</code></a></td><td>1522</td><td>The studio vault: a key that exists only when both locks have been opened.</td></tr>
-<tr><td><a href="veilvoice-crypto/tape.html"><code>tape.rs</code></a></td><td>391</td><td>A recording held in locked, zeroizing memory while it is still being made.</td></tr>
-<tr><td><a href="veilvoice-crypto/vault.html"><code>vault.rs</code></a></td><td>904</td><td>Where the app lock is kept: two copies, unpredictable names, and a restore.</td></tr>
+<tr><td><a href="veilvoice-crypto/tape.html"><code>tape.rs</code></a></td><td>400</td><td>A recording held in locked, zeroizing memory while it is still being made.</td></tr>
+<tr><td><a href="veilvoice-crypto/vault.html"><code>vault.rs</code></a></td><td>942</td><td>Where the app lock is kept: two copies, unpredictable names, and a restore.</td></tr>
 <tr><td><a href="veilvoice-crypto/weave.html"><code>weave.rs</code></a></td><td>1818</td><td>Kept only to open old records.</td></tr>
 <tr><td><a href="veilvoice-crypto/examples-seal_and_open.html"><code>seal_and_open.rs</code></a></td><td>80</td><td><span style="color:var(--muted)">no module documentation yet</span></td></tr>
 <tr><td><a href="veilvoice-crypto/tests-parser_fuzz.html"><code>parser_fuzz.rs</code></a></td><td>368</td><td>Randomised robustness testing for the two parsers that read untrusted input.</td></tr>

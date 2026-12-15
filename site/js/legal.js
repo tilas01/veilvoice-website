@@ -39,6 +39,14 @@
 
   var KEY = "veilvoice-accepted-v1";
 
+  // The site root, worked out from where this script was loaded. The dialog
+  // is drawn on pages at every depth, and a link written relative to the page
+  // pointed at `wiki/user-agreements/...` on a wiki page, which does not exist.
+  // `currentScript` is only set while the script first runs, so it is read
+  // here and not when the dialog is built.
+  var SELF = document.currentScript;
+  var ROOT = SELF && SELF.src ? new URL("../", SELF.src).href : "/";
+
   function accepted() {
     try { return sessionStorage.getItem(KEY) === "yes"; } catch (e) { return false; }
   }
@@ -98,9 +106,9 @@
       '      loads nothing from a third party. Your choices stay in your browser.</li>',
       '    </ul>',
       '    <p>Full texts: ',
-      '      <a href="user-agreements/LEGAL-WAIVER.txt">LEGAL-WAIVER.txt</a>, ',
-      '      <a href="user-agreements/LICENCE-PLAIN-ENGLISH.txt">the licence in plain English</a>, ',
-      '      <a href="user-agreements/LICENSE.txt">LICENSE.txt</a>.</p>',
+      '      <a href="' + ROOT + 'user-agreements/LEGAL-WAIVER.txt">LEGAL-WAIVER.txt</a>, ',
+      '      <a href="' + ROOT + 'user-agreements/LICENCE-PLAIN-ENGLISH.txt">the licence in plain English</a>, ',
+      '      <a href="' + ROOT + 'user-agreements/LICENSE.txt">LICENSE.txt</a>.</p>',
       '  </details>',
 
       '  <label class="legal-check">',

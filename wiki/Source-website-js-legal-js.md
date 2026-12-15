@@ -3,7 +3,7 @@
 
 # `website/js/legal.js`
 
-[The website's source](Source-index) &middot; 199 lines &middot; [read the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/legal.js)
+[The website's source](Source-index.md) &middot; 207 lines &middot; [read the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/legal.js)
 
 ## What it does
 
@@ -35,8 +35,8 @@ resolved one.
 
 | Function | Line |
 |---|---:|
-| `accepted` | 42 |
-| `remember` | 46 |
-| `build` | 50 |
-| `show` | 138 |
-| `sync` | 153 |
+| `accepted` | 50 |
+| `remember` | 54 |
+| `build` | 58 |
+| `show` | 146 |
+| `sync` | 161 |

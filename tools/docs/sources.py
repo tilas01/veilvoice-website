@@ -424,7 +424,7 @@ def wiki_page(rel, text):
     out.append("![%s](%sassets/sources/%s.svg)\n" % (rel, docs.RAW, slug))
     out.append("# `%s`\n" % rel)
     out.append(
-        "[The website's source](Source-index) &middot; %d lines &middot; "
+        "[The website's source](Source-index.md) &middot; %d lines &middot; "
         "[read the source](%s)\n"
         % (lines, source_url(rel))
     )
@@ -486,7 +486,7 @@ def wiki_index(files):
             # An ordinary link, not `[[name|Page]]`: in a table the pipe
             # inside a wiki link ends the cell. See the same table in
             # tools/docs/generate.py.
-            "| [`%s`](%s) | %d | %s |"
+            "| [`%s`](%s.md) | %d | %s |"
             % (rel, wiki_page_name(rel), text.count("\n") + 1, summary.replace("|", "\\|"))
         )
     out.append("")

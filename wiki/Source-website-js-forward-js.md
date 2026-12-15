@@ -3,7 +3,7 @@
 
 # `website/js/forward.js`
 
-[The website's source](Source-index) &middot; 29 lines &middot; [read the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/forward.js)
+[The website's source](Source-index.md) &middot; 29 lines &middot; [read the source](https://github.com/tilas01/veilvoice-website/blob/main/site/js/forward.js)
 
 ## What it does
 

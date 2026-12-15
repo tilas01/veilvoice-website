@@ -238,6 +238,24 @@ function run() {
     }
   }
 
+  // --- the licence gate links work from every page -------------------------
+  // The dialog is drawn on pages at every depth. Its links to the licence
+  // texts were written relative to the page, so on `wiki/` and `reference/`
+  // they named `wiki/user-agreements/...`, which Google reported as 404s.
+  // They are built from the script's own address instead.
+  {
+    const legal = read("website/js/legal.js").replace(/\/\/[^\n]*/g, "");
+    if (/href="user-agreements\//.test(legal)) {
+      fail("legal.js links to user-agreements/ relative to the page, which " +
+           "is a 404 on any page below the site root");
+    } else if (!/document\.currentScript/.test(legal) ||
+               !/href="' \+ ROOT \+ 'user-agreements\/LICENSE\.txt"/.test(legal)) {
+      fail("legal.js does not build its licence links from the site root");
+    } else {
+      pass("the legal gate links to the licence texts from the site root");
+    }
+  }
+
   // --- the licence gate says only what the licence says --------------------
   // F-328. It once repeated half a sentence, read as a non-commercial limit
   // the GPL does not have, and credited the AI help a fourth time. That
