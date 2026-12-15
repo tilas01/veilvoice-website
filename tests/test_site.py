@@ -273,7 +273,7 @@ class RedesignDraft(unittest.TestCase):
     def test_the_palette_set_is_the_agreed_one(self):
         palettes = json.loads((self.DIR / "palettes.json").read_text(encoding="utf-8"))
         self.assertEqual(list(palettes), [
-            "dusk", "dusk-blue", "dusk-violet", "dusk-teal", "ink-amber", "ink", "veil", "ember", "mist",
+            "dusk", "dusk-amber", "dusk-violet", "dusk-teal", "ink-amber", "ink", "veil", "ember", "mist",
             "tokyo-night", "tokyo-night-storm", "tokyo-night-light", "gruvbox", "dracula", "nord",
             "catppuccin", "everforest", "solarized", "rose-pine", "paper"])
 

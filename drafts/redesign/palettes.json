@@ -8,15 +8,15 @@
     "border": "#34343d",
     "fg": "#d8dcf0",
     "muted": "#9ea4c2",
-    "accent": "#f0a44b",
-    "accent-2": "#5fd4c4",
-    "cyan": "#7cc7f2",
-    "ok": "#8fd18a",
-    "warn": "#ecd97a",
-    "err": "#ff7a90"
+    "accent": "#7aa2f7",
+    "accent-2": "#bb9af7",
+    "cyan": "#7dcfff",
+    "ok": "#9ece6a",
+    "warn": "#e0af68",
+    "err": "#f7768e"
   },
-  "dusk-blue": {
-    "name": "Dusk Blue",
+  "dusk-amber": {
+    "name": "Dusk Amber",
     "light": false,
     "bg": "#131316",
     "bg-soft": "#1c1c21",
@@ -24,12 +24,12 @@
     "border": "#34343d",
     "fg": "#d8dcf0",
     "muted": "#9ea4c2",
-    "accent": "#7aa2f7",
-    "accent-2": "#bb9af7",
-    "cyan": "#7dcfff",
-    "ok": "#9ece6a",
-    "warn": "#e0af68",
-    "err": "#f7768e"
+    "accent": "#f0a44b",
+    "accent-2": "#5fd4c4",
+    "cyan": "#7cc7f2",
+    "ok": "#8fd18a",
+    "warn": "#ecd97a",
+    "err": "#ff7a90"
   },
   "dusk-violet": {
     "name": "Dusk Violet",
