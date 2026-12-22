@@ -44,6 +44,11 @@ jobs:
 
       # A link between documents breaks quietly when a file is renamed or a
       # heading reworded. The same file runs in all three repositories.
+      # The one step that turns these pages' `Page.md` links into the bare
+      # form a GitHub wiki wants. The same file runs in all three repositories.
+      - name: The wiki publisher rewrites page links
+        run: python tools/docs/publish_wiki.py --self-test
+
       - name: Every link between the Markdown files leads somewhere
         run: |
           python tools/md_links.py --self-test

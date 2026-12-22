@@ -52,7 +52,7 @@ import seo  # noqa: E402  the addresses and preview tags every page carries
 # it rather than a destination.
 SECTIONS = [
     ("what", "What VeilVoice does", "The eight things it does, and the honest scope of each."),
-    ("download", "Download VeilVoice", "Builds for ten platforms, signed, with verification instructions."),
+    ("download", "Download VeilVoice", "Builds for eleven platforms, signed, with verification instructions."),
     ("guide", "How to use VeilVoice", "A walkthrough: anonymise a file, scramble a microphone, verify a download."),
     ("verify", "Verify a download", "Check that what you downloaded is what was published, in your browser or with the portable verifier."),
     ("crypto", "Security and cryptography", "The primitives, the threat model, and what the app lock is and is not."),

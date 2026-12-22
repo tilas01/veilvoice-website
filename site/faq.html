@@ -190,8 +190,8 @@
 <p>The accident it exists for: you are talking through VeilVoice, you plug in a headset, the operating system offers the new microphone, the calling program takes it, and from that moment your real voice is going out with the veiled window still open in front of you and the meters still moving. Nobody notices, because there is nothing to notice.</p>
 <p><strong>It notices; it does not prevent, and the difference is printed every time.</strong> Stopping the operating system handing over a microphone needs exclusive capture of every input device or a driver, and this project ships neither. Failsafe sees it within about a second and acts. That moment is short and it is not zero.</p>
 <h3 id="has-it-been-audited">Has it been audited?</h3>
-<p>Nine rounds, eighty-three defects found and fixed, all written up individually in <code>docs/AUDIT.md</code> with what each one was and how it was found.</p>
-<p><strong>By the author.</strong> There has been no outside review, and that is recorded at the top of the audit rather than left for you to wonder about. Three rounds of wider tools and wider scope have each found real defects in code a previous round called clean, which is a measurement of what author-only review is worth.</p>
+<p>I have found and fixed a few hundred defects over many audit rounds, and I wrote up every one individually in <code>docs/AUDIT.md</code> with what it was and how I found it. The running count is in <code>docs/MEASURED.md</code>(MEASURED.md), which I regenerate from the audit, so this answer does not go out of date.</p>
+<p><strong>By me.</strong> Nobody outside has reviewed it, and the top of the audit says so rather than leaving you to wonder. Three rounds with wider tools and wider scope each found real defects in code an earlier round called clean, which shows what review by one person is worth.</p>
 <h3 id="what-does-it-not-protect-against">What does it not protect against?</h3>
 <p>The honest list, which is also in the whitepaper:</p>
 <ul>
