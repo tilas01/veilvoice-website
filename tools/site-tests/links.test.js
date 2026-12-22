@@ -134,9 +134,9 @@ function strayWikiLinks(prose, isHtml) {
   const blank = m => " ".repeat(m.length);
   const text = isHtml
     ? prose
-      .replace(/<script\b[\s\S]*?<\/script\s*>/gi, blank)
-      .replace(/<style\b[\s\S]*?<\/style\s*>/gi, blank)
-      .replace(/<svg\b[\s\S]*?<\/svg\s*>/gi, blank)
+      .replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, blank)
+      .replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, blank)
+      .replace(/<svg\b[\s\S]*?<\/svg\b[^>]*>/gi, blank)
     : prose;
   return [...text.matchAll(WIKI_LINK)].map(m => m[0]);
 }
@@ -263,7 +263,7 @@ function run() {
           .length === 1 &&
         strayWikiLinks(stripQuotedCode("Write `[[Reference]]`.", false), false)
           .length === 0 &&
-        strayWikiLinks("<script>const a = [[1, 2]];</script>", true)
+        strayWikiLinks("<script>const a = [[1, 2]];</script\t\n bar>", true)
           .length === 0);
 
   return fails;
