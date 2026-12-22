@@ -49,6 +49,7 @@
 
 "use strict";
 
+const { SITE_DIR } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 
@@ -113,11 +114,11 @@ function activationIds(js) {
 }
 
 function modules() {
-  const dir = path.join(ROOT, "website", "js");
+  const dir = path.join(ROOT, SITE_DIR, "js");
   const out = new Map();
   for (const name of fs.readdirSync(dir).sort()) {
     if (!name.endsWith(".js")) { continue; }
-    out.set(name, activationIds(read(path.posix.join("website/js", name))));
+    out.set(name, activationIds(read(path.posix.join(SITE_DIR + "/js", name))));
   }
   return out;
 }
@@ -139,7 +140,7 @@ function run() {
   const known = modules();
   const gated = [...known].filter(([, m]) => m.how === "all" && m.ids.size);
   if (gated.length === 0) {
-    fail("not one module in website/js was found to guard its own start, " +
+    fail("not one module in " + SITE_DIR + "/js was found to guard its own start, " +
          "which is not credible: the guard pattern has changed and this " +
          "suite is reading nothing");
     return failures;
@@ -147,7 +148,7 @@ function run() {
 
   // --- every page loads the code for the markup it carries -----------------
   let demanded = 0;
-  for (const page of htmlIn("website")) {
+  for (const page of htmlIn(SITE_DIR)) {
     const html = read(page);
     const loaded = new Set(
       [...html.matchAll(/<script src="js\/([^"]+)"/g)].map((m) => m[1]));
@@ -181,7 +182,7 @@ function run() {
   // goes to another page as being above or below on this one.
   const CROSS = /<a\b[^>]*href="(?!#)([^"]*\.html)#?[^"]*"[^>]*>([^<]*)<\/a>/g;
   let spatial = 0;
-  for (const page of htmlIn("website")) {
+  for (const page of htmlIn(SITE_DIR)) {
     const text = prose(read(page));
     for (const m of text.matchAll(CROSS)) {
       const before = text.slice(Math.max(0, m.index - 60), m.index);
@@ -198,9 +199,9 @@ function run() {
   if (spatial === 0) { pass("no cross-page link is described as above or below"); }
 
   // --- the no-JavaScript pages are exactly that ----------------------------
-  const nojs = htmlIn("website/nojs");
+  const nojs = htmlIn(SITE_DIR + "/nojs");
   if (nojs.length === 0) {
-    fail("website/nojs has no pages, so the no-JavaScript variant of the " +
+    fail(SITE_DIR + "/nojs has no pages, so the no-JavaScript variant of the " +
          "site has gone missing");
   }
   for (const page of nojs) {
@@ -221,8 +222,8 @@ function run() {
   // focus lands on the dialog itself; from there Tab reaches the first
   // control, and the reader ticks what they have read.
   {
-    const legal = read("website/js/legal.js");
-    const css = read("website/css/main.css");
+    const legal = read(SITE_DIR + "/js/legal.js");
+    const css = read(SITE_DIR + "/css/main.css");
     if (/querySelector\("#legal-(waiver|licence)"\)\.focus\(\)|\b(waiver|licence)\.focus\(\)/.test(legal)) {
       fail("legal.js focuses a checkbox when the gate opens, which draws its " +
            "focus ring before the reader has done anything");
@@ -244,7 +245,7 @@ function run() {
   // they named `wiki/user-agreements/...`, which Google reported as 404s.
   // They are built from the script's own address instead.
   {
-    const legal = read("website/js/legal.js").replace(/\/\/[^\n]*/g, "");
+    const legal = read(SITE_DIR + "/js/legal.js").replace(/\/\/[^\n]*/g, "");
     if (/href="user-agreements\//.test(legal)) {
       fail("legal.js links to user-agreements/ relative to the page, which " +
            "is a 404 on any page below the site root");
@@ -261,7 +262,7 @@ function run() {
   // the GPL does not have, and credited the AI help a fourth time. That
   // credit lives in the README, the FAQ and the footer, and nowhere else.
   {
-    const said = read("website/js/legal.js").replace(/\/\/[^\n]*/g, "");
+    const said = read(SITE_DIR + "/js/legal.js").replace(/\/\/[^\n]*/g, "");
     if (/non-?commercially/i.test(said)) {
       fail("legal.js says \"non-commercially\", which the GPL does not");
     } else if (/\b(claude|anthropic)\b/i.test(said)) {
@@ -277,7 +278,7 @@ function run() {
   // F-332. `decodeURIComponent` throws on `#%E0`. `named()` caught that and
   // the click handler did not, so one malformed link stopped its own landing.
   {
-    const js = read("website/js/teleport.js");
+    const js = read(SITE_DIR + "/js/teleport.js");
     const all = (js.match(/decodeURIComponent\(/g) || []).length;
     const guarded = (js.match(/try\s*\{\s*(?:return\s+|id\s*=\s*)decodeURIComponent\(/g) || []).length;
     if (all !== guarded) {

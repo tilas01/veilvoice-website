@@ -24,11 +24,12 @@
 
 "use strict";
 
+const { SITE_DIR } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const SITE = path.join(ROOT, "website");
+const SITE = path.join(ROOT, SITE_DIR);
 
 function read(rel) {
   return fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -72,22 +73,22 @@ function run() {
 
   // robots.txt: readable, and it says where the sitemap is.
   let robots = null;
-  try { robots = read("website/robots.txt"); } catch (e) { /* reported below */ }
+  try { robots = read(SITE_DIR + "/robots.txt"); } catch (e) { /* reported below */ }
   if (robots === null) {
-    fail("website/robots.txt is missing, so a crawler is told nothing at all");
+    fail(SITE_DIR + "/robots.txt is missing, so a crawler is told nothing at all");
   } else if (!/^\s*User-agent:\s*\*/m.test(robots) || !/^\s*Allow:\s*\/\s*$/m.test(robots)) {
-    fail("website/robots.txt does not allow every crawler to read the whole site");
+    fail(SITE_DIR + "/robots.txt does not allow every crawler to read the whole site");
   } else if (!/^Sitemap:\s*https:\/\/\S+\/sitemap\.xml\s*$/m.test(robots)) {
-    fail("website/robots.txt names no sitemap, so a crawler has to guess at the pages");
+    fail(SITE_DIR + "/robots.txt names no sitemap, so a crawler has to guess at the pages");
   } else {
     pass("robots.txt allows the whole site and names the sitemap");
   }
 
   // The sitemap lists every page, and nothing that is not one.
   let sitemap = null;
-  try { sitemap = read("website/sitemap.xml"); } catch (e) { /* reported below */ }
+  try { sitemap = read(SITE_DIR + "/sitemap.xml"); } catch (e) { /* reported below */ }
   if (sitemap === null) {
-    fail("website/sitemap.xml is missing");
+    fail(SITE_DIR + "/sitemap.xml is missing");
   } else {
     const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
     const base = listed.length ? listed[0].replace(/[^/]*$/, "") : "";
@@ -95,18 +96,21 @@ function run() {
     // A page whose canonical is another page (the no-JavaScript front page)
     // is that page's second edition and is rightly left out.
     const own = rel => {
-      const m = read("website/" + rel).match(/<link rel="canonical" href="([^"]*)"/);
+      const m = read(SITE_DIR + "/" + rel).match(/<link rel="canonical" href="([^"]*)"/);
       const tail = m ? m[1].slice(base.length) : null;
       return tail === null || tail === rel || tail + "index.html" === rel || (tail === "" && rel === "index.html");
     };
-    const missing = all.filter(rel => own(rel) && !tails.has(rel) && !tails.has(rel.replace(/index\.html$/, "")));
+    // The not-found page is taken out of the published sitemap on purpose
+    // (tools/import-site.py), so it may be there or not.
+    const missing = all.filter(rel => rel !== "404.html" && own(rel) && !tails.has(rel) &&
+                                      !tails.has(rel.replace(/index\.html$/, "")));
     const doubled = all.filter(rel => !own(rel) && (tails.has(rel) || tails.has(rel.replace(/index\.html$/, ""))));
     if (doubled.length) {
       fail(`${doubled.length} page(s) name another page as canonical but are still in the ` +
            `sitemap: ${doubled.slice(0, 5).join(", ")}`);
     }
     if (!listed.length) {
-      fail("website/sitemap.xml lists no pages");
+      fail(SITE_DIR + "/sitemap.xml lists no pages");
     } else if (missing.length) {
       fail(`${missing.length} page(s) are not in the sitemap, so nothing points a ` +
            `crawler at them: ${missing.slice(0, 5).join(", ")}` +
@@ -122,7 +126,7 @@ function run() {
   const relativeImage = [];
   const noTitle = [];
   for (const rel of all) {
-    const html = read("website/" + rel);
+    const html = read(SITE_DIR + "/" + rel);
     const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]*)"/g)];
     if (!canonical.length) { noCanonical.push(rel); }
     else if (canonical.length > 1) { manyCanonical.push(rel); }
@@ -164,7 +168,7 @@ function run() {
   const badForward = [];
   const shortcuts = forwarding();
   for (const rel of shortcuts) {
-    const html = read("website/" + rel);
+    const html = read(SITE_DIR + "/" + rel);
     const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]*)"/g)].map(m => m[1]);
     const own = [...listedUrls].some(url => url.endsWith("/" + rel.replace(/index\.html$/, "")));
     if (canonical.length !== 1) { badForward.push(`${rel}: ${canonical.length} canonical links`); }
@@ -178,7 +182,7 @@ function run() {
   }
 
   // The site's name in search results, from the front page's WebSite data.
-  const named = /<script type="application\/ld\+json">(\{[^<]*\})<\/script>/.exec(read("website/index.html"));
+  const named = /<script type="application\/ld\+json">(\{[^<]*\})<\/script>/.exec(read(SITE_DIR + "/index.html"));
   let site = null;
   try { site = named ? JSON.parse(named[1]) : null; } catch (e) { site = null; }
   if (!site || site["@type"] !== "WebSite" || site.name !== "VeilVoice") {
@@ -188,7 +192,7 @@ function run() {
   }
 
   // The icon search results show: linked from the home page, and there.
-  const home = read("website/index.html");
+  const home = read(SITE_DIR + "/index.html");
   const icons = [...home.matchAll(/<link rel="icon" href="([^"]+)"[^>]*>/g)].map(m => m[1]);
   const absent = icons.filter(href => !fs.existsSync(path.join(SITE, href)));
   if (!icons.length) {
@@ -196,7 +200,7 @@ function run() {
   } else if (absent.length) {
     fail(`the home page links icons that are not on the site: ${absent.join(", ")}`);
   } else if (!fs.existsSync(path.join(SITE, "favicon.ico"))) {
-    fail("website/favicon.ico is missing, and browsers ask for it at the root");
+    fail(SITE_DIR + "/favicon.ico is missing, and browsers ask for it at the root");
   } else {
     pass(`the home page links ${icons.length} icons, and favicon.ico is at the root`);
   }

@@ -14,11 +14,12 @@
 
 "use strict";
 
+const { SITE_DIR } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const SITE = path.join(ROOT, "website");
+const SITE = path.join(ROOT, SITE_DIR);
 
 /**
  * Remove every match of `pattern`, repeating until nothing changes. One pass

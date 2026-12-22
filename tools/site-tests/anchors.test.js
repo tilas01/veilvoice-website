@@ -51,11 +51,12 @@
 
 "use strict";
 
+const { SITE_DIR } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const SITE = path.join(ROOT, "website");
+const SITE = path.join(ROOT, SITE_DIR);
 
 function read(rel) {
   return fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -81,7 +82,7 @@ function run() {
   const fail = (why) => { failures += 1; console.log(`FAIL ${why}`); };
   const pass = (what) => console.log(`  ok  ${what}`);
 
-  const css = read("website/css/main.css");
+  const css = read(SITE_DIR + "/css/main.css");
 
   // Every `scroll-margin-top` that exists to clear the header.
   const offsets = [...css.matchAll(/scroll-margin-top:\s*([^;]+);/g)].map(m => m[1].trim());
@@ -119,7 +120,7 @@ function run() {
   }
 
   // The script measures rather than assumes.
-  const js = read("website/js/teleport.js");
+  const js = read(SITE_DIR + "/js/teleport.js");
   if (!/getBoundingClientRect\(\)\.height/.test(js)) {
     fail("js/teleport.js no longer measures the header's height, which is " +
          "the whole reason it exists");
@@ -199,7 +200,7 @@ function run() {
 
   // Every page carries both halves. The exception is the edition that runs no
   // scripts, which has no sticky header either and therefore needs neither.
-  const NO_SCRIPTS = /^website\/nojs\//;
+  const NO_SCRIPTS = new RegExp("^" + SITE_DIR + "/nojs/");
   const script = /<script[^>]+src="[^"]*js\/teleport\.js"/;
   const sheet = /<link[^>]+href="[^"]*css\/main\.css"/;
   const scripted = pages().filter(rel => !NO_SCRIPTS.test(rel.replace(/\\/g, "/")));

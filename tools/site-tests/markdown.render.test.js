@@ -11,6 +11,7 @@
 
 "use strict";
 
+const { SITE_DIR } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
@@ -18,7 +19,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..", "..");
 const sandbox = { window: {} };
 vm.createContext(sandbox);
-vm.runInContext(fs.readFileSync(path.join(ROOT, "website", "js", "markdown.js"), "utf8"), sandbox);
+vm.runInContext(fs.readFileSync(path.join(ROOT, SITE_DIR, "js", "markdown.js"), "utf8"), sandbox);
 const MD = sandbox.window.MD;
 
 const CASES = [
@@ -169,7 +170,11 @@ function run() {
   const fences = readme.match(/```[\s\S]*?```/g) || [];
   let lost = 0;
   for (const fence of fences) {
-    for (const literal of fence.match(/"[^"\n]{3,40}"/g) || []) {
+    // Every quoted pair in turn, then only the short ones. Matching the length
+    // in the pattern let a long literal's closing quote open a "literal" that
+    // ran to the next one, such as "] --> build[" in this repository's README.
+    const literals = (fence.match(/"[^"\n]*"/g) || []).filter((l) => l.length >= 5 && l.length <= 42);
+    for (const literal of literals) {
       const escaped = literal.replace(/"/g, "&quot;");
       if (!html.includes(escaped)) {
         if (lost === 0) { console.log("FAIL the README loses code-block content"); }

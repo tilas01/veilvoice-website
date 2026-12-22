@@ -23,6 +23,7 @@
 
 "use strict";
 
+const { SITE_DIR } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
@@ -31,7 +32,7 @@ const ROOT = path.resolve(__dirname, "..", "..");
 const sandbox = { window: {} };
 vm.createContext(sandbox);
 vm.runInContext(
-  fs.readFileSync(path.join(ROOT, "website", "js", "markdown.js"), "utf8"), sandbox);
+  fs.readFileSync(path.join(ROOT, SITE_DIR, "js", "markdown.js"), "utf8"), sandbox);
 const MD = sandbox.window.MD;
 
 const { DOCUMENTS } = require("./markdown.hostile.test.js");

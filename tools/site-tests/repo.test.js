@@ -24,13 +24,14 @@
 
 "use strict";
 
+const { SITE_DIR } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const REPO_JS = fs.readFileSync(path.join(ROOT, "website", "js", "repo.js"), "utf8");
-const MD_JS = fs.readFileSync(path.join(ROOT, "website", "js", "markdown.js"), "utf8");
+const REPO_JS = fs.readFileSync(path.join(ROOT, SITE_DIR, "js", "repo.js"), "utf8");
+const MD_JS = fs.readFileSync(path.join(ROOT, SITE_DIR, "js", "markdown.js"), "utf8");
 
 // --- the smallest DOM the module uses ---------------------------------------
 

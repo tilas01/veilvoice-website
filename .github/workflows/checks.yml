@@ -2,7 +2,8 @@
 #
 # The site's own checks: the Search Console tag is on the home page, the
 # importer moves addresses correctly, and the local server sends the same
-# security headers as the real one. Then every page is served once.
+# security headers as the real one. Then every page is served once, and the
+# site's own test suites run on site/.
 
 name: checks
 
@@ -34,6 +35,13 @@ jobs:
 
       - name: Every page loads with the security headers
         run: python hosting/local/serve.py --check
+
+      # The site's own suites, run on site/ as it is committed. The checks
+      # that read VeilVoice's files say so and run on every build instead,
+      # where tools/build.py lays the two repositories side by side. Node is
+      # already on the runner, and the suites need nothing else.
+      - name: The site's test suites
+        run: node tools/site-tests/run.js
 
       # The same guard runs in all three repositories: nothing may still
       # point at the old GitHub Pages address.

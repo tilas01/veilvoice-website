@@ -39,6 +39,7 @@
 
 "use strict";
 
+const { SITE_DIR } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
@@ -133,7 +134,7 @@ const RULES = [
  * Markdown and HTML are deliberately exempt. They are prose, they declare their
  * own encoding, and em dashes in them are wanted.
  */
-const ASCII_ONLY = /^website[/\\](js[/\\].*\.js|user-agreements[/\\].*\.txt)$/;
+const ASCII_ONLY = new RegExp("^" + SITE_DIR + "[/\\\\](js[/\\\\].*\\.js|user-agreements[/\\\\].*\\.txt)$");
 
 function describe(ch) {
   return "U+" + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");

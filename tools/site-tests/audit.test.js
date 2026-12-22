@@ -44,6 +44,7 @@
 
 "use strict";
 
+const { VEILVOICE } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 
@@ -116,6 +117,12 @@ function usedTwice(text) {
 }
 
 function run() {
+  // Every number here is VeilVoice's, in its docs/AUDIT.md and docs/MEASURED.md,
+  // so this suite runs in tools/build.py's tree, where VeilVoice is.
+  if (!VEILVOICE) {
+    console.log("skip every check: they read VeilVoice's docs, and run on every build of the site");
+    return 0;
+  }
   let failures = 0;
   const fail = (why) => { failures += 1; console.log(`FAIL ${why}`); };
   const pass = (what) => console.log(`  ok  ${what}`);

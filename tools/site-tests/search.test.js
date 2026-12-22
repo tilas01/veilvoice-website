@@ -25,14 +25,15 @@
 
 "use strict";
 
+const { SITE_DIR } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const SOURCE = fs.readFileSync(path.join(ROOT, "website", "js", "search.js"), "utf8");
-const INDEX_PATH = path.join(ROOT, "website", "search-index.json");
-const STATIC_PATH = path.join(ROOT, "website", "nojs", "search.html");
+const SOURCE = fs.readFileSync(path.join(ROOT, SITE_DIR, "js", "search.js"), "utf8");
+const INDEX_PATH = path.join(ROOT, SITE_DIR, "search-index.json");
+const STATIC_PATH = path.join(ROOT, SITE_DIR, "nojs", "search.html");
 
 // --- a DOM small enough to read and complete enough to be wrong in ----------
 

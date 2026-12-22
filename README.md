@@ -89,7 +89,7 @@ python3 tools/build.py --from ../veilvoice --check        # confirm site/ is up 
 
 It reads VeilVoice through git, so uncommitted work never reaches the site, and it changes nothing in that checkout. Every generator runs, then every site test suite, and only then is `site/` replaced. Every link points at this website's address, the 404 page stays out of the sitemap and the home page keeps the Google Search Console tag.
 
-Before I push, `python3 tools/precheck.py` runs every step of the checks workflow here and exits non-zero if any failed. The workflow fails if it gains a step the script does not run.
+Before I push, `python3 tools/precheck.py` runs every step of the checks workflow here and exits non-zero if any failed. It needs Node as well as Python, because the site's own test suites are JavaScript. The workflow fails if it gains a step the script does not run.
 
 ## The Search Console tag
 

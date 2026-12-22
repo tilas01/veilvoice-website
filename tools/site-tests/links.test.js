@@ -28,6 +28,7 @@
 
 "use strict";
 
+const { SITE_DIR, VEILVOICE } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
@@ -46,8 +47,8 @@ function trackedFiles() {
 // them again would report the same fault many times over and, worse, would
 // report excerpt text that merely *looks* like a link.
 const GENERATED = new Set([
-  "website/search-index.json",
-  "website/nojs/search.html"
+  SITE_DIR + "/search-index.json",
+  SITE_DIR + "/nojs/search.html"
 ]);
 
 const MD_LINK = /\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
@@ -236,10 +237,16 @@ function run() {
   // the suite above would pass while testing exactly zero links.
   check("the link extraction actually found links", checked > 50);
 
-  check(`every full link to a file on main names one that is here ` +
-        `(${ownChecked} checked)`, moved.length === 0);
-  for (const line of moved.slice(0, 20)) {
-    console.log("     gone: " + line);
+  // A full link to tilas01/veilvoice's main names one of VeilVoice's files, so
+  // it can only be checked where VeilVoice is: on every build of the site.
+  if (VEILVOICE) {
+    check(`every full link to a file on main names one that is here ` +
+          `(${ownChecked} checked)`, moved.length === 0);
+    for (const line of moved.slice(0, 20)) {
+      console.log("     gone: " + line);
+    }
+  } else {
+    console.log(`skip ${ownChecked} full links to VeilVoice's main: checked on every build, where VeilVoice is`);
   }
 
   check("no [[wiki link]] shows as plain text outside the wiki",

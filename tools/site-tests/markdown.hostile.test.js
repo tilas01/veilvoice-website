@@ -30,6 +30,7 @@
 
 "use strict";
 
+const { SITE_DIR } = require("./where.js");
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
@@ -43,7 +44,7 @@ const ROOT = path.resolve(__dirname, "..", "..");
 const PROBE_TIMEOUT_MS = 60000;
 
 function loadRenderer() {
-  const src = fs.readFileSync(path.join(ROOT, "website", "js", "markdown.js"), "utf8");
+  const src = fs.readFileSync(path.join(ROOT, SITE_DIR, "js", "markdown.js"), "utf8");
   const sandbox = { window: {} };
   vm.createContext(sandbox);
   vm.runInContext(src, sandbox);

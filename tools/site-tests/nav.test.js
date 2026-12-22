@@ -40,11 +40,12 @@
 
 "use strict";
 
+const { SITE_DIR } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const SITE = path.join(ROOT, "website");
+const SITE = path.join(ROOT, SITE_DIR);
 
 // A page that only forwards to another (tools/site/aliases.py) has no header,
 // no previews and no place in the sitemap: it is gone before it is seen.
@@ -93,9 +94,9 @@ function run() {
   // `nojs/` is the deliberately scriptless mirror. It has its own minimal
   // shell and no header nav at all, which is the point of it, so it is not
   // held to the shape of the main site's header.
-  const withNav = all.filter(rel => !rel.startsWith(path.join("website", "nojs")));
+  const withNav = all.filter(rel => !rel.startsWith(path.join(SITE_DIR, "nojs")));
 
-  const home = "website/index.html";
+  const home = SITE_DIR + "/index.html";
   const want = navOf(fs.readFileSync(path.join(ROOT, home), "utf8"));
   check("index.html defines a header nav", want !== null && want.length > 0);
   if (!want) { return fails; }
@@ -148,7 +149,7 @@ function run() {
   // half a hand-written fix cannot reach. If the walk stopped finding it, both
   // checks above would pass while testing only the pages that were never
   // wrong.
-  const refs = withNav.filter(rel => rel.includes(path.join("website", "reference")));
+  const refs = withNav.filter(rel => rel.includes(path.join(SITE_DIR, "reference")));
   check(`the generated reference pages are covered (${refs.length} found)`, refs.length > 100);
 
   // Non-vacuity: a nav regex that matched nothing anywhere would report a

@@ -35,6 +35,7 @@
 
 "use strict";
 
+const { SITE_DIR } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 
@@ -49,7 +50,7 @@ function read(rel) {
 
 function pages() {
   const out = [];
-  for (const dir of ["website", "website/nojs"]) {
+  for (const dir of [SITE_DIR, SITE_DIR + "/nojs"]) {
     const full = path.join(ROOT, dir);
     if (!fs.existsSync(full)) { continue; }
     for (const name of fs.readdirSync(full)) {
@@ -117,7 +118,7 @@ function run() {
   const fail = (why) => { failures += 1; console.log(`FAIL ${why}`); };
   const pass = (what) => console.log(`  ok  ${what}`);
 
-  const css = read("website/css/main.css");
+  const css = read(SITE_DIR + "/css/main.css");
   const holders = containersHoldingButtons();
 
   if (holders.size === 0) {

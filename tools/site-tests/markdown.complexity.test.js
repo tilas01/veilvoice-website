@@ -37,6 +37,7 @@
 
 "use strict";
 
+const { SITE_DIR } = require("./where.js");
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
@@ -48,7 +49,7 @@ const { SHAPES } = require("./complexity-probe.js");
 const ROOT = path.resolve(__dirname, "..", "..");
 const sandbox = { window: {} };
 vm.createContext(sandbox);
-vm.runInContext(fs.readFileSync(path.join(ROOT, "website", "js", "markdown.js"), "utf8"), sandbox);
+vm.runInContext(fs.readFileSync(path.join(ROOT, SITE_DIR, "js", "markdown.js"), "utf8"), sandbox);
 const MD = sandbox.window.MD;
 
 const SMALL = 8000;

@@ -21,6 +21,7 @@ WORKFLOW = ROOT / ".github" / "workflows" / "checks.yml"
 STEPS = [
     ("unit tests", ["python", "-m", "unittest", "discover", "-s", "tests", "-v"]),
     ("every page loads with the security headers", ["python", "hosting/local/serve.py", "--check"]),
+    ("the site's test suites", ["node", "tools/site-tests/run.js"]),
     ("no old website address (self-test)", ["python", "tools/old_address.py", "--self-test"]),
     ("no old website address", ["python", "tools/old_address.py"]),
     ("the wiki publisher (self-test)", ["python", "tools/docs/publish_wiki.py", "--self-test"]),
@@ -100,6 +101,10 @@ def main(args: list) -> int:
         except subprocess.TimeoutExpired:
             failed.append(name)
             print(f"  {name:<44} FAILED (no answer after {TIMEOUT} s)")
+            continue
+        except FileNotFoundError:
+            failed.append(name)
+            print(f"  {name:<44} FAILED ({command[0]} is not installed)")
             continue
         if result.returncode == 0:
             print(f"  {name:<44} ok")

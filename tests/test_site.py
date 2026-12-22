@@ -290,5 +290,105 @@ class RedesignDraft(unittest.TestCase):
         self.assertTrue(existing <= drafts, existing - drafts)
 
 
+# Number words as the site writes them, up to 999.
+_UNITS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+          "fourteen fifteen sixteen seventeen eighteen nineteen").split()
+_TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+_ORDINALS = {"first": "one", "second": "two", "third": "three", "fifth": "five",
+             "eighth": "eight", "ninth": "nine", "twelfth": "twelve"}
+
+
+def number(text):
+    """'357', 'forty-three' or 'Nine' as an int; None if it isn't a number."""
+    text = text.lower().strip()
+    if text.isdigit():
+        return int(text)
+    total = 0
+    for part in text.replace(" and ", " ").replace("-", " ").split():
+        if part in _UNITS:
+            total += _UNITS.index(part)
+        elif part in _TENS:
+            total += 20 + 10 * _TENS.index(part)
+        elif part == "hundred":
+            total = (total or 1) * 100
+        else:
+            return None
+    return total
+
+
+def ordinal(word):
+    """'forty-third' as 43."""
+    *head, last = word.lower().split("-")
+    last = _ORDINALS.get(last) or (last[:-4] + "y" if last.endswith("ieth") else last[:-2])
+    return number("-".join([*head, last]))
+
+
+def visible_text(path):
+    html = (ROOT / "site" / path).read_text(encoding="utf-8")
+    html = re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.S)
+    return " ".join(re.sub(r"<[^>]+>", " ", html).replace("&nbsp;", " ").split())
+
+
+class StatedCountsMatchTheSources(unittest.TestCase):
+    """The site's pages state the audit's totals and the number of platforms in
+    words. Both went stale once (the questions page kept saying nine rounds and
+    eighty-three defects for weeks), so each is checked against where it comes
+    from: the audit published on the site, and the verification guide's list of
+    platforms that get a signed archive."""
+
+    # Every way a page states the audit's running total. History pages (the
+    # roadmap, the releases, the audit itself) quote older totals on purpose.
+    TOTALS = (
+        r"\*?\*?([0-9a-z-]+) defects\*?\*? (?:have been )?found and fixed across ([a-z-]+) audit rounds",
+        r"\b([A-Za-z-]+) rounds, ([a-z0-9-]+) defects found and fixed",
+    )
+    PAGES = ("index.html", "faq.html", "wiki/Doc-FAQ.html", "wiki/Doc-README.html", "nojs/index.html")
+    # These two state a total today, so finding none means the wording moved
+    # and the patterns above need to follow. The others only have to be right
+    # if they ever state one again.
+    STATES_A_TOTAL = ("index.html", "wiki/Doc-README.html")
+
+    def audit(self):
+        text = visible_text("wiki/Doc-AUDIT.html")
+        findings = max(int(n) for n in re.findall(r"\bF-(\d+)\b", text))
+        rounds = max(filter(None, (ordinal(w) for w in re.findall(r"\b[Tt]he ([a-z]+(?:-[a-z]+)?) round\b", text))))
+        return findings, rounds
+
+    def test_number_words(self):
+        self.assertEqual(number("forty-three"), 43)
+        self.assertEqual(number("Eighty-three"), 83)
+        self.assertEqual(number("357"), 357)
+        self.assertEqual(ordinal("forty-third"), 43)
+        self.assertEqual(ordinal("twentieth"), 20)
+        self.assertEqual(ordinal("ninth"), 9)
+
+    def test_every_stated_audit_total_matches_the_audit(self):
+        findings, rounds = self.audit()
+        for page in self.PAGES:
+            text = visible_text(page)
+            found = 0
+            for i, pattern in enumerate(self.TOTALS):
+                for match in re.finditer(pattern, text):
+                    found += 1
+                    defects, stated_rounds = match.groups() if i == 0 else match.groups()[::-1]
+                    self.assertEqual((number(defects), number(stated_rounds)), (findings, rounds),
+                                     f"{page}: '{match.group(0)}'")
+            if page in self.STATES_A_TOTAL:
+                self.assertGreater(found, 0, f"{page} states no audit total these patterns can read")
+
+    def test_every_stated_platform_count_matches_the_guide(self):
+        guide = re.search(r"\b([A-Za-z]+) platforms get a signed archive", visible_text("wiki/Doc-GUIDE-VERIFY.html"))
+        self.assertIsNotNone(guide)
+        platforms = number(guide.group(1))
+        for page in ("index.html", "download.html", "faq.html"):
+            found = 0
+            for match in re.finditer(r"\b([A-Za-z0-9-]+) platforms\b", visible_text(page)):
+                stated = number(match.group(1))
+                if stated is not None:
+                    found += 1
+                    self.assertEqual(stated, platforms, f"{page}: '{match.group(0)}'")
+            self.assertGreater(found, 0, f"{page} states no platform count")
+
+
 if __name__ == "__main__":
     unittest.main()

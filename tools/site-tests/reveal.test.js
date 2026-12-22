@@ -19,12 +19,13 @@
 
 "use strict";
 
+const { SITE_DIR } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
 const SOURCE = fs.readFileSync(
-  path.resolve(__dirname, "..", "..", "website", "js", "reveal.js"),
+  path.resolve(__dirname, "..", "..", SITE_DIR, "js", "reveal.js"),
   "utf8"
 );
 

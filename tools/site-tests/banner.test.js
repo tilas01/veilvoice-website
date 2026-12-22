@@ -11,6 +11,7 @@
 
 "use strict";
 
+const { SITE_DIR } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
@@ -61,7 +62,7 @@ function page({ withButton = true } = {}) {
     }
   };
   vm.createContext(sandbox);
-  vm.runInContext(read("website/js/banner.js"), sandbox);
+  vm.runInContext(read(SITE_DIR + "/js/banner.js"), sandbox);
   ready();
   return { banner, button, attrs, click: () => onClick && onClick() };
 }
@@ -73,7 +74,7 @@ function run() {
     if (!ok) { fails++; }
   };
 
-  const css = read("website/css/main.css");
+  const css = read(SITE_DIR + "/css/main.css");
   const block = reducedBlockWith(css, ".bn .bn-sweep");
   check("reduced motion keeps the banner sweep and rule running", !!block
     && /animation-iteration-count:\s*infinite\s*!important/.test(block)
@@ -84,7 +85,7 @@ function run() {
   check("the pause button is hidden unless motion is reduced",
     /\.bn-pause\s*\{[^}]*display:\s*none/.test(css) && !!block && block.includes(".bn-pause { display: inline-block; }"));
 
-  const html = read("website/index.html");
+  const html = read(SITE_DIR + "/index.html");
   const bannerEnd = html.indexOf('<span class="bn-rule"></span>');
   const buttonAt = html.indexOf('class="bn-pause"');
   const closeAfterRule = html.indexOf("</div>", bannerEnd);

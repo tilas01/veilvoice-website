@@ -35,6 +35,7 @@
 
 "use strict";
 
+const { SITE_DIR, VEILVOICE } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 
@@ -47,13 +48,13 @@ const PLACES = [
   "assets/banners",
   "assets/graphs",
   "assets/screenshots",
-  "website/assets/banners",
-  "website/assets/graphs",
-  "website/assets/screenshots"
+  SITE_DIR + "/assets/banners",
+  SITE_DIR + "/assets/graphs",
+  SITE_DIR + "/assets/screenshots"
 ];
 const SINGLES = [
-  "assets/roadmap.svg", "website/assets/roadmap.svg",
-  "assets/roadmap-film.svg", "website/assets/roadmap-film.svg"
+  "assets/roadmap.svg", SITE_DIR + "/assets/roadmap.svg",
+  "assets/roadmap-film.svg", SITE_DIR + "/assets/roadmap-film.svg"
 ];
 
 // A character is about this much of the font size, in the monospace stack
@@ -262,6 +263,11 @@ function windowCaptureChecks(fail, pass) {
 
   for (const { script, needs, what, why } of guarantees) {
     const full = path.join(ROOT, script);
+    if (!fs.existsSync(full) && !VEILVOICE) {
+      // The capture scripts are VeilVoice's, so they're only here on a build.
+      console.log(`skip ${script}: one of VeilVoice's files, checked on every build, where VeilVoice is`);
+      continue;
+    }
     if (!fs.existsSync(full)) {
       fail(`${script} is missing, so nothing here can say how the window ` +
            "captures it takes are free of a mouse pointer. Both capture " +
@@ -302,7 +308,7 @@ function windowCaptureChecks(fail, pass) {
   // the picture past the corner the file already rounded. A `background` is
   // worse: it shows through the transparent corners as a wedge of colour in
   // each one. Both looked like a bug in the screenshot rather than in the page.
-  const css = fs.readFileSync(path.join(ROOT, "website/css/main.css"), "utf8");
+  const css = fs.readFileSync(path.join(ROOT, SITE_DIR, "css", "main.css"), "utf8");
   const rule = /([^{}]+)\{([^{}]*)\}/g;
   let m;
   while ((m = rule.exec(css)) !== null) {
@@ -339,7 +345,7 @@ function windowCaptureChecks(fail, pass) {
  */
 function roadmapChecks(fail, pass) {
   let failures = 0;
-  const drawing = "website/assets/roadmap.svg";
+  const drawing = SITE_DIR + "/assets/roadmap.svg";
   const full = path.join(ROOT, drawing);
   if (!fs.existsSync(full)) {
     fail(`${drawing} is missing, so the roadmap has no picture`);

@@ -32,11 +32,12 @@
 
 "use strict";
 
+const { SITE_DIR, VEILVOICE } = require("./where.js");
 const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const REFERENCE = path.join(ROOT, "website", "reference");
+const REFERENCE = path.join(ROOT, SITE_DIR, "reference");
 // VeilVoice keeps its drawings in shared-assets/diagrams.
 const DIAGRAMS = path.join(ROOT, "shared-assets", "diagrams");
 const SOURCES = path.join(ROOT, "assets", "sources");
@@ -141,8 +142,11 @@ function run() {
   // which is what makes those two show the same picture the site does rather
   // than leaving the layout to GitHub's Mermaid.
   const files = walk(DIAGRAMS, ".svg");
-  if (files.length === 0) {
-    fail("assets/diagrams/ is empty, so the repository has no drawing to show");
+  if (files.length === 0 && !VEILVOICE) {
+    // Those drawings are VeilVoice's, in its shared-assets/diagrams.
+    console.log("  skip  VeilVoice's drawing files: checked on every build, where VeilVoice is");
+  } else if (files.length === 0) {
+    fail("shared-assets/diagrams/ is empty, so the repository has no drawing to show");
   } else {
     for (const file of files) {
       const rel = path.relative(ROOT, file).replace(/\\/g, "/");
@@ -207,7 +211,7 @@ function run() {
   // page that does. Without it a single box wider than the column takes the
   // whole reference page sideways with it.
   const css = fs.readFileSync(
-    path.join(ROOT, "website", "css", "main.css"), "utf8")
+    path.join(ROOT, SITE_DIR, "css", "main.css"), "utf8")
     .replace(/\/\*[\s\S]*?\*\//g, "");
   if (!/\.diagram\s*\{[^}]*overflow-x:\s*auto/.test(css)) {
     fail(".diagram must scroll on its own, or a wide drawing scrolls the page");
