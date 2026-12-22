@@ -1,0 +1,3 @@
+# Proper names that appear in doc comments, so clippy's pedantic doc_markdown
+# check does not ask for them to be written as code.
+doc-valid-idents = ["VeilVoice", "GnuPG", "JetBrains", "GitHub", "ETags", ".."]

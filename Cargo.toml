@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# The one Rust program in this repository: veilvoice-host, which serves the
+# site from this computer or a VPS. Everything else here is HTML, CSS,
+# JavaScript and Python, so the workspace has a single member.
+
+[workspace]
+members = ["hosting/veilvoice-host"]
+resolver = "3"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+# Unwinding stays on so the firewall rule's clean-up still runs if the
+# program panics while the site is being served.
+panic = "unwind"

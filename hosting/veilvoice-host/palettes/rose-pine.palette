@@ -1,0 +1,15 @@
+id = rose-pine
+name = Rosé Pine
+light = false
+bg = #191724
+bg-soft = #1f1d2e
+bg-inset = #14121f
+border = #33304a
+fg = #e0def4
+muted = #6e6a86
+accent = #9ccfd8
+accent-2 = #c4a7e7
+cyan = #31748f
+ok = #a6da95
+warn = #f6c177
+err = #eb6f92

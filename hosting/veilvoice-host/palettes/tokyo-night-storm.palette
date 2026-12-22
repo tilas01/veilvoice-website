@@ -1,0 +1,15 @@
+id = tokyo-night-storm
+name = Tokyo Night Storm
+light = false
+bg = #24283b
+bg-soft = #292e42
+bg-inset = #1f2335
+border = #414868
+fg = #c0caf5
+muted = #a9b1d6
+accent = #7aa2f7
+accent-2 = #bb9af7
+cyan = #7dcfff
+ok = #9ece6a
+warn = #e0af68
+err = #f7768e

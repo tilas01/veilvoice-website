@@ -1,0 +1,15 @@
+id = tokyo-night-light
+name = Tokyo Night Light
+light = true
+bg = #e1e2e7
+bg-soft = #e9e9ed
+bg-inset = #d4d6e0
+border = #a8aecb
+fg = #2f55a8
+muted = #5a6590
+accent = #2a6fd0
+accent-2 = #8a47e0
+cyan = #007197
+ok = #587539
+warn = #8c6c3e
+err = #c41f55

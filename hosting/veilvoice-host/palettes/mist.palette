@@ -1,0 +1,15 @@
+id = mist
+name = Mist
+light = false
+bg = #111618
+bg-soft = #182023
+bg-inset = #0b0f11
+border = #2b373b
+fg = #dfe9e6
+muted = #93a5a1
+accent = #5ccfa0
+accent-2 = #d4b86a
+cyan = #79c0e0
+ok = #8fd18a
+warn = #e9bf62
+err = #f47a7a

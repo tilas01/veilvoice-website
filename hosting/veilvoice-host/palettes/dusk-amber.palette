@@ -1,0 +1,15 @@
+id = dusk-amber
+name = Dusk Amber
+light = false
+bg = #131316
+bg-soft = #1c1c21
+bg-inset = #0d0d10
+border = #34343d
+fg = #d8dcf0
+muted = #9ea4c2
+accent = #f0a44b
+accent-2 = #5fd4c4
+cyan = #7cc7f2
+ok = #8fd18a
+warn = #ecd97a
+err = #ff7a90

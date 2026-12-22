@@ -1,0 +1,15 @@
+id = ember
+name = Ember
+light = false
+bg = #151413
+bg-soft = #1e1c1a
+bg-inset = #0f0e0d
+border = #363230
+fg = #efe7dc
+muted = #a8a097
+accent = #f0a44b
+accent-2 = #c9a0dc
+cyan = #7ec4cf
+ok = #a6c97a
+warn = #f3cd5e
+err = #ff6e5e

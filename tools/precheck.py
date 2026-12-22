@@ -27,6 +27,10 @@ STEPS = [
     ("the link reader (self-test)", ["python", "tools/md_links.py", "--self-test"]),
     ("every link between the Markdown files leads somewhere", ["python", "tools/md_links.py"]),
     ("this list matches checks.yml", ["python", "tools/precheck.py", "--drift"]),
+    ("the pinned Rust toolchain", ["rustup", "show"]),
+    ("veilvoice-host formatting", ["cargo", "fmt", "--all", "--", "--check"]),
+    ("veilvoice-host clippy", ["cargo", "clippy", "--workspace", "--all-targets", "--locked", "--", "-D", "warnings"]),
+    ("veilvoice-host tests", ["cargo", "test", "--workspace", "--locked"]),
 ]
 
 

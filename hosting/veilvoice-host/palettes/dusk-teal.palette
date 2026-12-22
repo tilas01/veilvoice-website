@@ -1,0 +1,15 @@
+id = dusk-teal
+name = Dusk Teal
+light = false
+bg = #131316
+bg-soft = #1c1c21
+bg-inset = #0d0d10
+border = #34343d
+fg = #d8dcf0
+muted = #9ea4c2
+accent = #73daca
+accent-2 = #7aa2f7
+cyan = #7dcfff
+ok = #9ece6a
+warn = #e0af68
+err = #f7768e

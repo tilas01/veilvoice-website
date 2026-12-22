@@ -1,0 +1,15 @@
+id = everforest
+name = Everforest
+light = false
+bg = #2d353b
+bg-soft = #343f44
+bg-inset = #272e33
+border = #475258
+fg = #d3c6aa
+muted = #859289
+accent = #a7c080
+accent-2 = #d699b6
+cyan = #83c092
+ok = #a7c080
+warn = #dbbc7f
+err = #e67e80

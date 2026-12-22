@@ -1,0 +1,15 @@
+id = ink
+name = Ink
+light = false
+bg = #121113
+bg-soft = #1b191c
+bg-inset = #0c0b0d
+border = #332e33
+fg = #ece4d6
+muted = #a69c90
+accent = #e5533d
+accent-2 = #d9a35b
+cyan = #7fb8b0
+ok = #9cba7f
+warn = #e8b04f
+err = #ff7aa8

@@ -1,0 +1,15 @@
+id = tokyo-night
+name = Tokyo Night
+light = false
+bg = #1a1b26
+bg-soft = #1f2335
+bg-inset = #16161e
+border = #2f3549
+fg = #c0caf5
+muted = #737aa2
+accent = #7aa2f7
+accent-2 = #bb9af7
+cyan = #7dcfff
+ok = #9ece6a
+warn = #e0af68
+err = #f7768e

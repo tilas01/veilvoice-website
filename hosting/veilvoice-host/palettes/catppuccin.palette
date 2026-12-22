@@ -1,0 +1,15 @@
+id = catppuccin
+name = Catppuccin
+light = false
+bg = #1e1e2e
+bg-soft = #313244
+bg-inset = #181825
+border = #45475a
+fg = #cdd6f4
+muted = #7f849c
+accent = #89b4fa
+accent-2 = #cba6f7
+cyan = #94e2d5
+ok = #a6e3a1
+warn = #f9e2af
+err = #f38ba8

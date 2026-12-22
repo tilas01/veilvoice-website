@@ -1,0 +1,15 @@
+id = ink-amber
+name = Ink Amber
+light = false
+bg = #121113
+bg-soft = #1b191c
+bg-inset = #0c0b0d
+border = #332e33
+fg = #d5daf0
+muted = #9ca3c4
+accent = #f0a44b
+accent-2 = #bb9af7
+cyan = #7dcfff
+ok = #9ece6a
+warn = #f1fa8c
+err = #f7768e

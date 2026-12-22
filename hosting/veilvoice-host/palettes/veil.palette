@@ -1,0 +1,15 @@
+id = veil
+name = Veil
+light = false
+bg = #14121f
+bg-soft = #1c1a2b
+bg-inset = #0e0c17
+border = #342f4d
+fg = #e3defa
+muted = #9d96c2
+accent = #5fd4c4
+accent-2 = #b49cff
+cyan = #7cc7f2
+ok = #8fd694
+warn = #f2c46d
+err = #ff7a90

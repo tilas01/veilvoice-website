@@ -1,0 +1,15 @@
+id = dracula
+name = Dracula
+light = false
+bg = #282a36
+bg-soft = #343746
+bg-inset = #21222c
+border = #44475a
+fg = #f8f8f2
+muted = #6272a4
+accent = #bd93f9
+accent-2 = #ff79c6
+cyan = #8be9fd
+ok = #50fa7b
+warn = #f1fa8c
+err = #ff5555

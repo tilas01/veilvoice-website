@@ -54,6 +54,7 @@ The pages that describe VeilVoice are generated from its own sources, so the sit
 | [`tools/`](tools) | The generators: the section pages, the releases, roadmap and questions pages, the wiki, the search index and the addresses. |
 | [`docs/WEBSITE.md`](docs/WEBSITE.md) | How the site is made, page by page. |
 | [`hosting/local/`](hosting/local) | A small server for reading the site on your own computer. |
+| [`hosting/veilvoice-host/`](hosting/veilvoice-host) | A program that serves the latest signed release from your computer or a VPS, with a window, a menu and command-line options. |
 | [`hosting/nginx/`](hosting/nginx) | The configuration for serving the site from your own server with nginx. |
 | [`tests/`](tests) | Checks run on every change. |
 
@@ -73,9 +74,22 @@ Open the address it prints, normally <http://localhost:8000>. The server listens
 
 `python3 hosting/local/serve.py --check` fetches every page once and reports any that fail.
 
+### With veilvoice-host
+
+[`veilvoice-host`](hosting/veilvoice-host) does the same job, but it only serves a release I have signed. Before it starts, it asks to run `git fetch`, brings `main` up to date, and checks that the newest release tag and the commit it serves are both signed by the VeilVoice key. If either check fails, it refuses to start and tells you why.
+
+```bash
+cargo build --release --locked
+./target/release/veilvoice-host start
+```
+
+It serves at <http://127.0.0.1:8720> and turns itself off after four hours without a visitor. Run it with no arguments for a menu, or double-click `veilvoice-host-window` on Windows for a window. [Its README](hosting/veilvoice-host/README.md) covers every option, sharing with your network and VPS mode.
+
 ## Hosting it on a server
 
 [`hosting/nginx/veilvoice.conf`](hosting/nginx/veilvoice.conf) serves `site/` over HTTPS behind Cloudflare, with a strict Content-Security-Policy, HSTS and the other security headers in [`veilvoice-headers.conf`](hosting/nginx/veilvoice-headers.conf). It keeps no access log, so the server holds no record of who visited. Replace `your.domain` with your domain and follow the comments at the top of each file.
+
+`veilvoice-host` can do this instead of nginx, with the same headers and no access log. It only serves a signed release and can print a locked-down systemd service for itself. [Its README](hosting/veilvoice-host/README.md#on-a-vps) has the steps.
 
 ## Building the site
 
@@ -93,15 +107,15 @@ Before I push, `python3 tools/precheck.py` runs every step of the checks workflo
 
 ## The Search Console tag
 
-The home page carries a `google-site-verification` tag. Google uses it to confirm that this site belongs to tilas01, and drops the site from Search Console the moment it disappears. It must stay on the home page for good. The build adds it, the tests fail without it, and the publishing workflow refuses to publish a home page that lacks it.
+The home page carries a `google-site-verification` tag. Google uses it to confirm that this site is mine, and drops the site from Search Console the moment it disappears. It must stay on the home page for good. The build adds it, the tests fail without it, and the publishing workflow refuses to publish a home page that lacks it.
 
 ## How this repository is kept safe
 
-- **Every commit is signed** by tilas01.
+- **Every commit is signed** with my key, as tilas01.
 - **CodeQL** scans the scripts and workflows, and `tools/repo/sarif_summary.py` lists each finding in the run's log as well as the Security tab.
 - **zizmor** checks every workflow change. It is installed only if its hash matches the pinned one.
 - **OpenSSF Scorecard** compares the repository's settings with good practice.
-- **Dependabot** proposes updates to the pinned actions and to zizmor, each held back for seven days after release. Nothing merges by itself.
+- **Dependabot** proposes updates to the pinned actions, to zizmor and to the Rust crates veilvoice-host uses, each held back for seven days after release. Nothing merges by itself.
 
 ## Reporting a problem
 

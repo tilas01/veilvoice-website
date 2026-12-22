@@ -1,0 +1,15 @@
+id = paper
+name = Paper (light)
+light = true
+bg = #faf4ed
+bg-soft = #f2e9e1
+bg-inset = #fffaf3
+border = #dfd8d0
+fg = #575279
+muted = #797593
+accent = #286983
+accent-2 = #907aa9
+cyan = #56949f
+ok = #618774
+warn = #ea9d34
+err = #b4637a

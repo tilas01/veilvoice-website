@@ -3,6 +3,10 @@
 # The site's own checks: the Search Console tag is on the home page, the
 # importer moves addresses correctly, and the local server sends the same
 # security headers as the real one. Then every page is served once.
+#
+# The second job builds and tests veilvoice-host, the program that serves the
+# site from your own computer or a VPS, on Linux and Windows, because the
+# firewall code only builds on Windows.
 
 name: checks
 
@@ -56,3 +60,31 @@ jobs:
 
       - name: The local check runs every step CI runs
         run: python tools/precheck.py --drift
+
+  host:
+    name: veilvoice-host / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # rust-toolchain.toml selects the toolchain, and rustup installs it.
+      - name: Install the pinned toolchain
+        run: rustup show
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+
+      - name: Formatting
+        run: cargo fmt --all -- --check
+
+      - name: Clippy with no warnings
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Tests
+        run: cargo test --workspace --locked
