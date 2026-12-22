@@ -44,13 +44,15 @@ impl Drop for Scratch {
 /// Make one folder, readable by you alone on Unix. Fails if it already
 /// exists, so a folder someone else made first is never used.
 pub fn private_folder(path: &Path) -> std::io::Result<()> {
-    let mut builder = std::fs::DirBuilder::new();
     #[cfg(unix)]
     {
         use std::os::unix::fs::DirBuilderExt;
-        builder.mode(0o700);
+        std::fs::DirBuilder::new().mode(0o700).create(path)
     }
-    builder.create(path)
+    #[cfg(not(unix))]
+    {
+        std::fs::DirBuilder::new().create(path)
+    }
 }
 
 #[cfg(test)]
