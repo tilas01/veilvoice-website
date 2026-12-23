@@ -27,6 +27,8 @@ STEPS = [
     ("the wiki publisher (self-test)", ["python", "tools/docs/publish_wiki.py", "--self-test"]),
     ("the link reader (self-test)", ["python", "tools/md_links.py", "--self-test"]),
     ("every link between the Markdown files leads somewhere", ["python", "tools/md_links.py"]),
+    ("the runner label check (self-test)", ["python", "tools/runner_images.py", "--self-test"]),
+    ("every workflow names its runner image", ["python", "tools/runner_images.py"]),
     ("this list matches checks.yml", ["python", "tools/precheck.py", "--drift"]),
 ]
 

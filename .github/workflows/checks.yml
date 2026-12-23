@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -61,6 +61,13 @@ jobs:
         run: |
           python tools/md_links.py --self-test
           python tools/md_links.py
+
+      # A label such as ubuntu-latest changes under me when GitHub moves it.
+      # The same file runs in all three repositories.
+      - name: Every workflow names its runner image
+        run: |
+          python tools/runner_images.py --self-test
+          python tools/runner_images.py
 
       - name: The local check runs every step CI runs
         run: python tools/precheck.py --drift
